@@ -7,6 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.northfield.beadcheck.BeadCheckApplication
 import com.northfield.beadcheck.data.ai.BeadCriticAiRepository
 import com.northfield.beadcheck.data.billing.BillingUiState
 import com.northfield.beadcheck.data.local.BeadAuditEntity

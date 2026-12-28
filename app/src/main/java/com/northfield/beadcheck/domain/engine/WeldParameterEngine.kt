@@ -288,9 +288,17 @@ object WeldParameterEngine {
             t.inches >= 0.250 -> "Spray Transfer"
             else -> "Short-Circuit"
         }
-        val alMult = if (isAl) 1.15 else if (isSs) 0.94 else 1.0
+        val alMult = when {
+            isAl -> 1.15
+            isSs -> 0.94
+            else -> 1.0
+        }
         val wfsAdjusted = (nominal.wfsIpm * if (isAl) 1.38 else 1.0).roundToInt()
-        val voltsAdjusted = nominal.volts + if (isAl) 2.2 else if (isSs) -0.4 else 0.0
+        val voltsAdjusted = nominal.volts + when {
+            isAl -> 2.2
+            isSs -> -0.4
+            else -> 0.0
+        }
         return BaseCurve(
             amps = (nominal.amps * alMult).roundToInt(),
             volts = voltsAdjusted,
