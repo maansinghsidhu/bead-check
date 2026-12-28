@@ -1,8 +1,8 @@
 package com.northfield.beadcheck.ui.screens
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -303,7 +303,7 @@ private fun CloudSyncCard(
     minHeight: Dp,
     actions: SettingsActions,
 ) {
-    val activity = LocalContext.current as? Activity
+    val activity = LocalActivity.current
     Card(
         colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
