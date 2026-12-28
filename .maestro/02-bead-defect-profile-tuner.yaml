@@ -1,0 +1,40 @@
+appId: com.northfield.beadcheck
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_tuner"
+- assertVisible:
+    id: "canvas_bead_profile"
+- assertVisible:
+    id: "txt_tuner_live_amps_volts"
+- takeScreenshot: "02-tuner-nominal"
+- scrollUntilVisible:
+    element:
+      id: "chip_travel_slow"
+    direction: DOWN
+- tapOn:
+    id: "chip_travel_slow"
+- tapOn:
+    id: "chip_travel_fast"
+- tapOn:
+    id: "nav_critic"
+- assertVisible:
+    id: "card_defect_undercut"
+- tapOn:
+    id: "card_defect_undercut"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_defect_undercut"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_defect_undercut"
+- assertVisible:
+    id: "canvas_bead_profile"
+- takeScreenshot: "02-tuner-after-defect-fix"
+- scrollUntilVisible:
+    element:
+      id: "btn_reset_trim"
+    direction: DOWN
+- tapOn:
+    id: "btn_reset_trim"

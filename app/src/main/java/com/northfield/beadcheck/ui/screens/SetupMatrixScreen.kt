@@ -50,6 +50,7 @@ import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -199,8 +200,11 @@ private fun MaterialThicknessSection(
         }
     }
     Spacer(modifier = Modifier.height(8.dp))
-    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(PlateThickness.entries) { thick ->
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        PlateThickness.entries.forEach { thick ->
             val label = if (unitSystem == UnitSystem.IMPERIAL) thick.imperialLabel else thick.metricLabel
             MatrixChip(
                 label = label,
@@ -406,13 +410,18 @@ private fun SaveRecipeDialog(
         confirmButton = {
             TextButton(
                 onClick = { onConfirm(recipeTitleDraft) },
-                modifier = Modifier.testTag("btn_confirm_save_recipe"),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_confirm_save_recipe"),
             ) {
                 Text(text = stringResource(R.string.save_btn))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(text = stringResource(R.string.cancel_btn))
             }
         },
@@ -478,38 +487,81 @@ private fun TelemetryReadoutPanel(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                ReadoutTile(
-                    label = stringResource(R.string.metric_amps),
-                    value = "${params.targetAmps}",
-                    accent = true,
-                    gloveMode = gloveMode,
-                    modifier = Modifier.weight(1f).testTag("readout_amps"),
-                )
-                ReadoutTile(
-                    label = stringResource(R.string.metric_volts),
-                    value = "%.1f".format(params.targetVolts),
-                    accent = false,
-                    gloveMode = gloveMode,
-                    modifier = Modifier.weight(1f).testTag("readout_volts"),
-                )
-                ReadoutTile(
-                    label = wfsLabel,
-                    value = wfsValue,
-                    accent = false,
-                    gloveMode = gloveMode,
-                    modifier = Modifier.weight(1f).testTag("readout_wfs"),
-                )
-                ReadoutTile(
-                    label = gasLabel,
-                    value = gasValue,
-                    accent = false,
-                    gloveMode = gloveMode,
-                    modifier = Modifier.weight(1f).testTag("readout_gas"),
-                )
+            if (LocalDensity.current.fontScale > 1.25f) {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ReadoutTile(
+                            label = stringResource(R.string.metric_amps),
+                            value = "${params.targetAmps}",
+                            accent = true,
+                            gloveMode = gloveMode,
+                            modifier = Modifier.weight(1f).testTag("readout_amps"),
+                        )
+                        ReadoutTile(
+                            label = stringResource(R.string.metric_volts),
+                            value = "%.1f".format(params.targetVolts),
+                            accent = false,
+                            gloveMode = gloveMode,
+                            modifier = Modifier.weight(1f).testTag("readout_volts"),
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        ReadoutTile(
+                            label = wfsLabel,
+                            value = wfsValue,
+                            accent = false,
+                            gloveMode = gloveMode,
+                            modifier = Modifier.weight(1f).testTag("readout_wfs"),
+                        )
+                        ReadoutTile(
+                            label = gasLabel,
+                            value = gasValue,
+                            accent = false,
+                            gloveMode = gloveMode,
+                            modifier = Modifier.weight(1f).testTag("readout_gas"),
+                        )
+                    }
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    ReadoutTile(
+                        label = stringResource(R.string.metric_amps),
+                        value = "${params.targetAmps}",
+                        accent = true,
+                        gloveMode = gloveMode,
+                        modifier = Modifier.weight(1f).testTag("readout_amps"),
+                    )
+                    ReadoutTile(
+                        label = stringResource(R.string.metric_volts),
+                        value = "%.1f".format(params.targetVolts),
+                        accent = false,
+                        gloveMode = gloveMode,
+                        modifier = Modifier.weight(1f).testTag("readout_volts"),
+                    )
+                    ReadoutTile(
+                        label = wfsLabel,
+                        value = wfsValue,
+                        accent = false,
+                        gloveMode = gloveMode,
+                        modifier = Modifier.weight(1f).testTag("readout_wfs"),
+                    )
+                    ReadoutTile(
+                        label = gasLabel,
+                        value = gasValue,
+                        accent = false,
+                        gloveMode = gloveMode,
+                        modifier = Modifier.weight(1f).testTag("readout_gas"),
+                    )
+                }
             }
         }
     }

@@ -8,6 +8,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -119,14 +121,21 @@ fun BeadProfileCanvas(
         }
 
         StatusStrip(statusColor = statusColor, canvasDesc = canvasDesc)
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            LegendItem(color = ArcBlueGraphic, label = stringResource(R.string.legend_crown))
-            LegendItem(color = statusColor, label = stringResource(R.string.legend_penetration))
-            LegendItem(color = MoltenAmberGraphic, label = stringResource(R.string.legend_haz))
-        }
+        BeadLegendRow(statusColor = statusColor)
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun BeadLegendRow(statusColor: Color) {
+    FlowRow(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        LegendItem(color = ArcBlueGraphic, label = stringResource(R.string.legend_crown))
+        LegendItem(color = statusColor, label = stringResource(R.string.legend_penetration))
+        LegendItem(color = MoltenAmberGraphic, label = stringResource(R.string.legend_haz))
     }
 }
 

@@ -1,7 +1,12 @@
 # BeadCheck R8 Full Mode Proguard Rules
 
-# Keep Room entities, DAOs, and generated constructors
--keep class * extends androidx.room.RoomDatabase
+# Keep Room entities, DAOs, and generated constructors (R8 full mode)
+-keep class * extends androidx.room.RoomDatabase {
+    <init>();
+}
+-keep class * extends androidx.room.RoomDatabase_Impl {
+    <init>();
+}
 -keep @androidx.room.Entity class *
 -keepclassmembers @androidx.room.Entity class * {
     <init>(...);

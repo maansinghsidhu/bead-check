@@ -76,7 +76,13 @@ fun SettingsScreen(
         item { Text(text = stringResource(R.string.settings_title), style = MaterialTheme.typography.titleLarge) }
         item { ProSubscriptionCard(uiState = uiState, minHeight = minHeight, actions = actions) }
         item { AppearanceCard(uiState = uiState, minHeight = minHeight, actions = actions) }
-        item { LanguagePickerCard(selectedTag = uiState.prefs.languageTag, onSelectTag = actions.onSetLanguageTag) }
+        item {
+            LanguagePickerCard(
+                selectedTag = uiState.prefs.languageTag,
+                minHeight = minHeight,
+                onSelectTag = actions.onSetLanguageTag,
+            )
+        }
         item { CloudSyncCard(uiState = uiState, minHeight = minHeight, actions = actions) }
         item {
             OutlinedButton(
@@ -265,6 +271,7 @@ private fun AppearanceCard(
 @Composable
 private fun LanguagePickerCard(
     selectedTag: String,
+    minHeight: Dp,
     onSelectTag: (String) -> Unit,
 ) {
     Card(
@@ -289,7 +296,7 @@ private fun LanguagePickerCard(
                         selected = selectedTag == tag,
                         onClick = { onSelectTag(tag) },
                         label = { Text(label) },
-                        modifier = Modifier.heightIn(min = 48.dp),
+                        modifier = Modifier.heightIn(min = minHeight),
                     )
                 }
             }

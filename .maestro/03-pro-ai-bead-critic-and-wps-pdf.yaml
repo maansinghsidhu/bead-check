@@ -1,0 +1,53 @@
+appId: com.northfield.beadcheck
+---
+- launchApp:
+    clearState: true
+- tapOn:
+    id: "nav_critic"
+- tapOn:
+    id: "btn_run_sample_audit"
+- assertVisible:
+    id: "sheet_pro_paywall"
+- takeScreenshot: "03-pro-paywall-sheet"
+- scrollUntilVisible:
+    element:
+      id: "btn_close_paywall"
+    direction: DOWN
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "nav_settings"
+- assertVisible:
+    id: "switch_qa_pro_preview"
+- tapOn:
+    id: "switch_qa_pro_preview"
+- tapOn:
+    id: "nav_critic"
+- tapOn:
+    id: "btn_run_sample_audit"
+- assertVisible:
+    id: "card_ai_critique_result"
+- takeScreenshot: "03-pro-ai-critique-result"
+- scrollUntilVisible:
+    element:
+      id: "btn_apply_ai_fix"
+    direction: DOWN
+- tapOn:
+    id: "btn_apply_ai_fix"
+- assertVisible:
+    id: "canvas_bead_profile"
+- tapOn:
+    id: "nav_matrix"
+- scrollUntilVisible:
+    element:
+      id: "btn_export_wps_pdf"
+    direction: DOWN
+- tapOn:
+    id: "btn_export_wps_pdf"
+- waitForAnimationToEnd
+- pressKey: Back
+- launchApp:
+    clearState: false
+- assertVisible:
+    id: "panel_telemetry_readout"
+- takeScreenshot: "03-pro-wps-verified"

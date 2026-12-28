@@ -20,11 +20,10 @@ object WeldExportFormatter {
      * '=', '+', '-', '@', '\t', or '\r' with a single quote before RFC-4180 quoting.
      */
     fun sanitizeCsvCell(raw: String): String {
-        val neutralized = if (raw.isNotEmpty() && raw[0] in charArrayOf('=', '+', '-', '@', '\t', '\r')) {
-            "'$raw"
-        } else {
-            raw
-        }
+        val firstNonWs = raw.trimStart()
+        val hasFormulaStart = raw.isNotEmpty() && raw[0] in charArrayOf('=', '+', '-', '@', '\t', '\r', '\n')
+        val hasTrimmedFormula = firstNonWs.isNotEmpty() && firstNonWs[0] in charArrayOf('=', '+', '-', '@')
+        val neutralized = if (hasFormulaStart || hasTrimmedFormula) "'$raw" else raw
         val escaped = neutralized.replace("\"", "\"\"")
         return "\"$escaped\""
     }

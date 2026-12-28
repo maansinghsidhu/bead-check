@@ -25,6 +25,7 @@ class WeldExportFormatterTest {
         assertEquals("\"'@SUM(A1:A2)\"", WeldExportFormatter.sanitizeCsvCell("@SUM(A1:A2)"))
         assertEquals("\"'\tbad\"", WeldExportFormatter.sanitizeCsvCell("\tbad"))
         assertEquals("\"'\\rbad\"".replace("\\r", "\r"), WeldExportFormatter.sanitizeCsvCell("\rbad"))
+        assertEquals("\"' =cmd\"", WeldExportFormatter.sanitizeCsvCell(" =cmd"))
         assertEquals("\"1/8 Fillet\"", WeldExportFormatter.sanitizeCsvCell("1/8 Fillet"))
     }
 

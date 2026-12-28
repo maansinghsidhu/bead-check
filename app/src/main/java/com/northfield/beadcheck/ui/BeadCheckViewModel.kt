@@ -6,6 +6,7 @@ import android.net.Uri
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.northfield.beadcheck.BeadCheckApplication
 import com.northfield.beadcheck.data.ai.BeadCriticAiRepository
@@ -45,6 +46,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.io.ByteArrayOutputStream
 import java.io.File
 
 enum class BeadCheckTab {
@@ -72,7 +74,10 @@ data class BeadCheckUiState(
     val snackbarEvent: String? = null,
 )
 
-class BeadCheckViewModel(application: Application) : AndroidViewModel(application) {
+class BeadCheckViewModel(
+    application: Application,
+    private val savedStateHandle: SavedStateHandle,
+) : AndroidViewModel(application) {
 
     private val prefsRepo = ShopPreferencesRepository(application)
     private val dao = BeadCheckDatabase.getInstance(application).beadCheckDao()
@@ -80,8 +85,11 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
     private val aiRepo = BeadCriticAiRepository(application)
     private val syncRepo = CloudSyncRepository(application, dao)
 
-    private val selectedTab = MutableStateFlow(BeadCheckTab.MATRIX)
-    private val showPaywall = MutableStateFlow(false)
+    private val initialTab = savedStateHandle.get<String>("selected_tab")
+        ?.let { runCatching { BeadCheckTab.valueOf(it) }.getOrNull() }
+        ?: BeadCheckTab.MATRIX
+    private val selectedTab = MutableStateFlow(initialTab)
+    private val showPaywall = MutableStateFlow(savedStateHandle.get<Boolean>("show_paywall") ?: false)
     private val latestCritique = MutableStateFlow<AiBeadCritique?>(null)
     private val isAnalyzing = MutableStateFlow(false)
     private val snackbarEvent = MutableStateFlow<String?>(null)
@@ -141,30 +149,33 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun selectTab(tab: BeadCheckTab) {
         selectedTab.value = tab
+        savedStateHandle["selected_tab"] = tab.name
     }
 
     fun handleLaunchIntentAction(action: String?) {
         when (action) {
             "com.northfield.beadcheck.ACTION_OPEN_MATRIX_MIG" -> {
-                selectedTab.value = BeadCheckTab.MATRIX
+                selectTab(BeadCheckTab.MATRIX)
                 selectProcess(WeldProcess.GMAW)
             }
             "com.northfield.beadcheck.ACTION_OPEN_MATRIX_TIG" -> {
-                selectedTab.value = BeadCheckTab.MATRIX
+                selectTab(BeadCheckTab.MATRIX)
                 selectProcess(WeldProcess.GTAW)
             }
             "com.northfield.beadcheck.ACTION_OPEN_CRITIC" -> {
-                selectedTab.value = BeadCheckTab.CRITIC
+                selectTab(BeadCheckTab.CRITIC)
             }
         }
     }
 
     fun openPaywall() {
         showPaywall.value = true
+        savedStateHandle["show_paywall"] = true
     }
 
     fun dismissPaywall() {
         showPaywall.value = false
+        savedStateHandle["show_paywall"] = false
     }
 
     fun clearSnackbar() {
@@ -211,7 +222,8 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
 
     private fun updateSetup(transform: (WeldSetupInput) -> WeldSetupInput) {
         viewModelScope.launch {
-            val next = transform(uiState.value.prefs.setupInput)
+            val current = prefsRepo.getSnapshot().setupInput
+            val next = transform(current)
             prefsRepo.saveSetupInput(next)
             BeadCheckGlanceWidget.refreshAll(getApplication())
         }
@@ -219,17 +231,15 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
 
     fun toggleGloveMode() {
         viewModelScope.launch {
-            prefsRepo.setShopGloveMode(!uiState.value.prefs.shopGloveMode)
+            val current = prefsRepo.getSnapshot().shopGloveMode
+            prefsRepo.setShopGloveMode(!current)
         }
     }
 
     fun toggleUnitSystem() {
         viewModelScope.launch {
-            val next = if (uiState.value.prefs.unitSystem == UnitSystem.IMPERIAL) {
-                UnitSystem.METRIC
-            } else {
-                UnitSystem.IMPERIAL
-            }
+            val current = prefsRepo.getSnapshot().unitSystem
+            val next = if (current == UnitSystem.IMPERIAL) UnitSystem.METRIC else UnitSystem.IMPERIAL
             prefsRepo.setUnitSystem(next)
             BeadCheckGlanceWidget.refreshAll(getApplication())
         }
@@ -441,7 +451,9 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
     fun importRecipesFromUri(uri: Uri) {
         viewModelScope.launch(Dispatchers.IO) {
             val bytes = runCatching {
-                getApplication<Application>().contentResolver.openInputStream(uri)?.use { it.readBytes() }
+                getApplication<Application>().contentResolver.openInputStream(uri)?.use { stream ->
+                    readBoundedBytes(stream, WeldExportFormatter.MAX_IMPORT_BYTES + 1)
+                }
             }.getOrNull()
             if (bytes == null) {
                 snackbarEvent.value = "import_error"
@@ -502,6 +514,17 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
         viewModelScope.launch {
             syncRepo.syncAll()
         }
+    }
+
+    private fun readBoundedBytes(stream: java.io.InputStream, maxBytes: Int): ByteArray {
+        val out = ByteArrayOutputStream()
+        val buf = ByteArray(8192)
+        while (out.size() < maxBytes) {
+            val read = stream.read(buf, 0, minOf(buf.size, maxBytes - out.size()))
+            if (read <= 0) break
+            out.write(buf, 0, read)
+        }
+        return out.toByteArray()
     }
 
     private data class TransientUi(
