@@ -45,7 +45,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -123,13 +122,14 @@ private fun AiCriticCard(
     onOpenPaywall: () -> Unit,
 ) {
     val context = LocalContext.current
-    var pendingCameraUri by remember { mutableStateOf<Uri?>(null) }
+    var pendingCameraUriStr by rememberSaveable { mutableStateOf<String?>(null) }
 
     val takePictureLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicture(),
     ) { success ->
-        if (success && pendingCameraUri != null) {
-            onRunCritique(pendingCameraUri)
+        val uriStr = pendingCameraUriStr
+        if (success && uriStr != null) {
+            onRunCritique(Uri.parse(uriStr))
         }
     }
     val cameraPermLauncher = rememberLauncherForActivityResult(
@@ -137,8 +137,8 @@ private fun AiCriticCard(
     ) { granted ->
         if (granted) {
             val uri = createPhotoUri(context)
-            pendingCameraUri = uri
-            takePictureLauncher.launch(uri)
+            pendingCameraUriStr = uri.toString()
+            runCatching { takePictureLauncher.launch(uri) }
         }
     }
     val pickPhotoLauncher = rememberLauncherForActivityResult(
@@ -187,8 +187,8 @@ private fun AiCriticCard(
                         ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
                             PackageManager.PERMISSION_GRANTED -> {
                             val uri = createPhotoUri(context)
-                            pendingCameraUri = uri
-                            takePictureLauncher.launch(uri)
+                            pendingCameraUriStr = uri.toString()
+                            runCatching { takePictureLauncher.launch(uri) }
                         }
                         else -> cameraPermLauncher.launch(Manifest.permission.CAMERA)
                     }

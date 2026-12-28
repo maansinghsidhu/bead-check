@@ -17,7 +17,9 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.CheckCircle
@@ -163,7 +165,11 @@ private fun FleetMachinesHeader(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Text(text = stringResource(R.string.fleet_machines_header), style = MaterialTheme.typography.titleMedium)
+        Text(
+            text = stringResource(R.string.fleet_machines_header),
+            style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f),
+        )
         OutlinedButton(
             onClick = onClickAdd,
             modifier = Modifier
@@ -292,13 +298,18 @@ private fun AddMachineDialog(
         modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = { Text(text = stringResource(R.string.machine_dialog_title)) },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Column(
+                modifier = Modifier.verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
                 OutlinedTextField(
                     value = machineName,
                     onValueChange = { machineName = it },
                     placeholder = { Text(text = stringResource(R.string.machine_name_hint)) },
                     singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("input_machine_name"),
                 )
                 Text(text = stringResource(R.string.machine_brand_label), style = MaterialTheme.typography.labelLarge)
                 FlowRow(
@@ -317,12 +328,20 @@ private fun AddMachineDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = { onSave(machineName, selectedBrand) }) {
+            TextButton(
+                onClick = { onSave(machineName, selectedBrand) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("btn_confirm_add_machine"),
+            ) {
                 Text(text = stringResource(R.string.save_btn))
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            TextButton(
+                onClick = onDismiss,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
                 Text(text = stringResource(R.string.cancel_btn))
             }
         },
@@ -390,7 +409,7 @@ private fun RecipeCard(
                         modifier = Modifier.size(16.dp),
                     )
                     Spacer(modifier = Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.export_wps_pdf_btn), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(text = stringResource(R.string.export_wps_pdf_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }

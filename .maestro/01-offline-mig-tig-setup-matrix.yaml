@@ -1,0 +1,45 @@
+appId: com.northfield.beadcheck
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "panel_telemetry_readout"
+- takeScreenshot: "01-matrix-mig-cold-start"
+- tapOn:
+    id: "chip_process_gtaw"
+- scrollUntilVisible:
+    element:
+      id: "chip_material_aluminum"
+    direction: DOWN
+- tapOn:
+    id: "chip_material_aluminum"
+- scrollUntilVisible:
+    element:
+      id: "chip_thickness_in_1_4"
+    direction: DOWN
+- tapOn:
+    id: "chip_thickness_in_1_4"
+- tapOn:
+    id: "btn_toggle_units"
+- tapOn:
+    id: "btn_toggle_glove"
+- takeScreenshot: "01-matrix-tig-aluminum-glove"
+- tapOn:
+    id: "btn_toggle_glove"
+- tapOn:
+    id: "btn_toggle_units"
+- scrollUntilVisible:
+    element:
+      id: "btn_save_recipe"
+    direction: DOWN
+- tapOn:
+    id: "btn_save_recipe"
+- tapOn:
+    id: "input_recipe_title"
+- inputText: "Alum 1/4 TIG"
+- tapOn:
+    id: "btn_confirm_save_recipe"
+- tapOn:
+    id: "nav_fleet"
+- assertVisible: "Alum 1/4 TIG"
+- takeScreenshot: "01-fleet-saved-recipe"
