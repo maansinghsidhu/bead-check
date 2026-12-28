@@ -73,19 +73,6 @@ import com.northfield.beadcheck.domain.model.WeldSetupInput
 import com.northfield.beadcheck.ui.BeadCheckUiState
 import com.northfield.beadcheck.ui.theme.TelemetryNumberStyle
 
-data class SetupMatrixActions(
-    val onSelectProcess: (WeldProcess) -> Unit = {},
-    val onSelectMaterial: (BaseMaterial) -> Unit = {},
-    val onSelectThickness: (PlateThickness) -> Unit = {},
-    val onSelectJoint: (JointType) -> Unit = {},
-    val onSelectPosition: (WeldPosition) -> Unit = {},
-    val onSelectStickRod: (StickRodSpec) -> Unit = {},
-    val onSelectBrand: (MachineBrand) -> Unit = {},
-    val onSaveRecipe: (String) -> Unit = {},
-    val onExportCsv: () -> Unit = {},
-    val onExportWpsPdf: () -> Unit = {},
-)
-
 @Composable
 fun SetupMatrixScreen(
     uiState: BeadCheckUiState,

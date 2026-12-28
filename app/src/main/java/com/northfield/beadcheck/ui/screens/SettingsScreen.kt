@@ -57,20 +57,6 @@ private val SUPPORTED_LANGUAGES = listOf(
     "ar" to "العربية",
 )
 
-data class SettingsActions(
-    val onSetThemeMode: (ThemeMode) -> Unit = {},
-    val onSetDynamicColor: (Boolean) -> Unit = {},
-    val onToggleGloveMode: () -> Unit = {},
-    val onToggleUnits: () -> Unit = {},
-    val onSetLanguageTag: (String) -> Unit = {},
-    val onSetQaPreviewPro: (Boolean) -> Unit = {},
-    val onOpenPaywall: () -> Unit = {},
-    val onRestorePurchases: () -> Unit = {},
-    val onSignInGoogle: (Activity) -> Unit = {},
-    val onSignOut: () -> Unit = {},
-    val onSyncNow: () -> Unit = {},
-)
-
 @Composable
 fun SettingsScreen(
     uiState: BeadCheckUiState,

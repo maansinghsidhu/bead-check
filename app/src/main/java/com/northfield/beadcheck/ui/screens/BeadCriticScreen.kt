@@ -178,72 +178,32 @@ private fun AiCriticCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = {
-                        when {
-                            !uiState.isPro -> onOpenPaywall()
-                            ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
-                                PackageManager.PERMISSION_GRANTED -> {
-                                val uri = createPhotoUri(context)
-                                pendingCameraUri = uri
-                                takePictureLauncher.launch(uri)
-                            }
-                            else -> cameraPermLauncher.launch(Manifest.permission.CAMERA)
+            AiActionButtons(
+                isPro = uiState.isPro,
+                minHeight = minHeight,
+                onSnapPhoto = {
+                    when {
+                        !uiState.isPro -> onOpenPaywall()
+                        ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
+                            PackageManager.PERMISSION_GRANTED -> {
+                            val uri = createPhotoUri(context)
+                            pendingCameraUri = uri
+                            takePictureLauncher.launch(uri)
                         }
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = minHeight)
-                        .testTag("btn_snap_bead_photo"),
-                    shape = RoundedCornerShape(12.dp),
-                ) {
-                    Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.critic_take_photo), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-                OutlinedButton(
-                    onClick = {
-                        if (!uiState.isPro) {
-                            onOpenPaywall()
-                        } else {
-                            pickPhotoLauncher.launch(
-                                PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
-                            )
-                        }
-                    },
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = minHeight)
-                        .testTag("btn_pick_bead_photo"),
-                    shape = RoundedCornerShape(12.dp),
-                ) {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(text = stringResource(R.string.critic_pick_photo), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                }
-            }
-            OutlinedButton(
-                onClick = { if (!uiState.isPro) onOpenPaywall() else onRunCritique(null) },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = minHeight)
-                    .testTag("btn_run_sample_audit"),
-                shape = RoundedCornerShape(12.dp),
-            ) {
-                Text(
-                    text = if (uiState.isPro) {
-                        stringResource(R.string.critic_run_sample)
+                        else -> cameraPermLauncher.launch(Manifest.permission.CAMERA)
+                    }
+                },
+                onPickPhoto = {
+                    if (!uiState.isPro) {
+                        onOpenPaywall()
                     } else {
-                        stringResource(R.string.critic_pro_locked)
-                    },
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
-            }
+                        pickPhotoLauncher.launch(
+                            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly),
+                        )
+                    }
+                },
+                onRunSample = { if (!uiState.isPro) onOpenPaywall() else onRunCritique(null) },
+            )
             if (uiState.isAnalyzingBead) {
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
@@ -261,6 +221,63 @@ private fun AiCriticCard(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun AiActionButtons(
+    isPro: Boolean,
+    minHeight: Dp,
+    onSnapPhoto: () -> Unit,
+    onPickPhoto: () -> Unit,
+    onRunSample: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onSnapPhoto,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = minHeight)
+                .testTag("btn_snap_bead_photo"),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Icon(Icons.Outlined.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.size(6.dp))
+            Text(text = stringResource(R.string.critic_take_photo), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        OutlinedButton(
+            onClick = onPickPhoto,
+            modifier = Modifier
+                .weight(1f)
+                .heightIn(min = minHeight)
+                .testTag("btn_pick_bead_photo"),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Icon(Icons.Outlined.PhotoLibrary, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.size(6.dp))
+            Text(text = stringResource(R.string.critic_pick_photo), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+    }
+    OutlinedButton(
+        onClick = onRunSample,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = minHeight)
+            .testTag("btn_run_sample_audit"),
+        shape = RoundedCornerShape(12.dp),
+    ) {
+        Text(
+            text = if (isPro) {
+                stringResource(R.string.critic_run_sample)
+            } else {
+                stringResource(R.string.critic_pro_locked)
+            },
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+        )
     }
 }
 

@@ -36,6 +36,7 @@ import com.northfield.beadcheck.domain.model.WeldProcess
 import com.northfield.beadcheck.domain.model.WeldSetupInput
 import com.northfield.beadcheck.widget.BeadCheckGlanceWidget
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -84,7 +85,7 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
     private val isAnalyzing = MutableStateFlow(false)
     private val snackbarEvent = MutableStateFlow<String?>(null)
 
-    private val transientFlow = combine(
+    private val transientFlow: Flow<TransientUi> = combine(
         selectedTab,
         showPaywall,
         latestCritique,
@@ -94,7 +95,7 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
         TransientUi(tab, paywall, critique, analyzing, snack)
     }
 
-    private val dataFlow = combine(
+    private val dataFlow: Flow<PersistedUi> = combine(
         prefsRepo.preferencesFlow,
         billingRepo.billingState,
         dao.observeMachines(),
@@ -108,7 +109,7 @@ class BeadCheckViewModel(application: Application) : AndroidViewModel(applicatio
         dataFlow,
         syncRepo.syncState,
         transientFlow,
-    ) { persisted, sync, ui ->
+    ) { persisted: PersistedUi, sync: CloudSyncState, ui: TransientUi ->
         val setup = persisted.prefs.setupInput
         val isPro = persisted.billing.isPlayProActive || persisted.prefs.qaPreviewPro
         BeadCheckUiState(

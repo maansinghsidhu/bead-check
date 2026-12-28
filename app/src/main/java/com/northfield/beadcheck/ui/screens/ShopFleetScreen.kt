@@ -61,19 +61,6 @@ import com.northfield.beadcheck.data.local.WelderMachineEntity
 import com.northfield.beadcheck.domain.model.MachineBrand
 import com.northfield.beadcheck.ui.BeadCheckUiState
 
-data class ShopFleetActions(
-    val onAddMachine: (String, MachineBrand, Int) -> Unit = { _, _, _ -> },
-    val onSelectMachine: (WelderMachineEntity) -> Unit = {},
-    val onDeleteMachine: (String) -> Unit = {},
-    val onLoadRecipe: (WeldRecipeEntity) -> Unit = {},
-    val onDeleteRecipe: (String) -> Unit = {},
-    val onExportJson: () -> Unit = {},
-    val onImportJson: () -> Unit = {},
-    val onGenerateWpsPdf: (String, String) -> Unit = { _, _ -> },
-    val onToggleAuditPass: (String, Boolean) -> Unit = { _, _ -> },
-    val onOpenPaywall: () -> Unit = {},
-)
-
 @Composable
 fun ShopFleetScreen(
     uiState: BeadCheckUiState,
