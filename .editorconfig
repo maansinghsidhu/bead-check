@@ -11,3 +11,7 @@ ktlint_function_naming_ignore_when_annotated_with = Composable
 ktlint_standard_backing-property-naming = disabled
 ktlint_standard_function-naming = enabled
 ktlint_standard_max-line-length = enabled
+ktlint_standard_function-signature = disabled
+ktlint_standard_class-signature = disabled
+ktlint_standard_multiline-expression-wrapping = disabled
+ktlint_standard_property-wrapping = disabled
