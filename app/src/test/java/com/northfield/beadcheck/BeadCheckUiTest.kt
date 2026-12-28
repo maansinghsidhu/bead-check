@@ -5,6 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.northfield.beadcheck.data.billing.BillingUiState
 import com.northfield.beadcheck.domain.engine.WeldParameterEngine
@@ -49,9 +50,11 @@ class BeadCheckUiTest {
         }
 
         composeRule.onNodeWithTag("panel_telemetry_readout").assertIsDisplayed()
-        composeRule.onNodeWithTag("chip_process_gtaw").performClick()
+        composeRule.onNodeWithTag("chip_process_gtaw").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertEquals(WeldProcess.GTAW, selectedProc)
-        composeRule.onNodeWithTag("chip_material_aluminum").performClick()
+        composeRule.onNodeWithTag("chip_material_aluminum").performScrollTo().performClick()
+        composeRule.waitForIdle()
         assertEquals(BaseMaterial.ALUMINUM, selectedMaterial)
     }
 
@@ -118,8 +121,9 @@ class BeadCheckUiTest {
             }
         }
 
-        composeRule.onNodeWithTag("btn_buy_yearly").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_buy_monthly").assertIsDisplayed()
-        composeRule.onNodeWithTag("btn_buy_lifetime").assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onNodeWithTag("btn_buy_yearly").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_buy_monthly").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_buy_lifetime").performScrollTo().assertIsDisplayed()
     }
 }

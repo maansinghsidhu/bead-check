@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,10 +16,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BookmarkAdd
 import androidx.compose.material.icons.outlined.Lock
@@ -84,43 +84,38 @@ fun SetupMatrixScreen(
     val minTapHeight = if (gloveMode) 56.dp else 48.dp
     var showSaveDialog by rememberSaveable { mutableStateOf(false) }
 
-    LazyColumn(
+    Column(
         modifier = modifier
             .fillMaxSize()
+            .verticalScroll(rememberScrollState())
+            .padding(16.dp)
             .testTag("screen_matrix"),
-        contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        item { TelemetryReadoutPanel(uiState = uiState, gloveMode = gloveMode) }
-        item { ProcessAxisSection(setup.process, minTapHeight, actions.onSelectProcess) }
-        item {
-            MaterialThicknessSection(
-                material = setup.material,
-                thickness = setup.thickness,
-                unitSystem = uiState.prefs.unitSystem,
-                minTapHeight = minTapHeight,
-                onSelectMaterial = actions.onSelectMaterial,
-                onSelectThickness = actions.onSelectThickness,
-            )
-        }
-        item {
-            JointPositionSection(
-                setup = setup,
-                minTapHeight = minTapHeight,
-                actions = actions,
-            )
-        }
-        item { MachineSpecsCard(params = uiState.params) }
-        item {
-            MatrixExportActions(
-                isPro = uiState.isPro,
-                minTapHeight = minTapHeight,
-                onOpenSave = { showSaveDialog = true },
-                onExportCsv = actions.onExportCsv,
-                onExportWpsPdf = actions.onExportWpsPdf,
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-        }
+        TelemetryReadoutPanel(uiState = uiState, gloveMode = gloveMode)
+        ProcessAxisSection(setup.process, minTapHeight, actions.onSelectProcess)
+        MaterialThicknessSection(
+            material = setup.material,
+            thickness = setup.thickness,
+            unitSystem = uiState.prefs.unitSystem,
+            minTapHeight = minTapHeight,
+            onSelectMaterial = actions.onSelectMaterial,
+            onSelectThickness = actions.onSelectThickness,
+        )
+        JointPositionSection(
+            setup = setup,
+            minTapHeight = minTapHeight,
+            actions = actions,
+        )
+        MachineSpecsCard(params = uiState.params)
+        MatrixExportActions(
+            isPro = uiState.isPro,
+            minTapHeight = minTapHeight,
+            onOpenSave = { showSaveDialog = true },
+            onExportCsv = actions.onExportCsv,
+            onExportWpsPdf = actions.onExportWpsPdf,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
     }
 
     if (showSaveDialog) {
