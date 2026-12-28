@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -104,176 +105,20 @@ fun BeadProfileCanvas(
                 .height(175.dp)
                 .semantics { contentDescription = canvasDesc },
         ) {
-            val w = size.width
-            val h = size.height
-            val plateTop = h * 0.46f
-            val plateBottom = h * 0.84f
-            val plateThick = plateBottom - plateTop
-            val cx = w * 0.5f
-
-            // Subtle shop blueprint grid lines
-            val gridColor = Color(0xFF1E293B)
-            val stepX = w / 10f
-            for (i in 1..9) {
-                drawLine(gridColor, Offset(stepX * i, 0f), Offset(stepX * i, h), strokeWidth = 1f)
-            }
-            val stepY = h / 6f
-            for (j in 1..5) {
-                drawLine(gridColor, Offset(0f, stepY * j), Offset(w, stepY * j), strokeWidth = 1f)
-            }
-
-            // Heat-Affected Zone (HAZ) thermal gradient beneath weld pool
-            val hazHalfW = (w * 0.20f) + (hazAnim * w * 0.16f)
-            val hazDepth = plateThick * (0.55f + penAnim * 0.52f)
-            drawOval(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        MoltenAmberGraphic.copy(alpha = 0.42f),
-                        Color(0xFF7C2D12).copy(alpha = 0.22f),
-                        Color.Transparent,
-                    ),
-                    center = Offset(cx, plateTop + plateThick * 0.35f),
-                    radius = hazHalfW,
-                ),
-                topLeft = Offset(cx - hazHalfW, plateTop - 16f),
-                size = Size(hazHalfW * 2f, hazDepth + 32f),
-            )
-
-            // Base Steel Plates (geometry adapts subtly to Butt vs Fillet/Lap/Corner)
-            val gapHalf = if (jointType == JointType.BUTT) w * 0.028f else w * 0.014f
-            val steelBrush = Brush.verticalGradient(
-                colors = listOf(Color(0xFF64748B), Color(0xFF334155)),
-                startY = plateTop,
-                endY = plateBottom,
-            )
-
-            val leftPlate = Path().apply {
-                moveTo(w * 0.06f, plateTop)
-                lineTo(cx - gapHalf, plateTop)
-                lineTo(cx - gapHalf * 0.4f, plateBottom)
-                lineTo(w * 0.06f, plateBottom)
-                close()
-            }
-            drawPath(leftPlate, brush = steelBrush)
-
-            val rightPlate = Path().apply {
-                val topOffset = if (jointType == JointType.LAP) -plateThick * 0.28f else 0f
-                moveTo(cx + gapHalf, plateTop + topOffset)
-                lineTo(w * 0.94f, plateTop + topOffset)
-                lineTo(w * 0.94f, plateBottom)
-                lineTo(cx + gapHalf * 0.4f, plateBottom)
-                close()
-            }
-            drawPath(rightPlate, brush = steelBrush)
-
-            // Undercut notches along plate toes when voltage is excessive
-            if (undercutAnim > 0.08f) {
-                val beadHalf = w * (0.11f + widthAnim * 0.13f)
-                val notchR = (undercutAnim * 11f).coerceAtMost(12f)
-                drawCircle(
-                    color = Color(0xFF0C1016),
-                    radius = notchR,
-                    center = Offset(cx - beadHalf, plateTop + 2f),
-                )
-                drawCircle(
-                    color = Color(0xFF0C1016),
-                    radius = notchR,
-                    center = Offset(cx + beadHalf, plateTop + 2f),
-                )
-            }
-
-            // Weld Bead Cross-Section (Crown + Root Penetration)
-            val beadHalfW = w * (0.11f + widthAnim * 0.13f)
-            val crownPeakY = plateTop - (crownAnim * h * 0.25f)
-            val rootDepthY = plateTop + (penAnim * plateThick * 1.08f)
-
-            val weldPath = Path().apply {
-                moveTo(cx - beadHalfW, plateTop)
-                cubicTo(
-                    cx - beadHalfW * 0.55f,
-                    crownPeakY,
-                    cx + beadHalfW * 0.55f,
-                    crownPeakY,
-                    cx + beadHalfW,
-                    plateTop,
-                )
-                cubicTo(
-                    cx + beadHalfW * 0.72f,
-                    rootDepthY * 0.92f,
-                    cx - beadHalfW * 0.72f,
-                    rootDepthY * 0.92f,
-                    cx - beadHalfW,
-                    plateTop,
-                )
-                close()
-            }
-
-            drawPath(
-                path = weldPath,
-                brush = Brush.verticalGradient(
-                    colors = listOf(
-                        ArcBlueGraphic.copy(alpha = 0.95f),
-                        Color(0xFF60A5FA),
-                        statusColor.copy(alpha = 0.88f),
-                    ),
-                    startY = crownPeakY,
-                    endY = rootDepthY,
-                ),
-            )
-            drawPath(
-                path = weldPath,
-                color = Color.White.copy(alpha = 0.75f),
-                style = Stroke(width = 2.2f, cap = StrokeCap.Round),
-            )
-
-            // Burn-through drip warning on underside
-            if (simulation.riskStatus == BeadRiskStatus.BURN_THROUGH) {
-                val drip = Path().apply {
-                    moveTo(cx - w * 0.05f, plateBottom)
-                    quadraticTo(cx, plateBottom + h * 0.14f, cx + w * 0.05f, plateBottom)
-                    close()
-                }
-                drawPath(drip, color = BeadCriticalDark.copy(alpha = 0.85f))
-            }
-
-            // Parametric Spatter Droplets
-            val spatterCount = (simulation.spatterIntensity * 12).toInt().coerceIn(0, 12)
-            for (idx in 0 until spatterCount) {
-                val side = if (idx % 2 == 0) -1f else 1f
-                val dist = beadHalfW + 14f + (idx * 13f)
-                val sx = (cx + side * dist).coerceIn(w * 0.08f, w * 0.92f)
-                val sy = plateTop - 4f - ((idx % 3) * 5f)
-                drawCircle(
-                    color = MoltenAmberGraphic,
-                    radius = 2.4f + (idx % 2) * 1.1f,
-                    center = Offset(sx, sy),
-                )
-            }
-        }
-
-        // Diagnostic Status Strip + Legend
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .clip(RoundedCornerShape(8.dp))
-                .background(statusColor.copy(alpha = 0.16f))
-                .padding(horizontal = 10.dp, vertical = 7.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Box(
-                modifier = Modifier
-                    .size(10.dp)
-                    .clip(CircleShape)
-                    .background(statusColor),
-            )
-            Text(
-                text = canvasDesc,
-                color = Color(0xFFF1F5F9),
-                style = MaterialTheme.typography.labelLarge,
+            drawBeadCrossSection(
+                jointType = jointType,
+                crownAnim = crownAnim,
+                penAnim = penAnim,
+                hazAnim = hazAnim,
+                widthAnim = widthAnim,
+                undercutAnim = undercutAnim,
+                spatterIntensity = simulation.spatterIntensity,
+                burnThrough = simulation.riskStatus == BeadRiskStatus.BURN_THROUGH,
+                statusColor = statusColor,
             )
         }
 
+        StatusStrip(statusColor = statusColor, canvasDesc = canvasDesc)
         Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween,
@@ -285,22 +130,162 @@ fun BeadProfileCanvas(
     }
 }
 
+private fun DrawScope.drawBeadCrossSection(
+    jointType: JointType,
+    crownAnim: Float,
+    penAnim: Float,
+    hazAnim: Float,
+    widthAnim: Float,
+    undercutAnim: Float,
+    spatterIntensity: Float,
+    burnThrough: Boolean,
+    statusColor: Color,
+) {
+    val w = size.width
+    val h = size.height
+    val plateTop = h * 0.46f
+    val plateBottom = h * 0.84f
+    val plateThick = plateBottom - plateTop
+    val cx = w * 0.5f
+
+    drawGrid(w, h)
+    drawHazHalo(cx, w, plateTop, plateThick, hazAnim, penAnim)
+    drawBasePlates(w, cx, plateTop, plateBottom, plateThick, jointType)
+
+    val beadHalfW = w * (0.11f + widthAnim * 0.13f)
+    if (undercutAnim > 0.08f) {
+        val notchR = (undercutAnim * 11f).coerceAtMost(12f)
+        drawCircle(color = Color(0xFF0C1016), radius = notchR, center = Offset(cx - beadHalfW, plateTop + 2f))
+        drawCircle(color = Color(0xFF0C1016), radius = notchR, center = Offset(cx + beadHalfW, plateTop + 2f))
+    }
+
+    val crownPeakY = plateTop - (crownAnim * h * 0.25f)
+    val rootDepthY = plateTop + (penAnim * plateThick * 1.08f)
+    val weldPath = Path().apply {
+        moveTo(cx - beadHalfW, plateTop)
+        cubicTo(cx - beadHalfW * 0.55f, crownPeakY, cx + beadHalfW * 0.55f, crownPeakY, cx + beadHalfW, plateTop)
+        cubicTo(cx + beadHalfW * 0.72f, rootDepthY * 0.92f, cx - beadHalfW * 0.72f, rootDepthY * 0.92f, cx - beadHalfW, plateTop)
+        close()
+    }
+    drawPath(
+        path = weldPath,
+        brush = Brush.verticalGradient(
+            colors = listOf(ArcBlueGraphic.copy(alpha = 0.95f), Color(0xFF60A5FA), statusColor.copy(alpha = 0.88f)),
+            startY = crownPeakY,
+            endY = rootDepthY,
+        ),
+    )
+    drawPath(path = weldPath, color = Color.White.copy(alpha = 0.75f), style = Stroke(width = 2.2f, cap = StrokeCap.Round))
+
+    if (burnThrough) {
+        val drip = Path().apply {
+            moveTo(cx - w * 0.05f, plateBottom)
+            quadraticTo(cx, plateBottom + h * 0.14f, cx + w * 0.05f, plateBottom)
+            close()
+        }
+        drawPath(drip, color = BeadCriticalDark.copy(alpha = 0.85f))
+    }
+
+    val spatterCount = (spatterIntensity * 12).toInt().coerceIn(0, 12)
+    for (idx in 0 until spatterCount) {
+        val side = if (idx % 2 == 0) -1f else 1f
+        val dist = beadHalfW + 14f + (idx * 13f)
+        val sx = (cx + side * dist).coerceIn(w * 0.08f, w * 0.92f)
+        val sy = plateTop - 4f - ((idx % 3) * 5f)
+        drawCircle(color = MoltenAmberGraphic, radius = 2.4f + (idx % 2) * 1.1f, center = Offset(sx, sy))
+    }
+}
+
+private fun DrawScope.drawGrid(w: Float, h: Float) {
+    val gridColor = Color(0xFF1E293B)
+    val stepX = w / 10f
+    for (i in 1..9) {
+        drawLine(gridColor, Offset(stepX * i, 0f), Offset(stepX * i, h), strokeWidth = 1f)
+    }
+    val stepY = h / 6f
+    for (j in 1..5) {
+        drawLine(gridColor, Offset(0f, stepY * j), Offset(w, stepY * j), strokeWidth = 1f)
+    }
+}
+
+private fun DrawScope.drawHazHalo(
+    cx: Float,
+    w: Float,
+    plateTop: Float,
+    plateThick: Float,
+    hazAnim: Float,
+    penAnim: Float,
+) {
+    val hazHalfW = (w * 0.20f) + (hazAnim * w * 0.16f)
+    val hazDepth = plateThick * (0.55f + penAnim * 0.52f)
+    drawOval(
+        brush = Brush.radialGradient(
+            colors = listOf(MoltenAmberGraphic.copy(alpha = 0.42f), Color(0xFF7C2D12).copy(alpha = 0.22f), Color.Transparent),
+            center = Offset(cx, plateTop + plateThick * 0.35f),
+            radius = hazHalfW,
+        ),
+        topLeft = Offset(cx - hazHalfW, plateTop - 16f),
+        size = Size(hazHalfW * 2f, hazDepth + 32f),
+    )
+}
+
+private fun DrawScope.drawBasePlates(
+    w: Float,
+    cx: Float,
+    plateTop: Float,
+    plateBottom: Float,
+    plateThick: Float,
+    jointType: JointType,
+) {
+    val gapHalf = if (jointType == JointType.BUTT) w * 0.028f else w * 0.014f
+    val steelBrush = Brush.verticalGradient(
+        colors = listOf(Color(0xFF64748B), Color(0xFF334155)),
+        startY = plateTop,
+        endY = plateBottom,
+    )
+    val leftPlate = Path().apply {
+        moveTo(w * 0.06f, plateTop)
+        lineTo(cx - gapHalf, plateTop)
+        lineTo(cx - gapHalf * 0.4f, plateBottom)
+        lineTo(w * 0.06f, plateBottom)
+        close()
+    }
+    drawPath(leftPlate, brush = steelBrush)
+
+    val topOffset = if (jointType == JointType.LAP) -plateThick * 0.28f else 0f
+    val rightPlate = Path().apply {
+        moveTo(cx + gapHalf, plateTop + topOffset)
+        lineTo(w * 0.94f, plateTop + topOffset)
+        lineTo(w * 0.94f, plateBottom)
+        lineTo(cx + gapHalf * 0.4f, plateBottom)
+        close()
+    }
+    drawPath(rightPlate, brush = steelBrush)
+}
+
+@Composable
+private fun StatusStrip(statusColor: Color, canvasDesc: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(8.dp))
+            .background(statusColor.copy(alpha = 0.16f))
+            .padding(horizontal = 10.dp, vertical = 7.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Box(modifier = Modifier.size(10.dp).clip(CircleShape).background(statusColor))
+        Text(text = canvasDesc, color = Color(0xFFF1F5F9), style = MaterialTheme.typography.labelLarge)
+    }
+}
+
 @Composable
 private fun LegendItem(color: Color, label: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Box(
-            modifier = Modifier
-                .size(8.dp)
-                .clip(CircleShape)
-                .background(color),
-        )
-        Text(
-            text = label,
-            color = Color(0xFF9AA5B4),
-            style = MaterialTheme.typography.labelMedium,
-        )
+        Box(modifier = Modifier.size(8.dp).clip(CircleShape).background(color))
+        Text(text = label, color = Color(0xFF9AA5B4), style = MaterialTheme.typography.labelMedium)
     }
 }

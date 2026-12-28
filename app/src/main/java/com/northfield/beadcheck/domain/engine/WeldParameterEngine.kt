@@ -21,73 +21,86 @@ import kotlin.math.roundToInt
  */
 object WeldParameterEngine {
 
+    private data class GmawNominal(
+        val amps: Int,
+        val volts: Double,
+        val wfsIpm: Int,
+        val gasCfh: Int,
+        val travelIpm: Double,
+    )
+
+    private val gmawNominalMap: Map<PlateThickness, GmawNominal> = mapOf(
+        PlateThickness.GA24 to GmawNominal(42, 15.0, 125, 18, 16.0),
+        PlateThickness.GA20 to GmawNominal(60, 16.0, 155, 20, 15.0),
+        PlateThickness.GA18 to GmawNominal(80, 17.0, 195, 22, 14.0),
+        PlateThickness.GA16 to GmawNominal(102, 17.8, 240, 24, 13.0),
+        PlateThickness.GA14 to GmawNominal(125, 18.6, 285, 25, 12.0),
+        PlateThickness.IN_1_8 to GmawNominal(155, 19.8, 345, 28, 11.0),
+        PlateThickness.IN_3_16 to GmawNominal(190, 21.5, 410, 32, 10.0),
+        PlateThickness.IN_1_4 to GmawNominal(235, 25.0, 440, 35, 9.5),
+        PlateThickness.IN_3_8 to GmawNominal(275, 27.0, 495, 40, 8.5),
+        PlateThickness.IN_1_2 to GmawNominal(310, 28.5, 530, 42, 8.0),
+    )
+
+    private val gtawAmpsMap: Map<PlateThickness, Int> = mapOf(
+        PlateThickness.GA24 to 28,
+        PlateThickness.GA20 to 42,
+        PlateThickness.GA18 to 55,
+        PlateThickness.GA16 to 72,
+        PlateThickness.GA14 to 92,
+        PlateThickness.IN_1_8 to 130,
+        PlateThickness.IN_3_16 to 180,
+        PlateThickness.IN_1_4 to 225,
+        PlateThickness.IN_3_8 to 275,
+        PlateThickness.IN_1_2 to 320,
+    )
+
+    private val smawAmpsMap: Map<PlateThickness, Int> = mapOf(
+        PlateThickness.GA24 to 35,
+        PlateThickness.GA20 to 45,
+        PlateThickness.GA18 to 55,
+        PlateThickness.GA16 to 68,
+        PlateThickness.GA14 to 82,
+        PlateThickness.IN_1_8 to 105,
+        PlateThickness.IN_3_16 to 125,
+        PlateThickness.IN_1_4 to 145,
+        PlateThickness.IN_3_8 to 170,
+        PlateThickness.IN_1_2 to 195,
+    )
+
+    private val fcawNominalMap: Map<PlateThickness, Triple<Int, Double, Int>> = mapOf(
+        PlateThickness.GA24 to Triple(50, 15.5, 130),
+        PlateThickness.GA20 to Triple(65, 16.5, 160),
+        PlateThickness.GA18 to Triple(82, 17.2, 190),
+        PlateThickness.GA16 to Triple(100, 18.0, 225),
+        PlateThickness.GA14 to Triple(120, 18.8, 260),
+        PlateThickness.IN_1_8 to Triple(148, 19.8, 315),
+        PlateThickness.IN_3_16 to Triple(180, 21.2, 365),
+        PlateThickness.IN_1_4 to Triple(220, 24.0, 415),
+        PlateThickness.IN_3_8 to Triple(260, 25.8, 465),
+        PlateThickness.IN_1_2 to Triple(295, 27.2, 510),
+    )
+
     fun calculate(input: WeldSetupInput): WeldParameters {
         val base = baseTable(input)
-        val jointAmpFactor = when (input.jointType) {
-            JointType.BUTT -> 1.00
-            JointType.FILLET -> 1.07
-            JointType.LAP -> 1.04
-            JointType.CORNER -> 0.91
-        }
-        val posAmpFactor = when (input.position) {
-            WeldPosition.FLAT -> 1.00
-            WeldPosition.HORIZONTAL -> 0.96
-            WeldPosition.VERTICAL -> 0.87
-            WeldPosition.OVERHEAD -> 0.84
-        }
-        val posVoltOffset = when (input.position) {
-            WeldPosition.FLAT -> 0.0
-            WeldPosition.HORIZONTAL -> -0.3
-            WeldPosition.VERTICAL -> -0.9
-            WeldPosition.OVERHEAD -> -1.1
-        }
-
-        val trimAmpMultiplier = 1.0 + (input.wireOrAmpTrimPct / 100.0)
-        val totalAmpFactor = jointAmpFactor * posAmpFactor * trimAmpMultiplier
+        val totalAmpFactor = jointAmpFactor(input.jointType) *
+            positionAmpFactor(input.position) *
+            (1.0 + (input.wireOrAmpTrimPct / 100.0))
 
         val targetAmps = (base.amps * totalAmpFactor).roundToInt().coerceIn(20, 400)
-        val ampsMin = (targetAmps * 0.90).roundToInt().coerceAtLeast(15)
-        val ampsMax = (targetAmps * 1.10).roundToInt().coerceAtMost(420)
-
-        val targetVolts = if (input.process == WeldProcess.GTAW || input.process == WeldProcess.SMAW) {
-            (base.volts + posVoltOffset + (input.voltageTrimVolts * 0.6))
-                .coerceIn(9.5, 34.0)
-        } else {
-            (base.volts + posVoltOffset + input.voltageTrimVolts)
-                .coerceIn(13.5, 33.0)
-        }.let { (it * 10.0).roundToInt() / 10.0 }
-
+        val targetVolts = computeTargetVolts(input, base.volts)
         val wireFeedIpm = if (base.wfsIpm > 0) {
             (base.wfsIpm * totalAmpFactor).roundToInt().coerceIn(60, 750)
         } else {
             0
         }
-
-        val travelSpeedFactor = when (input.travelSpeed) {
-            TravelSpeed.SLOW -> 0.78
-            TravelSpeed.NOMINAL -> 1.0
-            TravelSpeed.FAST -> 1.24
-        }
-        val travelSpeedIpm = ((base.travelIpm * travelSpeedFactor) * 10.0).roundToInt() / 10.0
-
-        val passes = when {
-            input.thickness.inches >= 0.500 -> if (input.process == WeldProcess.GTAW) 4 else 3
-            input.thickness.inches >= 0.375 -> if (input.process == WeldProcess.GTAW) 3 else 2
-            input.thickness.inches >= 0.250 && input.process == WeldProcess.SMAW -> 2
-            else -> 1
-        }
-
-        val dialLabel = mapMachineDial(
-            brand = input.machineBrand,
-            process = input.process,
-            volts = targetVolts,
-            amps = targetAmps,
-            wfsIpm = wireFeedIpm,
-        )
+        val travelSpeedIpm = computeTravelSpeedIpm(base.travelIpm, input.travelSpeed)
+        val passes = recommendedPasses(input.thickness, input.process)
+        val dialLabel = mapMachineDial(input.machineBrand, input.process, targetVolts, targetAmps, wireFeedIpm)
 
         return WeldParameters(
-            ampsMin = ampsMin,
-            ampsMax = ampsMax,
+            ampsMin = (targetAmps * 0.90).roundToInt().coerceAtLeast(15),
+            ampsMax = (targetAmps * 1.10).roundToInt().coerceAtMost(420),
             targetAmps = targetAmps,
             targetVolts = targetVolts,
             wireFeedIpm = wireFeedIpm,
@@ -103,16 +116,60 @@ object WeldParameterEngine {
         )
     }
 
+    private fun jointAmpFactor(joint: JointType): Double = when (joint) {
+        JointType.BUTT -> 1.00
+        JointType.FILLET -> 1.07
+        JointType.LAP -> 1.04
+        JointType.CORNER -> 0.91
+    }
+
+    private fun positionAmpFactor(pos: WeldPosition): Double = when (pos) {
+        WeldPosition.FLAT -> 1.00
+        WeldPosition.HORIZONTAL -> 0.96
+        WeldPosition.VERTICAL -> 0.87
+        WeldPosition.OVERHEAD -> 0.84
+    }
+
+    private fun computeTargetVolts(input: WeldSetupInput, baseVolts: Double): Double {
+        val posOffset = when (input.position) {
+            WeldPosition.FLAT -> 0.0
+            WeldPosition.HORIZONTAL -> -0.3
+            WeldPosition.VERTICAL -> -0.9
+            WeldPosition.OVERHEAD -> -1.1
+        }
+        val raw = if (input.process == WeldProcess.GTAW || input.process == WeldProcess.SMAW) {
+            (baseVolts + posOffset + (input.voltageTrimVolts * 0.6)).coerceIn(9.5, 34.0)
+        } else {
+            (baseVolts + posOffset + input.voltageTrimVolts).coerceIn(13.5, 33.0)
+        }
+        return (raw * 10.0).roundToInt() / 10.0
+    }
+
+    private fun computeTravelSpeedIpm(baseTravel: Double, speed: TravelSpeed): Double {
+        val factor = when (speed) {
+            TravelSpeed.SLOW -> 0.78
+            TravelSpeed.NOMINAL -> 1.0
+            TravelSpeed.FAST -> 1.24
+        }
+        return ((baseTravel * factor) * 10.0).roundToInt() / 10.0
+    }
+
+    private fun recommendedPasses(t: PlateThickness, process: WeldProcess): Int = when {
+        t.inches >= 0.500 -> if (process == WeldProcess.GTAW) 4 else 3
+        t.inches >= 0.375 -> if (process == WeldProcess.GTAW) 3 else 2
+        t.inches >= 0.250 && process == WeldProcess.SMAW -> 2
+        else -> 1
+    }
+
     fun simulateBeadProfile(input: WeldSetupInput): BeadProfileSimulation {
         val vTrim = input.voltageTrimVolts
-        val wTrim = input.wireOrAmpTrimPct / 25f // -1..+1
+        val wTrim = input.wireOrAmpTrimPct / 25f
         val speedFactor = when (input.travelSpeed) {
             TravelSpeed.SLOW -> -0.35f
             TravelSpeed.NOMINAL -> 0f
             TravelSpeed.FAST -> 0.35f
         }
 
-        // Voltage flattens crown and widens bead; excess voltage creates toe undercut
         val crown = (0.46f + (wTrim * 0.22f) - (vTrim * 0.06f) - (speedFactor * 0.20f))
             .coerceIn(0.15f, 0.95f)
         val penetration = (0.50f + (wTrim * 0.26f) + (vTrim * 0.04f) - (speedFactor * 0.25f))
@@ -157,15 +214,16 @@ object WeldParameterEngine {
         amps: Int,
         wfsIpm: Int,
     ): String {
+        val wireProcess = process == WeldProcess.GMAW || process == WeldProcess.FCAW
         return when (brand) {
-            MachineBrand.MILLER -> if (process == WeldProcess.GMAW || process == WeldProcess.FCAW) {
+            MachineBrand.MILLER -> if (wireProcess) {
                 val tap = (((volts - 14.0) / 14.0) * 9.0 + 1.0).coerceIn(1.0, 10.0)
                 val wfsDial = ((wfsIpm / 600.0) * 100.0).roundToInt().coerceIn(10, 100)
                 "V %.1f / WFS %d%%".format(tap, wfsDial)
             } else {
                 "$amps A Digital"
             }
-            MachineBrand.LINCOLN -> if (process == WeldProcess.GMAW || process == WeldProcess.FCAW) {
+            MachineBrand.LINCOLN -> if (wireProcess) {
                 val letters = listOf("A", "B", "C", "D", "E", "F", "G", "H", "I", "J")
                 val idx = (((volts - 14.5) / 13.5) * 9.0).roundToInt().coerceIn(0, letters.lastIndex)
                 val wfsKnob = ((wfsIpm / 600.0) * 9.0 + 1.0).coerceIn(1.0, 10.0)
@@ -173,7 +231,7 @@ object WeldParameterEngine {
             } else {
                 "$amps A Output"
             }
-            MachineBrand.HOBART -> if (process == WeldProcess.GMAW || process == WeldProcess.FCAW) {
+            MachineBrand.HOBART -> if (wireProcess) {
                 val tap = (((volts - 14.5) / 10.5) * 4.0 + 1.0).roundToInt().coerceIn(1, 5)
                 val wfsKnob = ((wfsIpm / 550.0) * 100.0).roundToInt().coerceIn(10, 100)
                 "Tap $tap / Feed $wfsKnob"
@@ -202,16 +260,16 @@ object WeldParameterEngine {
     )
 
     private fun baseTable(input: WeldSetupInput): BaseCurve {
-        val t = input.thickness
         return when (input.process) {
-            WeldProcess.GMAW -> gmawCurve(input.material, t)
-            WeldProcess.GTAW -> gtawCurve(input.material, t)
-            WeldProcess.SMAW -> smawCurve(input.material, t, input.stickRod)
-            WeldProcess.FCAW -> fcawCurve(input.material, t)
+            WeldProcess.GMAW -> gmawCurve(input.material, input.thickness)
+            WeldProcess.GTAW -> gtawCurve(input.material, input.thickness)
+            WeldProcess.SMAW -> smawCurve(input.material, input.thickness, input.stickRod)
+            WeldProcess.FCAW -> fcawCurve(input.material, input.thickness)
         }
     }
 
     private fun gmawCurve(material: BaseMaterial, t: PlateThickness): BaseCurve {
+        val nominal = gmawNominalMap.getValue(t)
         val isAl = material == BaseMaterial.ALUMINUM
         val isSs = material == BaseMaterial.STAINLESS_STEEL
         val gas = when (material) {
@@ -219,13 +277,7 @@ object WeldParameterEngine {
             BaseMaterial.STAINLESS_STEEL -> "98/2 Ar-O2 (Tri-Mix)"
             BaseMaterial.ALUMINUM -> "100% Argon"
         }
-        val wireSize = when {
-            isAl -> if (t.inches >= 0.188) ".047\" (3/64\")" else ".035\" Spool Gun"
-            t.inches <= 0.048 -> ".023\" (0.6mm)"
-            t.inches <= 0.188 -> ".030\" (0.8mm)"
-            t.inches <= 0.375 -> ".035\" (0.9mm)"
-            else -> ".045\" (1.2mm)"
-        }
+        val wireSize = gmawWireSize(isAl, t)
         val filler = when (material) {
             BaseMaterial.MILD_STEEL -> "ER70S-6 $wireSize"
             BaseMaterial.STAINLESS_STEEL -> "ER308LSi $wireSize"
@@ -236,33 +288,29 @@ object WeldParameterEngine {
             t.inches >= 0.250 -> "Spray Transfer"
             else -> "Short-Circuit"
         }
-        val (amps, volts, wfs, cfh, travel) = when (t) {
-            PlateThickness.GA24 -> listOf(42, 15.0, 125, 18, 16.0)
-            PlateThickness.GA20 -> listOf(60, 16.0, 155, 20, 15.0)
-            PlateThickness.GA18 -> listOf(80, 17.0, 195, 22, 14.0)
-            PlateThickness.GA16 -> listOf(102, 17.8, 240, 24, 13.0)
-            PlateThickness.GA14 -> listOf(125, 18.6, 285, 25, 12.0)
-            PlateThickness.IN_1_8 -> listOf(155, 19.8, 345, 28, 11.0)
-            PlateThickness.IN_3_16 -> listOf(190, 21.5, 410, 32, 10.0)
-            PlateThickness.IN_1_4 -> listOf(235, 25.0, 440, 35, 9.5)
-            PlateThickness.IN_3_8 -> listOf(275, 27.0, 495, 40, 8.5)
-            PlateThickness.IN_1_2 -> listOf(310, 28.5, 530, 42, 8.0)
-        }
         val alMult = if (isAl) 1.15 else if (isSs) 0.94 else 1.0
-        val wfsAdjusted = (wfs.toDouble() * if (isAl) 1.38 else 1.0).roundToInt()
-        val voltsAdjusted = (volts.toDouble() + if (isAl) 2.2 else if (isSs) -0.4 else 0.0)
+        val wfsAdjusted = (nominal.wfsIpm * if (isAl) 1.38 else 1.0).roundToInt()
+        val voltsAdjusted = nominal.volts + if (isAl) 2.2 else if (isSs) -0.4 else 0.0
         return BaseCurve(
-            amps = (amps.toDouble() * alMult).roundToInt(),
+            amps = (nominal.amps * alMult).roundToInt(),
             volts = voltsAdjusted,
             wfsIpm = wfsAdjusted,
-            gasCfh = cfh.toInt() + if (isAl) 8 else 0,
+            gasCfh = nominal.gasCfh + if (isAl) 8 else 0,
             gasMix = gas,
             polarity = "DCEP (+)",
             filler = filler,
             electrodeOrCup = if (isAl) "5/8\" Nozzle" else "1/2\" Nozzle",
             transferMode = transfer,
-            travelIpm = travel.toDouble(),
+            travelIpm = nominal.travelIpm,
         )
+    }
+
+    private fun gmawWireSize(isAl: Boolean, t: PlateThickness): String = when {
+        isAl -> if (t.inches >= 0.188) ".047\" (3/64\")" else ".035\" Spool Gun"
+        t.inches <= 0.048 -> ".023\" (0.6mm)"
+        t.inches <= 0.188 -> ".030\" (0.8mm)"
+        t.inches <= 0.375 -> ".035\" (0.9mm)"
+        else -> ".045\" (1.2mm)"
     }
 
     private fun gtawCurve(material: BaseMaterial, t: PlateThickness): BaseCurve {
@@ -279,23 +327,8 @@ object WeldParameterEngine {
             t.inches <= 0.188 -> "#7 Cup"
             else -> "#8 Cup"
         }
-        val baseAmps = when (t) {
-            PlateThickness.GA24 -> 28
-            PlateThickness.GA20 -> 42
-            PlateThickness.GA18 -> 55
-            PlateThickness.GA16 -> 72
-            PlateThickness.GA14 -> 92
-            PlateThickness.IN_1_8 -> 130
-            PlateThickness.IN_3_16 -> 180
-            PlateThickness.IN_1_4 -> 225
-            PlateThickness.IN_3_8 -> 275
-            PlateThickness.IN_1_2 -> 320
-        }
-        val factor = when {
-            isAl -> 1.12
-            isSs -> 0.85
-            else -> 1.0
-        }
+        val baseAmps = gtawAmpsMap.getValue(t)
+        val factor = if (isAl) 1.12 else if (isSs) 0.85 else 1.0
         val filler = when (material) {
             BaseMaterial.MILD_STEEL -> "ER70S-2 Rod"
             BaseMaterial.STAINLESS_STEEL -> "ER308L Rod"
@@ -326,18 +359,7 @@ object WeldParameterEngine {
             t.inches <= 0.250 -> "1/8\" (3.2mm)"
             else -> "5/32\" (4.0mm)"
         }
-        val baseAmps = when (t) {
-            PlateThickness.GA24 -> 35
-            PlateThickness.GA20 -> 45
-            PlateThickness.GA18 -> 55
-            PlateThickness.GA16 -> 68
-            PlateThickness.GA14 -> 82
-            PlateThickness.IN_1_8 -> 105
-            PlateThickness.IN_3_16 -> 125
-            PlateThickness.IN_1_4 -> 145
-            PlateThickness.IN_3_8 -> 170
-            PlateThickness.IN_1_2 -> 195
-        }
+        val baseAmps = smawAmpsMap.getValue(t)
         val rodOffset = when (rod) {
             StickRodSpec.E6010 -> -10
             StickRodSpec.E6011 -> -6
@@ -345,11 +367,7 @@ object WeldParameterEngine {
             StickRodSpec.E7018 -> 8
         }
         val matFactor = if (material == BaseMaterial.STAINLESS_STEEL) 0.88 else 1.0
-        val polarity = when (rod) {
-            StickRodSpec.E6013 -> "DCEP / AC"
-            StickRodSpec.E6011 -> "DCEP / AC"
-            else -> "DCEP (+)"
-        }
+        val polarity = if (rod == StickRodSpec.E6013 || rod == StickRodSpec.E6011) "DCEP / AC" else "DCEP (+)"
         val fillerName = when (material) {
             BaseMaterial.STAINLESS_STEEL -> "E308L-16 $dia"
             BaseMaterial.ALUMINUM -> "E4043 Stick $dia"
@@ -372,24 +390,11 @@ object WeldParameterEngine {
     private fun fcawCurve(material: BaseMaterial, t: PlateThickness): BaseCurve {
         val wire = if (t.inches >= 0.250) ".035\" (0.9mm)" else ".030\" (0.8mm)"
         val isDualShield = t.inches >= 0.250
-        val (amps, volts, wfs) = when (t) {
-            PlateThickness.GA24 -> Triple(50, 15.5, 130)
-            PlateThickness.GA20 -> Triple(65, 16.5, 160)
-            PlateThickness.GA18 -> Triple(82, 17.2, 190)
-            PlateThickness.GA16 -> Triple(100, 18.0, 225)
-            PlateThickness.GA14 -> Triple(120, 18.8, 260)
-            PlateThickness.IN_1_8 -> Triple(148, 19.8, 315)
-            PlateThickness.IN_3_16 -> Triple(180, 21.2, 365)
-            PlateThickness.IN_1_4 -> Triple(220, 24.0, 415)
-            PlateThickness.IN_3_8 -> Triple(260, 25.8, 465)
-            PlateThickness.IN_1_2 -> Triple(295, 27.2, 510)
-        }
-        val filler = if (material == BaseMaterial.STAINLESS_STEEL) {
-            "E308LT1-1 $wire"
-        } else if (isDualShield) {
-            "E71T-1 $wire"
-        } else {
-            "E71T-11 $wire"
+        val (amps, volts, wfs) = fcawNominalMap.getValue(t)
+        val filler = when {
+            material == BaseMaterial.STAINLESS_STEEL -> "E308LT1-1 $wire"
+            isDualShield -> "E71T-1 $wire"
+            else -> "E71T-11 $wire"
         }
         return BaseCurve(
             amps = amps,

@@ -111,11 +111,12 @@ android {
     lint {
         abortOnError = true
         warningsAsErrors = false
-        disable += setOf(
-            "GradleDependency",
-            "NewerVersionAvailable",
-            "AndroidGradlePluginVersion",
-        )
+        disable +=
+            setOf(
+                "GradleDependency",
+                "NewerVersionAvailable",
+                "AndroidGradlePluginVersion",
+            )
     }
 
     packaging {

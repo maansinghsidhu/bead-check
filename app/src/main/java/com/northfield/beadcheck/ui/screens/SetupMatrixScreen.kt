@@ -56,6 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.northfield.beadcheck.R
@@ -65,35 +66,36 @@ import com.northfield.beadcheck.domain.model.MachineBrand
 import com.northfield.beadcheck.domain.model.PlateThickness
 import com.northfield.beadcheck.domain.model.StickRodSpec
 import com.northfield.beadcheck.domain.model.UnitSystem
+import com.northfield.beadcheck.domain.model.WeldParameters
 import com.northfield.beadcheck.domain.model.WeldPosition
 import com.northfield.beadcheck.domain.model.WeldProcess
+import com.northfield.beadcheck.domain.model.WeldSetupInput
 import com.northfield.beadcheck.ui.BeadCheckUiState
 import com.northfield.beadcheck.ui.theme.TelemetryNumberStyle
 
-@OptIn(ExperimentalLayoutApi::class, ExperimentalComposeUiApi::class)
+data class SetupMatrixActions(
+    val onSelectProcess: (WeldProcess) -> Unit = {},
+    val onSelectMaterial: (BaseMaterial) -> Unit = {},
+    val onSelectThickness: (PlateThickness) -> Unit = {},
+    val onSelectJoint: (JointType) -> Unit = {},
+    val onSelectPosition: (WeldPosition) -> Unit = {},
+    val onSelectStickRod: (StickRodSpec) -> Unit = {},
+    val onSelectBrand: (MachineBrand) -> Unit = {},
+    val onSaveRecipe: (String) -> Unit = {},
+    val onExportCsv: () -> Unit = {},
+    val onExportWpsPdf: () -> Unit = {},
+)
+
 @Composable
 fun SetupMatrixScreen(
     uiState: BeadCheckUiState,
-    onSelectProcess: (WeldProcess) -> Unit,
-    onSelectMaterial: (BaseMaterial) -> Unit,
-    onSelectThickness: (PlateThickness) -> Unit,
-    onSelectJoint: (JointType) -> Unit,
-    onSelectPosition: (WeldPosition) -> Unit,
-    onSelectStickRod: (StickRodSpec) -> Unit,
-    onSelectBrand: (MachineBrand) -> Unit,
-    onSaveRecipe: (String) -> Unit,
-    onExportCsv: () -> Unit,
-    onExportWpsPdf: () -> Unit,
+    actions: SetupMatrixActions,
     modifier: Modifier = Modifier,
 ) {
-    val haptic = LocalHapticFeedback.current
     val setup = uiState.prefs.setupInput
-    val params = uiState.params
     val gloveMode = uiState.prefs.shopGloveMode
     val minTapHeight = if (gloveMode) 56.dp else 48.dp
-
     var showSaveDialog by rememberSaveable { mutableStateOf(false) }
-    var recipeTitleDraft by rememberSaveable { mutableStateOf("") }
 
     LazyColumn(
         modifier = modifier
@@ -102,296 +104,337 @@ fun SetupMatrixScreen(
         contentPadding = PaddingValues(16.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
+        item { TelemetryReadoutPanel(uiState = uiState, gloveMode = gloveMode) }
+        item { ProcessAxisSection(setup.process, minTapHeight, actions.onSelectProcess) }
         item {
-            TelemetryReadoutPanel(
-                uiState = uiState,
-                gloveMode = gloveMode,
+            MaterialThicknessSection(
+                material = setup.material,
+                thickness = setup.thickness,
+                unitSystem = uiState.prefs.unitSystem,
+                minTapHeight = minTapHeight,
+                onSelectMaterial = actions.onSelectMaterial,
+                onSelectThickness = actions.onSelectThickness,
             )
         }
-
         item {
-            SectionTitle(text = stringResource(R.string.axis_process_title))
-            Spacer(modifier = Modifier.height(8.dp))
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                val processes = WeldProcess.entries
-                processes.chunked(2).forEach { pair ->
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        pair.forEach { proc ->
-                            val selected = setup.process == proc
-                            ProcessTile(
-                                process = proc,
-                                selected = selected,
-                                minHeight = minTapHeight,
-                                onClick = {
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                    onSelectProcess(proc)
-                                },
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("chip_process_${proc.name.lowercase()}"),
-                            )
-                        }
-                    }
-                }
-            }
+            JointPositionSection(
+                setup = setup,
+                minTapHeight = minTapHeight,
+                actions = actions,
+            )
         }
-
+        item { MachineSpecsCard(params = uiState.params) }
         item {
-            SectionTitle(text = stringResource(R.string.axis_material_title))
-            Spacer(modifier = Modifier.height(8.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                BaseMaterial.entries.forEach { mat ->
-                    val label = when (mat) {
-                        BaseMaterial.MILD_STEEL -> stringResource(R.string.material_mild_steel)
-                        BaseMaterial.STAINLESS_STEEL -> stringResource(R.string.material_stainless)
-                        BaseMaterial.ALUMINUM -> stringResource(R.string.material_aluminum)
-                    }
-                    MatrixChip(
-                        label = label,
-                        selected = setup.material == mat,
-                        minHeight = minTapHeight,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelectMaterial(mat)
-                        },
-                        modifier = Modifier.testTag("chip_material_${mat.name.lowercase()}"),
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                items(PlateThickness.entries) { thick ->
-                    val label = if (uiState.prefs.unitSystem == UnitSystem.IMPERIAL) {
-                        thick.imperialLabel
-                    } else {
-                        thick.metricLabel
-                    }
-                    MatrixChip(
-                        label = label,
-                        selected = setup.thickness == thick,
-                        minHeight = minTapHeight,
-                        onClick = {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onSelectThickness(thick)
-                        },
-                        modifier = Modifier.testTag("chip_thickness_${thick.name.lowercase()}"),
-                    )
-                }
-            }
-        }
-
-        item {
-            SectionTitle(text = stringResource(R.string.axis_joint_title))
-            Spacer(modifier = Modifier.height(8.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                JointType.entries.forEach { joint ->
-                    val label = when (joint) {
-                        JointType.BUTT -> stringResource(R.string.joint_butt)
-                        JointType.FILLET -> stringResource(R.string.joint_fillet)
-                        JointType.LAP -> stringResource(R.string.joint_lap)
-                        JointType.CORNER -> stringResource(R.string.joint_corner)
-                    }
-                    MatrixChip(
-                        label = label,
-                        selected = setup.jointType == joint,
-                        minHeight = minTapHeight,
-                        onClick = { onSelectJoint(joint) },
-                        modifier = Modifier.testTag("chip_joint_${joint.name.lowercase()}"),
-                    )
-                }
-            }
-            Spacer(modifier = Modifier.height(8.dp))
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                WeldPosition.entries.forEach { pos ->
-                    val label = when (pos) {
-                        WeldPosition.FLAT -> stringResource(R.string.pos_flat)
-                        WeldPosition.HORIZONTAL -> stringResource(R.string.pos_horizontal)
-                        WeldPosition.VERTICAL -> stringResource(R.string.pos_vertical)
-                        WeldPosition.OVERHEAD -> stringResource(R.string.pos_overhead)
-                    }
-                    MatrixChip(
-                        label = label,
-                        selected = setup.position == pos,
-                        minHeight = minTapHeight,
-                        onClick = { onSelectPosition(pos) },
-                        modifier = Modifier.testTag("chip_position_${pos.name.lowercase()}"),
-                    )
-                }
-            }
-
-            if (setup.process == WeldProcess.SMAW) {
-                Spacer(modifier = Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    StickRodSpec.entries.forEach { rod ->
-                        MatrixChip(
-                            label = rod.label,
-                            selected = setup.stickRod == rod,
-                            minHeight = minTapHeight,
-                            onClick = { onSelectStickRod(rod) },
-                            modifier = Modifier.testTag("chip_rod_${rod.name.lowercase()}"),
-                        )
-                    }
-                }
-            }
-
-            Spacer(modifier = Modifier.height(8.dp))
-            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                items(MachineBrand.entries) { brand ->
-                    MatrixChip(
-                        label = brand.displayName,
-                        selected = setup.machineBrand == brand,
-                        minHeight = minTapHeight,
-                        onClick = { onSelectBrand(brand) },
-                        modifier = Modifier.testTag("chip_brand_${brand.name.lowercase()}"),
-                    )
-                }
-            }
-        }
-
-        item {
-            Card(
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(14.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    SpecRow(stringResource(R.string.metric_polarity), params.polarity)
-                    SpecRow(stringResource(R.string.metric_filler), "${params.fillerSpec} · ${params.electrodeOrCupSize}")
-                    SpecRow(stringResource(R.string.metric_gas_mix), params.shieldingGas)
-                    SpecRow(stringResource(R.string.metric_transfer), params.transferMode)
-                    SpecRow(stringResource(R.string.metric_passes), "${params.passesRecommended}x")
-                    SpecRow(stringResource(R.string.metric_machine_dial), params.machineDialLabel)
-                }
-            }
-        }
-
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(
-                    onClick = { showSaveDialog = true },
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = minTapHeight)
-                        .testTag("btn_save_recipe"),
-                    shape = RoundedCornerShape(12.dp),
-                ) {
-                    Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.size(8.dp))
-                    Text(
-                        text = stringResource(R.string.save_recipe_btn),
-                        maxLines = 2,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    OutlinedButton(
-                        onClick = onExportCsv,
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = minTapHeight)
-                            .testTag("btn_export_csv"),
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(modifier = Modifier.size(6.dp))
-                        Text(
-                            text = stringResource(R.string.export_csv_btn),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                    Button(
-                        onClick = onExportWpsPdf,
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondary,
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
-                        ),
-                        modifier = Modifier
-                            .weight(1f)
-                            .heightIn(min = minTapHeight)
-                            .testTag("btn_export_wps_pdf"),
-                        shape = RoundedCornerShape(12.dp),
-                    ) {
-                        Icon(
-                            imageVector = if (uiState.isPro) Icons.Outlined.PictureAsPdf else Icons.Outlined.Lock,
-                            contentDescription = null,
-                            modifier = Modifier.size(18.dp),
-                        )
-                        Spacer(modifier = Modifier.size(6.dp))
-                        Text(
-                            text = stringResource(R.string.export_wps_pdf_btn),
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
-                        )
-                    }
-                }
-            }
+            MatrixExportActions(
+                isPro = uiState.isPro,
+                minTapHeight = minTapHeight,
+                onOpenSave = { showSaveDialog = true },
+                onExportCsv = actions.onExportCsv,
+                onExportWpsPdf = actions.onExportWpsPdf,
+            )
             Spacer(modifier = Modifier.height(12.dp))
         }
     }
 
     if (showSaveDialog) {
-        AlertDialog(
-            onDismissRequest = { showSaveDialog = false },
-            modifier = Modifier.semantics { testTagsAsResourceId = true },
-            title = {
-                Text(text = stringResource(R.string.save_dialog_title))
-            },
-            text = {
-                OutlinedTextField(
-                    value = recipeTitleDraft,
-                    onValueChange = { recipeTitleDraft = it },
-                    placeholder = { Text(text = stringResource(R.string.recipe_name_hint)) },
-                    singleLine = true,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .testTag("input_recipe_title"),
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        onSaveRecipe(recipeTitleDraft)
-                        recipeTitleDraft = ""
-                        showSaveDialog = false
-                    },
-                    modifier = Modifier.testTag("btn_confirm_save_recipe"),
-                ) {
-                    Text(text = stringResource(R.string.save_btn))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { showSaveDialog = false }) {
-                    Text(text = stringResource(R.string.cancel_btn))
-                }
+        SaveRecipeDialog(
+            onDismiss = { showSaveDialog = false },
+            onConfirm = { title ->
+                actions.onSaveRecipe(title)
+                showSaveDialog = false
             },
         )
     }
+}
+
+@Composable
+private fun ProcessAxisSection(
+    selectedProcess: WeldProcess,
+    minTapHeight: Dp,
+    onSelectProcess: (WeldProcess) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    SectionTitle(text = stringResource(R.string.axis_process_title))
+    Spacer(modifier = Modifier.height(8.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        WeldProcess.entries.chunked(2).forEach { pair ->
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+                pair.forEach { proc ->
+                    ProcessTile(
+                        process = proc,
+                        selected = selectedProcess == proc,
+                        minHeight = minTapHeight,
+                        onClick = {
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onSelectProcess(proc)
+                        },
+                        modifier = Modifier
+                            .weight(1f)
+                            .testTag("chip_process_${proc.name.lowercase()}"),
+                    )
+                }
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun MaterialThicknessSection(
+    material: BaseMaterial,
+    thickness: PlateThickness,
+    unitSystem: UnitSystem,
+    minTapHeight: Dp,
+    onSelectMaterial: (BaseMaterial) -> Unit,
+    onSelectThickness: (PlateThickness) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    SectionTitle(text = stringResource(R.string.axis_material_title))
+    Spacer(modifier = Modifier.height(8.dp))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        BaseMaterial.entries.forEach { mat ->
+            val label = when (mat) {
+                BaseMaterial.MILD_STEEL -> stringResource(R.string.material_mild_steel)
+                BaseMaterial.STAINLESS_STEEL -> stringResource(R.string.material_stainless)
+                BaseMaterial.ALUMINUM -> stringResource(R.string.material_aluminum)
+            }
+            MatrixChip(
+                label = label,
+                selected = material == mat,
+                minHeight = minTapHeight,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onSelectMaterial(mat)
+                },
+                modifier = Modifier.testTag("chip_material_${mat.name.lowercase()}"),
+            )
+        }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(PlateThickness.entries) { thick ->
+            val label = if (unitSystem == UnitSystem.IMPERIAL) thick.imperialLabel else thick.metricLabel
+            MatrixChip(
+                label = label,
+                selected = thickness == thick,
+                minHeight = minTapHeight,
+                onClick = {
+                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onSelectThickness(thick)
+                },
+                modifier = Modifier.testTag("chip_thickness_${thick.name.lowercase()}"),
+            )
+        }
+    }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun JointPositionSection(
+    setup: WeldSetupInput,
+    minTapHeight: Dp,
+    actions: SetupMatrixActions,
+) {
+    SectionTitle(text = stringResource(R.string.axis_joint_title))
+    Spacer(modifier = Modifier.height(8.dp))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        JointType.entries.forEach { joint ->
+            val label = when (joint) {
+                JointType.BUTT -> stringResource(R.string.joint_butt)
+                JointType.FILLET -> stringResource(R.string.joint_fillet)
+                JointType.LAP -> stringResource(R.string.joint_lap)
+                JointType.CORNER -> stringResource(R.string.joint_corner)
+            }
+            MatrixChip(
+                label = label,
+                selected = setup.jointType == joint,
+                minHeight = minTapHeight,
+                onClick = { actions.onSelectJoint(joint) },
+                modifier = Modifier.testTag("chip_joint_${joint.name.lowercase()}"),
+            )
+        }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        WeldPosition.entries.forEach { pos ->
+            val label = when (pos) {
+                WeldPosition.FLAT -> stringResource(R.string.pos_flat)
+                WeldPosition.HORIZONTAL -> stringResource(R.string.pos_horizontal)
+                WeldPosition.VERTICAL -> stringResource(R.string.pos_vertical)
+                WeldPosition.OVERHEAD -> stringResource(R.string.pos_overhead)
+            }
+            MatrixChip(
+                label = label,
+                selected = setup.position == pos,
+                minHeight = minTapHeight,
+                onClick = { actions.onSelectPosition(pos) },
+                modifier = Modifier.testTag("chip_position_${pos.name.lowercase()}"),
+            )
+        }
+    }
+    if (setup.process == WeldProcess.SMAW) {
+        Spacer(modifier = Modifier.height(8.dp))
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            StickRodSpec.entries.forEach { rod ->
+                MatrixChip(
+                    label = rod.label,
+                    selected = setup.stickRod == rod,
+                    minHeight = minTapHeight,
+                    onClick = { actions.onSelectStickRod(rod) },
+                    modifier = Modifier.testTag("chip_rod_${rod.name.lowercase()}"),
+                )
+            }
+        }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        items(MachineBrand.entries) { brand ->
+            MatrixChip(
+                label = brand.displayName,
+                selected = setup.machineBrand == brand,
+                minHeight = minTapHeight,
+                onClick = { actions.onSelectBrand(brand) },
+                modifier = Modifier.testTag("chip_brand_${brand.name.lowercase()}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun MachineSpecsCard(params: WeldParameters) {
+    Card(
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.3f)),
+        shape = RoundedCornerShape(14.dp),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(14.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            SpecRow(stringResource(R.string.metric_polarity), params.polarity)
+            SpecRow(stringResource(R.string.metric_filler), "${params.fillerSpec} · ${params.electrodeOrCupSize}")
+            SpecRow(stringResource(R.string.metric_gas_mix), params.shieldingGas)
+            SpecRow(stringResource(R.string.metric_transfer), params.transferMode)
+            SpecRow(stringResource(R.string.metric_passes), "${params.passesRecommended}x")
+            SpecRow(stringResource(R.string.metric_machine_dial), params.machineDialLabel)
+        }
+    }
+}
+
+@Composable
+private fun MatrixExportActions(
+    isPro: Boolean,
+    minTapHeight: Dp,
+    onOpenSave: () -> Unit,
+    onExportCsv: () -> Unit,
+    onExportWpsPdf: () -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = onOpenSave,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = minTapHeight)
+                .testTag("btn_save_recipe"),
+            shape = RoundedCornerShape(12.dp),
+        ) {
+            Icon(Icons.Outlined.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.size(8.dp))
+            Text(text = stringResource(R.string.save_recipe_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedButton(
+                onClick = onExportCsv,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = minTapHeight)
+                    .testTag("btn_export_csv"),
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Icon(Icons.Outlined.Share, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(modifier = Modifier.size(6.dp))
+                Text(text = stringResource(R.string.export_csv_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+            Button(
+                onClick = onExportWpsPdf,
+                colors = ButtonDefaults.buttonColors(
+                    containerColor = MaterialTheme.colorScheme.secondary,
+                    contentColor = MaterialTheme.colorScheme.onSecondary,
+                ),
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = minTapHeight)
+                    .testTag("btn_export_wps_pdf"),
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Icon(
+                    imageVector = if (isPro) Icons.Outlined.PictureAsPdf else Icons.Outlined.Lock,
+                    contentDescription = null,
+                    modifier = Modifier.size(18.dp),
+                )
+                Spacer(modifier = Modifier.size(6.dp))
+                Text(text = stringResource(R.string.export_wps_pdf_btn), maxLines = 2, overflow = TextOverflow.Ellipsis)
+            }
+        }
+    }
+}
+
+@OptIn(ExperimentalComposeUiApi::class)
+@Composable
+private fun SaveRecipeDialog(
+    onDismiss: () -> Unit,
+    onConfirm: (String) -> Unit,
+) {
+    var recipeTitleDraft by rememberSaveable { mutableStateOf("") }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
+        title = { Text(text = stringResource(R.string.save_dialog_title)) },
+        text = {
+            OutlinedTextField(
+                value = recipeTitleDraft,
+                onValueChange = { recipeTitleDraft = it },
+                placeholder = { Text(text = stringResource(R.string.recipe_name_hint)) },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("input_recipe_title"),
+            )
+        },
+        confirmButton = {
+            TextButton(
+                onClick = { onConfirm(recipeTitleDraft) },
+                modifier = Modifier.testTag("btn_confirm_save_recipe"),
+            ) {
+                Text(text = stringResource(R.string.save_btn))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(text = stringResource(R.string.cancel_btn))
+            }
+        },
+    )
 }
 
 @Composable
@@ -406,25 +449,20 @@ private fun TelemetryReadoutPanel(
     } else {
         stringResource(R.string.metric_wfs_mpm)
     }
-    val wfsValue = if (params.wireFeedIpm == 0) {
-        "—"
-    } else if (units == UnitSystem.IMPERIAL) {
-        "${params.wireFeedIpm}"
-    } else {
-        "%.1f".format(params.wireFeedMetersPerMin)
+    val wfsValue = when {
+        params.wireFeedIpm == 0 -> "—"
+        units == UnitSystem.IMPERIAL -> "${params.wireFeedIpm}"
+        else -> "%.1f".format(params.wireFeedMetersPerMin)
     }
-
     val gasLabel = if (units == UnitSystem.IMPERIAL) {
         stringResource(R.string.metric_gas_cfh)
     } else {
         stringResource(R.string.metric_gas_lpm)
     }
-    val gasValue = if (params.gasCfh == 0) {
-        "—"
-    } else if (units == UnitSystem.IMPERIAL) {
-        "${params.gasCfh}"
-    } else {
-        "%.1f".format(params.gasLitersPerMin)
+    val gasValue = when {
+        params.gasCfh == 0 -> "—"
+        units == UnitSystem.IMPERIAL -> "${params.gasCfh}"
+        else -> "%.1f".format(params.gasLitersPerMin)
     }
 
     Surface(
@@ -458,7 +496,6 @@ private fun TelemetryReadoutPanel(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
-
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -468,36 +505,28 @@ private fun TelemetryReadoutPanel(
                     value = "${params.targetAmps}",
                     accent = true,
                     gloveMode = gloveMode,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("readout_amps"),
+                    modifier = Modifier.weight(1f).testTag("readout_amps"),
                 )
                 ReadoutTile(
                     label = stringResource(R.string.metric_volts),
                     value = "%.1f".format(params.targetVolts),
                     accent = false,
                     gloveMode = gloveMode,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("readout_volts"),
+                    modifier = Modifier.weight(1f).testTag("readout_volts"),
                 )
                 ReadoutTile(
                     label = wfsLabel,
                     value = wfsValue,
                     accent = false,
                     gloveMode = gloveMode,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("readout_wfs"),
+                    modifier = Modifier.weight(1f).testTag("readout_wfs"),
                 )
                 ReadoutTile(
                     label = gasLabel,
                     value = gasValue,
                     accent = false,
                     gloveMode = gloveMode,
-                    modifier = Modifier
-                        .weight(1f)
-                        .testTag("readout_gas"),
+                    modifier = Modifier.weight(1f).testTag("readout_gas"),
                 )
             }
         }
@@ -540,7 +569,7 @@ private fun ReadoutTile(
 private fun ProcessTile(
     process: WeldProcess,
     selected: Boolean,
-    minHeight: androidx.compose.ui.unit.Dp,
+    minHeight: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -595,20 +624,14 @@ private fun ProcessTile(
 private fun MatrixChip(
     label: String,
     selected: Boolean,
-    minHeight: androidx.compose.ui.unit.Dp,
+    minHeight: Dp,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     FilterChip(
         selected = selected,
         onClick = onClick,
-        label = {
-            Text(
-                text = label,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis,
-            )
-        },
+        label = { Text(text = label, maxLines = 2, overflow = TextOverflow.Ellipsis) },
         colors = FilterChipDefaults.filterChipColors(
             selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
             selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -621,11 +644,7 @@ private fun MatrixChip(
 
 @Composable
 private fun SectionTitle(text: String) {
-    Text(
-        text = text,
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onBackground,
-    )
+    Text(text = text, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onBackground)
 }
 
 @Composable

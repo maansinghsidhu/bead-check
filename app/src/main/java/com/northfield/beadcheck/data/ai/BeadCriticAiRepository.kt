@@ -53,11 +53,19 @@ class BeadCriticAiRepository(private val context: Context) {
             appendLine("You are an AWS CWI certified welding inspector.")
             appendLine("Inspect this weld bead and setup context:")
             appendLine("Process: ${setupInput.process.name}, Material: ${setupInput.material.name},")
-            appendLine("Thickness: ${setupInput.thickness.imperialLabel}, Joint: ${setupInput.jointType.name},")
-            appendLine("Position: ${setupInput.position.name}, Target: ${params.targetAmps}A, ${params.targetVolts}V, ${params.wireFeedIpm} IPM, ${params.gasCfh} CFH.")
+            appendLine(
+                "Thickness: ${setupInput.thickness.imperialLabel}, Joint: ${setupInput.jointType.name},",
+            )
+            appendLine(
+                "Position: ${setupInput.position.name}, Target: ${params.targetAmps}A, " +
+                    "${params.targetVolts}V, ${params.wireFeedIpm} IPM, ${params.gasCfh} CFH.",
+            )
             appendLine("Diagnose defects (toe undercut, wormhole porosity, cold lap, burn-through, spatter, HAZ discoloration).")
             appendLine("Respond ONLY with valid JSON matching keys:")
-            appendLine("""{"defectTitle":"","severity":"Low|Moderate|High","summary":"","voltageDeltaVolts":0.0,"wireSpeedDeltaIpm":0,"travelSpeedAdvice":"","gasFlowCfh":25,"techniqueFix":""}""")
+            appendLine(
+                """{"defectTitle":"","severity":"Low|Moderate|High","summary":"",""" +
+                    """"voltageDeltaVolts":0.0,"wireSpeedDeltaIpm":0,"travelSpeedAdvice":"","gasFlowCfh":25,"techniqueFix":""}""",
+            )
         }
 
         runCatching {

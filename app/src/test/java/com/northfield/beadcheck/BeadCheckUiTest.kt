@@ -16,6 +16,7 @@ import com.northfield.beadcheck.ui.BeadCheckUiState
 import com.northfield.beadcheck.ui.components.ProPaywallSheet
 import com.northfield.beadcheck.ui.screens.BeadCriticScreen
 import com.northfield.beadcheck.ui.screens.BeadTunerScreen
+import com.northfield.beadcheck.ui.screens.SetupMatrixActions
 import com.northfield.beadcheck.ui.screens.SetupMatrixScreen
 import com.northfield.beadcheck.ui.theme.BeadCheckTheme
 import org.junit.Assert.assertEquals
@@ -39,16 +40,10 @@ class BeadCheckUiTest {
             BeadCheckTheme {
                 SetupMatrixScreen(
                     uiState = BeadCheckUiState(),
-                    onSelectProcess = { selectedProc = it },
-                    onSelectMaterial = { selectedMaterial = it },
-                    onSelectThickness = {},
-                    onSelectJoint = {},
-                    onSelectPosition = {},
-                    onSelectStickRod = {},
-                    onSelectBrand = {},
-                    onSaveRecipe = {},
-                    onExportCsv = {},
-                    onExportWpsPdf = {},
+                    actions = SetupMatrixActions(
+                        onSelectProcess = { selectedProc = it },
+                        onSelectMaterial = { selectedMaterial = it },
+                    ),
                 )
             }
         }

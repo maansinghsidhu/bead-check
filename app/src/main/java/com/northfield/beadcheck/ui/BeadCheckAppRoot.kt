@@ -10,12 +10,10 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -55,8 +53,11 @@ import com.northfield.beadcheck.domain.model.UnitSystem
 import com.northfield.beadcheck.ui.components.ProPaywallSheet
 import com.northfield.beadcheck.ui.screens.BeadCriticScreen
 import com.northfield.beadcheck.ui.screens.BeadTunerScreen
+import com.northfield.beadcheck.ui.screens.SettingsActions
 import com.northfield.beadcheck.ui.screens.SettingsScreen
+import com.northfield.beadcheck.ui.screens.SetupMatrixActions
 import com.northfield.beadcheck.ui.screens.SetupMatrixScreen
+import com.northfield.beadcheck.ui.screens.ShopFleetActions
 import com.northfield.beadcheck.ui.screens.ShopFleetScreen
 import com.northfield.beadcheck.ui.theme.BeadCheckTheme
 import kotlinx.coroutines.launch
@@ -67,22 +68,11 @@ import java.io.File
 fun BeadCheckAppRoot(viewModel: BeadCheckViewModel) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val snackbarHostState = remember { SnackbarHostState() }
-
-    val importLauncher = rememberLauncherForActivityResult(
-        contract = ActivityResultContracts.OpenDocument(),
-    ) { uri ->
-        if (uri != null) {
-            viewModel.importRecipesFromUri(uri)
-        }
-    }
 
     val savedMsg = stringResource(R.string.recipe_saved_toast)
     val fixMsg = stringResource(R.string.critic_fix_applied)
     val importErrMsg = stringResource(R.string.import_error_toast)
-    val csvReadyMsg = stringResource(R.string.csv_exported_toast)
-    val wpsReadyMsg = stringResource(R.string.wps_generated_toast)
 
     LaunchedEffect(uiState.snackbarEvent) {
         val code = uiState.snackbarEvent ?: return@LaunchedEffect
@@ -112,149 +102,23 @@ fun BeadCheckAppRoot(viewModel: BeadCheckViewModel) {
             topBar = {
                 BeadCheckTopBar(
                     uiState = uiState,
-                    onToggleGlove = { viewModel.toggleGloveMode() },
-                    onToggleUnits = { viewModel.toggleUnitSystem() },
-                    onOpenPaywall = { viewModel.openPaywall() },
+                    onToggleGlove = viewModel::toggleGloveMode,
+                    onToggleUnits = viewModel::toggleUnitSystem,
+                    onOpenPaywall = viewModel::openPaywall,
                 )
             },
             bottomBar = {
-                NavigationBar {
-                    val items = listOf(
-                        Triple(BeadCheckTab.MATRIX, R.string.nav_matrix, Icons.Outlined.GridView),
-                        Triple(BeadCheckTab.TUNER, R.string.nav_tuner, Icons.Outlined.Tune),
-                        Triple(BeadCheckTab.CRITIC, R.string.nav_critic, Icons.Outlined.AutoAwesome),
-                        Triple(BeadCheckTab.FLEET, R.string.nav_fleet, Icons.Outlined.PrecisionManufacturing),
-                        Triple(BeadCheckTab.SETTINGS, R.string.nav_settings, Icons.Outlined.Build),
-                    )
-                    items.forEach { (tab, labelRes, icon) ->
-                        val label = stringResource(labelRes)
-                        NavigationBarItem(
-                            selected = uiState.selectedTab == tab,
-                            onClick = { viewModel.selectTab(tab) },
-                            icon = { Icon(icon, contentDescription = label) },
-                            label = {
-                                Text(
-                                    text = label,
-                                    maxLines = 1,
-                                    overflow = TextOverflow.Ellipsis,
-                                )
-                            },
-                            modifier = Modifier.testTag("nav_${tab.name.lowercase()}"),
-                        )
-                    }
-                }
+                BeadCheckBottomBar(selectedTab = uiState.selectedTab, onSelectTab = viewModel::selectTab)
             },
         ) { innerPadding ->
-            Box(
+            BeadCheckTabContent(
+                uiState = uiState,
+                viewModel = viewModel,
+                fixMsg = fixMsg,
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-            ) {
-                when (uiState.selectedTab) {
-                    BeadCheckTab.MATRIX -> SetupMatrixScreen(
-                        uiState = uiState,
-                        onSelectProcess = viewModel::selectProcess,
-                        onSelectMaterial = viewModel::selectMaterial,
-                        onSelectThickness = viewModel::selectThickness,
-                        onSelectJoint = viewModel::selectJoint,
-                        onSelectPosition = viewModel::selectPosition,
-                        onSelectStickRod = viewModel::selectStickRod,
-                        onSelectBrand = viewModel::selectMachineBrand,
-                        onSaveRecipe = { title -> viewModel.saveRecipe(title) },
-                        onExportCsv = {
-                            scope.launch {
-                                val file = viewModel.createSetupCsvFile()
-                                shareFile(context, file, "text/csv")
-                                viewModel.postSnackbar(csvReadyMsg)
-                            }
-                        },
-                        onExportWpsPdf = {
-                            if (!uiState.isPro) {
-                                viewModel.openPaywall()
-                            } else {
-                                scope.launch {
-                                    val file = viewModel.createWpsPdfFile(
-                                        title = "${uiState.prefs.setupInput.process.name} ${uiState.prefs.setupInput.thickness.imperialLabel}",
-                                        notes = "",
-                                    )
-                                    shareFile(context, file, "application/pdf")
-                                    viewModel.postSnackbar(wpsReadyMsg)
-                                }
-                            }
-                        },
-                    )
-
-                    BeadCheckTab.TUNER -> BeadTunerScreen(
-                        uiState = uiState,
-                        onVoltageTrim = viewModel::updateVoltageTrim,
-                        onWireTrim = viewModel::updateWireTrim,
-                        onTravelSpeed = viewModel::updateTravelSpeed,
-                        onResetTrim = viewModel::resetTrim,
-                    )
-
-                    BeadCheckTab.CRITIC -> BeadCriticScreen(
-                        uiState = uiState,
-                        onRunCritique = viewModel::runBeadCritique,
-                        onApplyCritiqueFix = { critique ->
-                            viewModel.applyCritiqueFix(critique)
-                            viewModel.selectTab(BeadCheckTab.TUNER)
-                        },
-                        onApplyDefectEntryFix = { entry ->
-                            viewModel.updateVoltageTrim(uiState.prefs.setupInput.voltageTrimVolts + entry.suggestedVoltageDelta)
-                            viewModel.selectTab(BeadCheckTab.TUNER)
-                            viewModel.postSnackbar(fixMsg)
-                        },
-                        onOpenPaywall = viewModel::openPaywall,
-                    )
-
-                    BeadCheckTab.FLEET -> ShopFleetScreen(
-                        uiState = uiState,
-                        onAddMachine = viewModel::addMachine,
-                        onSelectMachine = viewModel::setActiveMachine,
-                        onDeleteMachine = viewModel::deleteMachine,
-                        onLoadRecipe = viewModel::loadRecipe,
-                        onDeleteRecipe = viewModel::deleteRecipe,
-                        onExportJson = {
-                            scope.launch {
-                                val file = viewModel.createJsonBackupFile()
-                                shareFile(context, file, "application/json")
-                            }
-                        },
-                        onImportJson = {
-                            importLauncher.launch(arrayOf("application/json", "text/plain"))
-                        },
-                        onGenerateWpsPdf = { title, notes ->
-                            if (!uiState.isPro) {
-                                viewModel.openPaywall()
-                            } else {
-                                scope.launch {
-                                    val file = viewModel.createWpsPdfFile(title, notes)
-                                    shareFile(context, file, "application/pdf")
-                                    viewModel.postSnackbar(wpsReadyMsg)
-                                }
-                            }
-                        },
-                        onToggleAuditPass = viewModel::setAuditPassed,
-                        onOpenPaywall = viewModel::openPaywall,
-                    )
-
-                    BeadCheckTab.SETTINGS -> SettingsScreen(
-                        uiState = uiState,
-                        onSetThemeMode = viewModel::setThemeMode,
-                        onSetDynamicColor = viewModel::setDynamicColor,
-                        onToggleGloveMode = viewModel::toggleGloveMode,
-                        onToggleUnits = viewModel::toggleUnitSystem,
-                        onSetLanguageTag = viewModel::setLanguageTag,
-                        onSetQaPreviewPro = viewModel::setQaPreviewPro,
-                        onOpenPaywall = viewModel::openPaywall,
-                        onRestorePurchases = viewModel::restorePurchases,
-                        onSignInGoogle = viewModel::signInWithGoogle,
-                        onSignOut = viewModel::signOut,
-                        onSyncNow = viewModel::syncNow,
-                    )
-                }
-            }
-
+            )
             if (uiState.showPaywall) {
                 ProPaywallSheet(
                     billingState = uiState.billing,
@@ -263,6 +127,149 @@ fun BeadCheckAppRoot(viewModel: BeadCheckViewModel) {
                     onRestore = viewModel::restorePurchases,
                 )
             }
+        }
+    }
+}
+
+@Composable
+private fun BeadCheckBottomBar(
+    selectedTab: BeadCheckTab,
+    onSelectTab: (BeadCheckTab) -> Unit,
+) {
+    NavigationBar {
+        val items = listOf(
+            Triple(BeadCheckTab.MATRIX, R.string.nav_matrix, Icons.Outlined.GridView),
+            Triple(BeadCheckTab.TUNER, R.string.nav_tuner, Icons.Outlined.Tune),
+            Triple(BeadCheckTab.CRITIC, R.string.nav_critic, Icons.Outlined.AutoAwesome),
+            Triple(BeadCheckTab.FLEET, R.string.nav_fleet, Icons.Outlined.PrecisionManufacturing),
+            Triple(BeadCheckTab.SETTINGS, R.string.nav_settings, Icons.Outlined.Build),
+        )
+        items.forEach { (tab, labelRes, icon) ->
+            val label = stringResource(labelRes)
+            NavigationBarItem(
+                selected = selectedTab == tab,
+                onClick = { onSelectTab(tab) },
+                icon = { Icon(icon, contentDescription = label) },
+                label = { Text(text = label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                modifier = Modifier.testTag("nav_${tab.name.lowercase()}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun BeadCheckTabContent(
+    uiState: BeadCheckUiState,
+    viewModel: BeadCheckViewModel,
+    fixMsg: String,
+    modifier: Modifier = Modifier,
+) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val csvReadyMsg = stringResource(R.string.csv_exported_toast)
+    val wpsReadyMsg = stringResource(R.string.wps_generated_toast)
+    val importLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.OpenDocument(),
+    ) { uri ->
+        if (uri != null) viewModel.importRecipesFromUri(uri)
+    }
+
+    Box(modifier = modifier) {
+        when (uiState.selectedTab) {
+            BeadCheckTab.MATRIX -> SetupMatrixScreen(
+                uiState = uiState,
+                actions = SetupMatrixActions(
+                    onSelectProcess = viewModel::selectProcess,
+                    onSelectMaterial = viewModel::selectMaterial,
+                    onSelectThickness = viewModel::selectThickness,
+                    onSelectJoint = viewModel::selectJoint,
+                    onSelectPosition = viewModel::selectPosition,
+                    onSelectStickRod = viewModel::selectStickRod,
+                    onSelectBrand = viewModel::selectMachineBrand,
+                    onSaveRecipe = { title -> viewModel.saveRecipe(title) },
+                    onExportCsv = {
+                        scope.launch {
+                            shareFile(context, viewModel.createSetupCsvFile(), "text/csv")
+                            viewModel.postSnackbar(csvReadyMsg)
+                        }
+                    },
+                    onExportWpsPdf = {
+                        if (!uiState.isPro) {
+                            viewModel.openPaywall()
+                        } else {
+                            scope.launch {
+                                val setup = uiState.prefs.setupInput
+                                val title = "${setup.process.name} ${setup.thickness.imperialLabel}"
+                                shareFile(context, viewModel.createWpsPdfFile(title, ""), "application/pdf")
+                                viewModel.postSnackbar(wpsReadyMsg)
+                            }
+                        }
+                    },
+                ),
+            )
+            BeadCheckTab.TUNER -> BeadTunerScreen(
+                uiState = uiState,
+                onVoltageTrim = viewModel::updateVoltageTrim,
+                onWireTrim = viewModel::updateWireTrim,
+                onTravelSpeed = viewModel::updateTravelSpeed,
+                onResetTrim = viewModel::resetTrim,
+            )
+            BeadCheckTab.CRITIC -> BeadCriticScreen(
+                uiState = uiState,
+                onRunCritique = viewModel::runBeadCritique,
+                onApplyCritiqueFix = { critique ->
+                    viewModel.applyCritiqueFix(critique)
+                    viewModel.selectTab(BeadCheckTab.TUNER)
+                },
+                onApplyDefectEntryFix = { entry ->
+                    viewModel.updateVoltageTrim(uiState.prefs.setupInput.voltageTrimVolts + entry.suggestedVoltageDelta)
+                    viewModel.selectTab(BeadCheckTab.TUNER)
+                    viewModel.postSnackbar(fixMsg)
+                },
+                onOpenPaywall = viewModel::openPaywall,
+            )
+            BeadCheckTab.FLEET -> ShopFleetScreen(
+                uiState = uiState,
+                actions = ShopFleetActions(
+                    onAddMachine = viewModel::addMachine,
+                    onSelectMachine = viewModel::setActiveMachine,
+                    onDeleteMachine = viewModel::deleteMachine,
+                    onLoadRecipe = viewModel::loadRecipe,
+                    onDeleteRecipe = viewModel::deleteRecipe,
+                    onExportJson = {
+                        scope.launch { shareFile(context, viewModel.createJsonBackupFile(), "application/json") }
+                    },
+                    onImportJson = { importLauncher.launch(arrayOf("application/json", "text/plain")) },
+                    onGenerateWpsPdf = { title, notes ->
+                        if (!uiState.isPro) {
+                            viewModel.openPaywall()
+                        } else {
+                            scope.launch {
+                                shareFile(context, viewModel.createWpsPdfFile(title, notes), "application/pdf")
+                                viewModel.postSnackbar(wpsReadyMsg)
+                            }
+                        }
+                    },
+                    onToggleAuditPass = viewModel::setAuditPassed,
+                    onOpenPaywall = viewModel::openPaywall,
+                ),
+            )
+            BeadCheckTab.SETTINGS -> SettingsScreen(
+                uiState = uiState,
+                actions = SettingsActions(
+                    onSetThemeMode = viewModel::setThemeMode,
+                    onSetDynamicColor = viewModel::setDynamicColor,
+                    onToggleGloveMode = viewModel::toggleGloveMode,
+                    onToggleUnits = viewModel::toggleUnitSystem,
+                    onSetLanguageTag = viewModel::setLanguageTag,
+                    onSetQaPreviewPro = viewModel::setQaPreviewPro,
+                    onOpenPaywall = viewModel::openPaywall,
+                    onRestorePurchases = viewModel::restorePurchases,
+                    onSignInGoogle = viewModel::signInWithGoogle,
+                    onSignOut = viewModel::signOut,
+                    onSyncNow = viewModel::syncNow,
+                ),
+            )
         }
     }
 }
