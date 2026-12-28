@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">溶接条件 &amp; ビード診断</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck クイック溶接ダイヤル</string>
+    <string name="widget_description">ホーム画面でMIG/TIG/アークの電流・電圧・送給速度・ガス流量をリアルタイム表示。</string>
+    <string name="widget_tap_to_tune">タップして設定マトリクスを開く</string>
+    <string name="shortcut_mig_short">MIG設定</string>
+    <string name="shortcut_mig_long">MIGワイヤ送給マトリクスを開く</string>
+    <string name="shortcut_tig_short">TIG設定</string>
+    <string name="shortcut_tig_long">TIG電流マトリクスを開く</string>
+    <string name="shortcut_critic_short">ビード診断</string>
+    <string name="shortcut_critic_long">溶接ビード欠陥を診断</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">マトリクス</string>
+    <string name="nav_tuner">ビード調整</string>
+    <string name="nav_critic">診断 Critic</string>
+    <string name="nav_fleet">機材 &amp; WPS</string>
+    <string name="nav_settings">ショップ</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">グローブモード</string>
+    <string name="glove_mode_on">グローブモード: ON</string>
+    <string name="glove_mode_off">グローブモード: OFF</string>
+    <string name="unit_imperial_short">英製 (in/IPM)</string>
+    <string name="unit_metric_short">メートル (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">無料</string>
+    <string name="upgrade_cta">Proにアップグレード</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. 溶接プロセス</string>
+    <string name="axis_material_title">2. 材質 &amp; 板厚</string>
+    <string name="axis_joint_title">3. 継手形状・姿勢 &amp; 溶加材</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">ショートサーキット / スプレー</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">AC / DC プレシジョン</string>
+    <string name="process_smaw_short">被覆アーク (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">フラックス入り (FCAW)</string>
+    <string name="process_fcaw_desc">セルフシールド / デュアルシールド</string>
+
+    <string name="material_mild_steel">軟鋼 (炭素鋼)</string>
+    <string name="material_stainless">ステンレス 304/316</string>
+    <string name="material_aluminum">アルミ 6061/5052</string>
+
+    <string name="joint_butt">突き合わせ継手</string>
+    <string name="joint_fillet">隅肉 / T形継手</string>
+    <string name="joint_lap">重ね継手</string>
+    <string name="joint_corner">外隅継手</string>
+
+    <string name="pos_flat">1F/1G 下向き</string>
+    <string name="pos_horizontal">2F/2G 横向き</string>
+    <string name="pos_vertical">3F/3G 立向き</string>
+    <string name="pos_overhead">4F/4G 上向き</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">マシン テルメトリー読み取り</string>
+    <string name="metric_amps">電流 (AMPS)</string>
+    <string name="metric_volts">電圧 (VOLTS)</string>
+    <string name="metric_wfs_ipm">ワイヤ IPM</string>
+    <string name="metric_wfs_mpm">ワイヤ m/min</string>
+    <string name="metric_gas_cfh">ガス CFH</string>
+    <string name="metric_gas_lpm">ガス L/min</string>
+    <string name="metric_polarity">極性</string>
+    <string name="metric_filler">溶加材 / ノズル</string>
+    <string name="metric_gas_mix">シールドガス</string>
+    <string name="metric_transfer">移行モード</string>
+    <string name="metric_passes">パス数</string>
+    <string name="metric_machine_dial">マシンダイヤル</string>
+    <string name="save_recipe_btn">溶接レシピを保存</string>
+    <string name="export_csv_btn">CSVエクスポート</string>
+    <string name="export_wps_pdf_btn">WPS PDFカード</string>
+    <string name="recipe_saved_toast">ショップ機材にレシピを保存しました</string>
+    <string name="recipe_name_hint">レシピタイトル (例: 1/8 隅肉バンパー)</string>
+    <string name="save_dialog_title">マシン設定レシピの保存</string>
+    <string name="cancel_btn">キャンセル</string>
+    <string name="save_btn">保存</string>
+    <string name="confirm_btn">確認</string>
+    <string name="delete_btn">削除</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">ライブ ビード断面プロファイル</string>
+    <string name="tuner_subtitle">アーク電圧トリムと溶接速度を調整し、余盛り、溶込み、アンダーカット、スパッタリスクを確認します。</string>
+    <string name="slider_voltage_trim">電圧 / アーク長トリム</string>
+    <string name="slider_wire_trim">ワイヤ速度 / 電流トリム</string>
+    <string name="slider_travel_speed">溶接速度</string>
+    <string name="reset_trim_btn">標準値にリセット</string>
+    <string name="travel_slow">遅い</string>
+    <string name="travel_nominal">標準</string>
+    <string name="travel_fast">速い</string>
+    <string name="bead_status_nominal">最適プロファイル — 良好な脚長 &amp; ルート溶込み</string>
+    <string name="bead_status_cold_lap">冷間ラップ(融合不良)リスク — 盛りすぎ、電圧を上げるか速度を落とす</string>
+    <string name="bead_status_undercut">アンダーカットリスク — 入熱が高すぎ・アークが長い、電圧を下げる</string>
+    <string name="bead_status_burn_through">裏抜けリスク — 熱量過多、電流/送給を下げるか速度を上げる</string>
+    <string name="bead_status_spatter">多量スパッタゾーン — ピッチ不安定、電圧+1.0V調整</string>
+    <string name="legend_crown">余盛り高さ</string>
+    <string name="legend_penetration">根元深さ</string>
+    <string name="legend_haz">熱影響部 (HAZ)</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">溶接ビード欠陥診断 (Critic)</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash ビード写真診断</string>
+    <string name="critic_ai_card_desc">溶接ビードの写真を撮影または選択し、AIによる根本原因の特定と正確なダイヤル調整を取得します。</string>
+    <string name="critic_take_photo">ビード写真を撮影</string>
+    <string name="critic_pick_photo">ギャラリーから選択</string>
+    <string name="critic_run_sample">サンプル診断を実行</string>
+    <string name="critic_analyzing">ビード端、リップル間隔 &amp; HAZを検査中...</string>
+    <string name="critic_apply_fix">マトリクスに修正を適用</string>
+    <string name="critic_fix_applied">ダイヤル調整をアクティブ設定に適用しました</string>
+    <string name="critic_pro_locked">Pro機能 — Gemini 2.5 Flash ビード写真診断のロック解除</string>
+    <string name="critic_offline_fallback">オフラインプレビュー診断 (ライブGemini 2.5 FlashにはFirebase設定が必要です)</string>
+    <string name="defect_guide_title">オフライン欠陥原因ガイド</string>
+    <string name="defect_causes_label">根本原因</string>
+    <string name="defect_fixes_label">ダイヤル &amp; テクニック修正</string>
+
+    <string name="defect_porosity_name">ブローホール / ピット</string>
+    <string name="defect_porosity_summary">溶接金属の凝固時に閉じ込められたガス孔。</string>
+    <string name="defect_undercut_name">アンダーカット</string>
+    <string name="defect_undercut_summary">ビード端部の母材が削れて溝状になった状態。</string>
+    <string name="defect_cold_lap_name">冷間ラップ / 融合不良</string>
+    <string name="defect_cold_lap_summary">溶接金属が母材に載るだけで、急な角度で根元が融合していない状態。</string>
+    <string name="defect_burn_through_name">裏抜け / 穴あき</string>
+    <string name="defect_burn_through_summary">過剰な熱によりルート部や薄板端部が完全に溶け落ちた状態。</string>
+    <string name="defect_tungsten_name">タングステン巻き込み (TIG)</string>
+    <string name="defect_tungsten_summary">接触や過負荷によりタングステン片が溶融池に混入した状態。</string>
+    <string name="defect_spatter_name">過剰スパッタ &amp; 荒れたビード</string>
+    <string name="defect_spatter_summary">不安定なパチパチアークによりビード周囲にスパッタが飛散。</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">マシン機材 &amp; 溶接レシピ</string>
+    <string name="fleet_machines_header">ショップ溶接機</string>
+    <string name="fleet_add_machine">機材を追加</string>
+    <string name="fleet_free_limit_note">無料プランには1つの機材カードが含まれます。Proで無制限の機材プロファイルを解放。</string>
+    <string name="fleet_recipes_header">保存された溶接レシピ</string>
+    <string name="fleet_empty_recipes">保存されたレシピはありません。マトリクスで設定を調整し「保存」をタップしてください。</string>
+    <string name="fleet_load_recipe">読込</string>
+    <string name="fleet_export_json">JSONバックアップのエクスポート</string>
+    <string name="fleet_import_json">JSONのインポート</string>
+    <string name="fleet_audits_header">ビード監査履歴</string>
+    <string name="fleet_empty_audits">監査履歴がありません。Criticで診断を実行し合格/不合格を記録してください。</string>
+    <string name="audit_mark_pass">合格</string>
+    <string name="audit_mark_fail">要手直し</string>
+    <string name="machine_dialog_title">溶接機プロファイルの追加</string>
+    <string name="machine_name_hint">マシン名 (例: Miller 211 ベイ2)</string>
+    <string name="machine_brand_label">メーカー目盛</string>
+    <string name="machine_volts_max">最大定格電流</string>
+    <string name="wps_generated_toast">WPS PDFカードの共有・印刷準備完了</string>
+    <string name="csv_exported_toast">溶接設定CSVの共有準備完了</string>
+    <string name="json_imported_toast">%d件のレシピをインポートしました</string>
+    <string name="import_error_toast">インポート失敗: 無効なファイルまたは1MB超過</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">ショップ設定 &amp; Pro</string>
+    <string name="settings_appearance">外観 &amp; ショップ表示</string>
+    <string name="settings_theme_system">システム</string>
+    <string name="settings_theme_light">ライト</string>
+    <string name="settings_theme_dark">ダーク</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_units">単位系</string>
+    <string name="settings_language">アプリ言語</string>
+    <string name="settings_language_system">システム標準</string>
+
+    <string name="settings_sync_title">マルチデバイス クラウド同期 (任意)</string>
+    <string name="settings_sync_desc" formatted="false">パラメータ計算機と欠陥ガイドは100%オフライン動作します。Googleでサインインすると、機材と監査履歴をCloud Firestoreにバックアップできます。</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">今すぐ機材を同期</string>
+    <string name="settings_signed_in_as">サインイン中: %1$s</string>
+    <string name="settings_sync_offline_note">オフライン / 未プロビジョニング プレビューモード有効</string>
+
+    <string name="settings_billing_title">BeadCheck Pro サブスクリプション</string>
+    <string name="settings_pro_active">BeadCheck Pro 有効</string>
+    <string name="settings_free_active">無料オフラインプラン有効</string>
+    <string name="settings_restore_purchases">購入を復元</string>
+    <string name="settings_preview_pro_toggle">QA / Proプレビューモードのテスト</string>
+    <string name="settings_preview_pro_desc">Playストア課金なしで全Pro機能をオフラインプレビュー</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">BeadCheck Proのロック解除</string>
+    <string name="paywall_subtitle">製缶・溶接現場、出張作業、認定溶接検査向けに構築されています。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash ビード写真診断 (+/- ダイヤル修正付き)</string>
+    <string name="paywall_feat_pdf">印刷可能な溶接施工要領書 (WPS) PDFカード</string>
+    <string name="paywall_feat_fleet">無制限のマルチマシン機材プロファイル &amp; 監査履歴</string>
+    <string name="paywall_feat_sync">タブレットとスマホ間でのクラウド機材同期</string>
+    <string name="paywall_plan_monthly">月額 · ¥750/月</string>
+    <string name="paywall_plan_yearly">年間 · ¥4,500/年</string>
+    <string name="paywall_best_value" formatted="false">お得 · 50%OFF</string>
+    <string name="paywall_plan_lifetime">買い切り · ¥9,200</string>
+    <string name="paywall_pending_notice">Google Playでの購入確認待ちです。</string>
+    <string name="paywall_billing_unavailable">オフライン時はPlay請求を利用できません。オンライン時に「購入を復元」を使用するか、設定でProプレビューを有効にしてください。</string>
+    <string name="close_btn">閉じる</string>
+    <string name="retry_btn">再試行</string>
+</resources>

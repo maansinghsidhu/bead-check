@@ -1,0 +1,13 @@
+BeadCheck puts an industrial welding parameter matrix, interactive bead-profile cross-section visualizer, and defect troubleshooter right in your fabrication bay — working 100% offline with zero ads.
+
+FREE OFFLINE FEATURES:
+• Dual-Axis Welding Setup Matrix: MIG (GMAW), TIG (GTAW AC/DC), Stick (SMAW 6010/6011/6013/7018), and Flux-Core (FCAW) for mild steel, stainless, and aluminum from 24 ga to 1/2" plate.
+• Live Machine Dial Mapping: Translates amps, volts, wire IPM, gas CFH, and polarity for Miller, Lincoln, Hobart, ESAB, and digital machines.
+• Interactive Bead-Profile Cross-Section Canvas: Scrub voltage trim, wire speed / amperage trim, and travel speed to inspect crown height, root penetration, heat-affected zone, undercut, and spatter risk live.
+• Visual Weld-Defect Guide: Root-cause troubleshooting and corrective dial steps for porosity, toe undercut, cold lap, burn-through, tungsten inclusion, and spatter.
+• Shop-Glove Mode & Home Screen Widget: High-contrast oversized touch targets and a Jetpack Glance home-screen dial widget, plus Imperial/Metric switching and CSV export.
+
+BEADCHECK PRO FEATURES:
+• Gemini 2.5 Flash Weld-Bead Photo Critic: Snap or pick a weld photo for AI root-cause diagnosis and one-tap +/- Volts, IPM, and gas CFH dial fixes.
+• Printable WPS PDF Cards: Share or print shop welding procedure cards with joint geometry, filler specs, and inspection notes.
+• Unlimited Multi-Machine Fleet & Cloud Sync: Save unlimited welder profiles and optionally sync recipes across shop devices via Google Sign-In.

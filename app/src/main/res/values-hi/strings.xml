@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">वेल्ड सेटअप और बीड क्रिटिक</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck त्वरित वेल्ड डायल</string>
+    <string name="widget_description">होम स्क्रीन पर लाइव MIG/TIG/Stick एम्प्स, वोल्ट्स, IPM और गैस CFH।</string>
+    <string name="widget_tap_to_tune">सेटअप मैट्रिक्स खोलने के लिए टैप करें</string>
+    <string name="shortcut_mig_short">MIG सेटअप</string>
+    <string name="shortcut_mig_long">MIG वायर-फीड मैट्रिक्स खोलें</string>
+    <string name="shortcut_tig_short">TIG सेटअप</string>
+    <string name="shortcut_tig_long">TIG एम्परेज मैट्रिक्स खोलें</string>
+    <string name="shortcut_critic_short">बीड क्रिटिक</string>
+    <string name="shortcut_critic_long">वेल्ड बीड दोषों का निदान करें</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">मैट्रिक्स</string>
+    <string name="nav_tuner">बीड ट्यूनर</string>
+    <string name="nav_critic">क्रिटिक</string>
+    <string name="nav_fleet">फ्लीट और WPS</string>
+    <string name="nav_settings">शॉप</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">ग्लोव मोड</string>
+    <string name="glove_mode_on">ग्लोव मोड: चालू</string>
+    <string name="glove_mode_off">ग्लोव मोड: बंद</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREE</string>
+    <string name="upgrade_cta">प्रो अपग्रेड करें</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. वेल्डिंग प्रक्रिया</string>
+    <string name="axis_material_title">2. अलॉय और प्लेट मोटाई</string>
+    <string name="axis_joint_title">3. जॉइंट, पोजीशन और फिलर</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">शॉर्ट-सर्किट / स्प्रे</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">AC / DC प्रेसिजन</string>
+    <string name="process_smaw_short">स्टिक (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">फ्लक्स (FCAW)</string>
+    <string name="process_fcaw_desc">सेल्फ / डुअल शील्ड</string>
+
+    <string name="material_mild_steel">माइल्ड स्टील</string>
+    <string name="material_stainless">स्टेनलेस 304/316</string>
+    <string name="material_aluminum">एल्युमिनियम 6061/5052</string>
+
+    <string name="joint_butt">बट जॉइंट</string>
+    <string name="joint_fillet">फिलेट / टी जॉइंट</string>
+    <string name="joint_lap">लैप जॉइंट</string>
+    <string name="joint_corner">आउटसाइड कॉर्नर</string>
+
+    <string name="pos_flat">1F/1G फ्लैट</string>
+    <string name="pos_horizontal">2F/2G क्षैतिज</string>
+    <string name="pos_vertical">3F/3G ऊर्ध्वाधर</string>
+    <string name="pos_overhead">4F/4G ओवरहेड</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">मशीन टेलीमेट्री रीडआउट</string>
+    <string name="metric_amps">AMPS</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">वायर IPM</string>
+    <string name="metric_wfs_mpm">वायर m/min</string>
+    <string name="metric_gas_cfh">गैस CFH</string>
+    <string name="metric_gas_lpm">गैस L/min</string>
+    <string name="metric_polarity">पोलरिटी</string>
+    <string name="metric_filler">फिलर / कप</string>
+    <string name="metric_gas_mix">शील्डिंग गैस</string>
+    <string name="metric_transfer">ट्रांसफर मोड</string>
+    <string name="metric_passes">पासेज</string>
+    <string name="metric_machine_dial">मशीन डायल</string>
+    <string name="save_recipe_btn">वेल्ड रेसिपी सहेजें</string>
+    <string name="export_csv_btn">CSV निर्यात करें</string>
+    <string name="export_wps_pdf_btn">WPS PDF कार्ड</string>
+    <string name="recipe_saved_toast">रेसिपी शॉप फ्लीट में सहेजी गई</string>
+    <string name="recipe_name_hint">रेसिपी शीर्षक (जैसे 1/8 फिलेट बम्पर)</string>
+    <string name="save_dialog_title">मशीन सेटअप रेसिपी सहेजें</string>
+    <string name="cancel_btn">रद्द करें</string>
+    <string name="save_btn">सहेजें</string>
+    <string name="confirm_btn">पुष्टि करें</string>
+    <string name="delete_btn">हटाएं</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">लाइव बीड-प्रोफाइल क्रॉस-सेक्शन</string>
+    <string name="tuner_subtitle">क्राउन, पैनेट्रेशन, अंडरकट और स्पैटर जोखिम का निरीक्षण करने के लिए आर्क ट्रिम और ट्रैवल स्पीड को समायोजित करें।</string>
+    <string name="slider_voltage_trim">वोल्टेज / आर्क लंबाई ट्रिम</string>
+    <string name="slider_wire_trim">वायर स्पीड / एम्परेज ट्रिम</string>
+    <string name="slider_travel_speed">ट्रैवल स्पीड</string>
+    <string name="reset_trim_btn">नामिनल पर रीसेट करें</string>
+    <string name="travel_slow">धीमी</string>
+    <string name="travel_nominal">नामिनल</string>
+    <string name="travel_fast">तेज</string>
+    <string name="bead_status_nominal">इष्टतम प्रोफाइल — संतुलित टो वेटिंग और रूट फ्यूजन</string>
+    <string name="bead_status_cold_lap">कोल्ड लैप जोखिम — उत्तल रोप बीड, वोल्ट्स बढ़ाएं या गति धीमी करें</string>
+    <string name="bead_status_undercut">टो अंडरकट जोखिम — आर्क बहुत गर्म/लंबा है, वोल्ट्स घटाएं</string>
+    <string name="bead_status_burn_through">बर्न-थ्रू जोखिम — अत्यधिक गर्मी इनपुट, एम्प्स/IPM घटाएं या गति बढ़ाएं</string>
+    <string name="bead_status_spatter">उच्च स्पैटर जोन — शॉर्ट-सर्किट पिनच अस्थिर, वोल्ट्स +1.0V सेट करें</string>
+    <string name="legend_crown">क्राउन ऊंचाई</string>
+    <string name="legend_penetration">रूट गहराई</string>
+    <string name="legend_haz">HAZ चौड़ाई</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">वेल्ड-बीड डिफेक्ट क्रिटिक</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash बीड फोटो क्रिटिक</string>
+    <string name="critic_ai_card_desc">AI मूल-कारण निदान और सटीक डायल समायोजन के लिए वेल्ड बीड फोटो खींचें या चुनें।</string>
+    <string name="critic_take_photo">बीड फोटो लें</string>
+    <string name="critic_pick_photo">गैलरी से चुनें</string>
+    <string name="critic_run_sample">नमूना ऑडिट चलाएं</string>
+    <string name="critic_analyzing">बीड टो, रिपल स्पेसिंग और HAZ का निरीक्षण किया जा रहा है...</string>
+    <string name="critic_apply_fix">मैट्रिक्स पर डायल फिक्स लागू करें</string>
+    <string name="critic_fix_applied">सक्रिय सेटअप पर डायल समायोजन लागू किए गए</string>
+    <string name="critic_pro_locked">प्रो फीचर — Gemini 2.5 Flash बीड फोटो क्रिटिक अनलॉक करें</string>
+    <string name="critic_offline_fallback">ऑफ़लाइन पूर्वावलोकन निदान (लाइव Gemini 2.5 Flash विजन के लिए कनेक्ट करें और Firebase प्रावधान करें)</string>
+    <string name="defect_guide_title">ऑफ़लाइन मूल-कारण दोष मार्गदर्शिका</string>
+    <string name="defect_causes_label">मूल कारण</string>
+    <string name="defect_fixes_label">डायल और तकनीक सुधार</string>
+
+    <string name="defect_porosity_name">पोरसिटी / वॉर्महोल्स</string>
+    <string name="defect_porosity_summary">ठोस होने वाले वेल्ड मेटल में फंसे पिनहोल या गैस जेब।</string>
+    <string name="defect_undercut_name">टो अंडरकट</string>
+    <string name="defect_undercut_summary">फिल्लर फिल के बिना बीड टो के साथ बेस मेटल में पिघला हुआ ग्रूव।</string>
+    <string name="defect_cold_lap_name">कोल्ड लैप / फ्यूजन की कमी</string>
+    <string name="defect_cold_lap_summary">वेल्ड मेटल तेज टो कोण और उथली रूट के साथ प्लेट के ऊपर बैठता है।</string>
+    <string name="defect_burn_through_name">बर्न-थ्रू / मेल्ट-थ्रू</string>
+    <string name="defect_burn_through_summary">अतिरिक्त गर्मी रूट या पतली शीट के किनारे को पूरी तरह पिघला देती है।</string>
+    <string name="defect_tungsten_name">टंगस्टन समावेशन (TIG)</string>
+    <string name="defect_tungsten_summary">डिप या ओवरलोड से वेल्ड पूल में एम्बेडेड भंगुर टंगस्टन टुकड़े।</string>
+    <string name="defect_spatter_name">अत्यधिक स्पैटर और रोपिंग</string>
+    <string name="defect_spatter_summary">अनियमित क्रैकलिंग आर्क के साथ बीड के पास बिखरे हुए BBs।</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">मशीन फ्लीट और वेल्ड रेसिपी</string>
+    <string name="fleet_machines_header">शॉप वेल्डर मशीनें</string>
+    <string name="fleet_add_machine">मशीन जोड़ें</string>
+    <string name="fleet_free_limit_note">फ्री टियर में 1 सक्रिय वेल्डर कार्ड शामिल है। प्रो असीमित फ्लीट प्रोफाइल अनलॉक करता है।</string>
+    <string name="fleet_recipes_header">सहेजी गई वेल्ड रेसिपी</string>
+    <string name="fleet_empty_recipes">अभी तक कोई सहेजी गई रेसिपी नहीं। मैट्रिक्स में वेल्ड सेटअप ट्यून करें और वेल्ड रेसिपी सहेजें टैप करें।</string>
+    <string name="fleet_load_recipe">लोड करें</string>
+    <string name="fleet_export_json">JSON बैकअप निर्यात करें</string>
+    <string name="fleet_import_json">JSON आयात करें</string>
+    <string name="fleet_audits_header">बीड ऑडिट इतिहास</string>
+    <string name="fleet_empty_audits">अभी तक कोई बीड ऑडिट लॉग नहीं किया गया। पास/फेल ऑडिट रिकॉर्ड करने के लिए क्रिटिक में डायग्नोस्टिक चलाएं।</string>
+    <string name="audit_mark_pass">पास चिह्नित करें</string>
+    <string name="audit_mark_fail">सुधार की आवश्यकता है</string>
+    <string name="machine_dialog_title">वेल्डर मशीन प्रोफाइल जोड़ें</string>
+    <string name="machine_name_hint">मशीन का नाम (जैसे Miller 211 Shop Bay 2)</string>
+    <string name="machine_brand_label">ब्रांड स्केल</string>
+    <string name="machine_volts_max">अधिकतम मूल्यांकित एम्प्स</string>
+    <string name="wps_generated_toast">WPS PDF कार्ड शेयर या प्रिंट के लिए तैयार है</string>
+    <string name="csv_exported_toast">वेल्ड सेटअप CSV शेयर के लिए तैयार है</string>
+    <string name="json_imported_toast">%d रेसिपी आयात की गईं</string>
+    <string name="import_error_toast">आयात विफल: फ़ाइल अमान्य है या 1 MB सीमा से अधिक है</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">शॉप प्राथमिकताएं और प्रो</string>
+    <string name="settings_appearance">दिखावट और शॉप डिस्प्ले</string>
+    <string name="settings_theme_system">सिस्टम</string>
+    <string name="settings_theme_light">लाइट</string>
+    <string name="settings_theme_dark">डार्क</string>
+    <string name="settings_dynamic_color">मटेरियल यू डायनेमिक कलर</string>
+    <string name="settings_units">माप इकाइयां</string>
+    <string name="settings_language">ऐप भाषा</string>
+    <string name="settings_language_system">सिस्टम डिफ़ॉल्ट</string>
+
+    <string name="settings_sync_title">मल्टी-डिफ़ाइस शॉप सिंक (वैकल्पिक)</string>
+    <string name="settings_sync_desc" formatted="false">कोर सेटअप कैलकुलेटर और डिफेक्ट गाइड 100% ऑफ़लाइन काम करते हैं। क्लाउड फ़ायरस्टोर्स में मशीन फ्लीट और बीड ऑडिट का बैकअप लेने के लिए Google से साइन इन करें।</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट करें</string>
+    <string name="settings_sync_now">फ्लीट अभी सिंक करें</string>
+    <string name="settings_signed_in_as">साइन इन किया गया: %1$s</string>
+    <string name="settings_sync_offline_note">ऑफ़लाइन / अप्रूव्ड पूर्वावलोकन मोड सक्रिय</string>
+
+    <string name="settings_billing_title">BeadCheck Pro सदस्यता</string>
+    <string name="settings_pro_active">BeadCheck Pro सक्रिय</string>
+    <string name="settings_free_active">फ्री ऑफ़लाइन टियर सक्रिय</string>
+    <string name="settings_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="settings_preview_pro_toggle">QA / टेस्ट प्रो प्रीव्यू मोड</string>
+    <string name="settings_preview_pro_desc">प्ले स्टोर बिलिंग के बिना ऑफ़लाइन सभी प्रो सुविधाओं का पूर्वावलोकन करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">BeadCheck Pro अनलॉक करें</string>
+    <string name="paywall_subtitle">फैब्रिकेशन बे, फील्ड रिग और प्रमाणित वेल्ड निरीक्षण के लिए निर्मित।</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash वेल्ड-बीड फोटो क्रिटिक +/- डायल फिक्स के साथ</string>
+    <string name="paywall_feat_pdf">प्रिंट करने योग्य शॉप प्रोसीजर (WPS) PDF कार्ड</string>
+    <string name="paywall_feat_fleet">असीमित मल्टी-मशीन फ्लीट प्रोफाइल और ऑडिट इतिहास</string>
+    <string name="paywall_feat_sync">शॉप टैबलेट और फोन पर क्लाउड फ्लीट सिंक</string>
+    <string name="paywall_plan_monthly">मासिक · $4.99/mo</string>
+    <string name="paywall_plan_yearly">वार्षिक · $29.99/yr</string>
+    <string name="paywall_best_value" formatted="false">सर्वश्रेष्ठ मूल्य · 50% बचाएं</string>
+    <string name="paywall_plan_lifetime">लाइफटाइम अनलॉक · $59.99</string>
+    <string name="paywall_pending_notice">खरीदारी Google Play में पुष्टि की प्रतीक्षा कर रही है।</string>
+    <string name="paywall_billing_unavailable">प्ले बिलिंग ऑफ़लाइन अनुपलब्ध है। ऑनलाइन होने पर खरीदारी पुनर्स्थापित करें का उपयोग करें या शॉप सेटिंग्स में QA टेस्ट प्रो प्रीव्यू सक्षम करें।</string>
+    <string name="close_btn">बंद करें</string>
+    <string name="retry_btn">पुनः प्रयास करें</string>
+</resources>

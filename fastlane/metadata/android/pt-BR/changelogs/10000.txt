@@ -1,0 +1,5 @@
+Lançamento inicial do BeadCheck v1.0.0:
+- Matriz offline MIG/TIG/Eletrodo/Tubular (24 ga a 1/2")
+- Tela interativa de seção transversal de cordão
+- Guia de defeitos offline e Widget de tela inicial
+- Crítico Pro com Gemini 2.5 Flash, cartões WPS PDF e sync em nuvem

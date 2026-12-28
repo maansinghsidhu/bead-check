@@ -1,0 +1,13 @@
+O BeadCheck traz uma matriz industrial de parâmetros de soldagem, visualizador interativo de seções transversais e solucionador de defeitos direto para sua oficina, funcionando 100% offline e sem anúncios.
+
+RECURSOS GRATUITOS OFFLINE:
+• Matriz de Eixo Duplo: MIG (GMAW), TIG (GTAW), Eletrodo (SMAW 6010/6011/6013/7018) e Tubular (FCAW) em aço, inox e alumínio de 24 ga a 1/2".
+• Mapeamento de Dial: Traduz amperes, volts, velocidade de arame e gás para marcas líderes como Miller, Lincoln e Hobart.
+• Tela de Perfil de Cordão: Ajuste tensão e avanço para inspecionar coroa, penetração, zona afetada e mordeduras.
+• Guia de Defeitos: Causas raiz e passos corretivos para porosidade, mordeduras, falta de fusão, perfuração e respingos.
+• Modo Luva e Widget: Botões amplos e widget de tela inicial com exportação CSV.
+
+RECURSOS BEADCHECK PRO:
+• Crítico de Fotos com Gemini 2.5 Flash: Fotografe seu cordão para diagnóstico por IA e correção instantânea de dial.
+• Cartões WPS PDF: Compartilhe e imprima especificações de procedimentos de soldagem.
+• Frota Ilimitada e Sync em Nuvem: Faça backup de receitas entre dispositivos com sua conta do Google.

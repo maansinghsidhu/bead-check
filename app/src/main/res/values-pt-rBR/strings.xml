@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">Ajuste de Soldagem &amp; Crítico de Cordão</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Discagem Rápida BeadCheck</string>
+    <string name="widget_description">Amperes, volts, IPM e gás CFH de MIG/TIG/Eletrodo ao vivo na tela inicial.</string>
+    <string name="widget_tap_to_tune">Toque para abrir a matriz de configuração</string>
+    <string name="shortcut_mig_short">Ajuste MIG</string>
+    <string name="shortcut_mig_long">Abrir Matriz de Arame MIG</string>
+    <string name="shortcut_tig_short">Ajuste TIG</string>
+    <string name="shortcut_tig_long">Abrir Matriz de Amperagem TIG</string>
+    <string name="shortcut_critic_short">Crítico de Cordão</string>
+    <string name="shortcut_critic_long">Diagnosticar Defeitos de Solda</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">Matriz</string>
+    <string name="nav_tuner">Sintonizador</string>
+    <string name="nav_critic">Crítico</string>
+    <string name="nav_fleet">Frota &amp; WPS</string>
+    <string name="nav_settings">Oficina</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">Modo Luva</string>
+    <string name="glove_mode_on">Modo Luva: ATIVADO</string>
+    <string name="glove_mode_off">Modo Luva: DESATIVADO</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRÁTIS</string>
+    <string name="upgrade_cta">Atualizar para Pro</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. Processo de Soldagem</string>
+    <string name="axis_material_title">2. Liga &amp; Espessura da Chapa</string>
+    <string name="axis_joint_title">3. Junta, Posição &amp; Aporte</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">Curto-Circuito / Spray</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">Precisão AC / DC</string>
+    <string name="process_smaw_short">Eletrodo (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Tubular (FCAW)</string>
+    <string name="process_fcaw_desc">Auto / Dupla Proteção</string>
+
+    <string name="material_mild_steel">Aço Carbono</string>
+    <string name="material_stainless">Inoxidável 304/316</string>
+    <string name="material_aluminum">Alumínio 6061/5052</string>
+
+    <string name="joint_butt">Junta de Topo</string>
+    <string name="joint_fillet">Ângulo / Tê</string>
+    <string name="joint_lap">Junta Sobreposta</string>
+    <string name="joint_corner">Canto Externo</string>
+
+    <string name="pos_flat">1F/1G Plana</string>
+    <string name="pos_horizontal">2F/2G Horizontal</string>
+    <string name="pos_vertical">3F/3G Vertical</string>
+    <string name="pos_overhead">4F/4G Sobrecabeça</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">LEITURA DE TELEMETRIA DA MÁQUINA</string>
+    <string name="metric_amps">AMPERES</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">ARAME IPM</string>
+    <string name="metric_wfs_mpm">ARAME m/min</string>
+    <string name="metric_gas_cfh">GÁS CFH</string>
+    <string name="metric_gas_lpm">GÁS L/min</string>
+    <string name="metric_polarity">POLARIDADE</string>
+    <string name="metric_filler">MATERIAL DE APORTE</string>
+    <string name="metric_gas_mix">GÁS DE PROTEÇÃO</string>
+    <string name="metric_transfer">MODO DE TRANSFERÊNCIA</string>
+    <string name="metric_passes">PASSES</string>
+    <string name="metric_machine_dial">DISCAGEM DA MÁQUINA</string>
+    <string name="save_recipe_btn">Salvar Receita</string>
+    <string name="export_csv_btn">Exportar CSV</string>
+    <string name="export_wps_pdf_btn">Cartão WPS PDF</string>
+    <string name="recipe_saved_toast">Receita salva na Frota da Oficina</string>
+    <string name="recipe_name_hint">Título da receita (ex. Reforço Tê 1/8)</string>
+    <string name="save_dialog_title">Salvar Receita de Configuração</string>
+    <string name="cancel_btn">Cancelar</string>
+    <string name="save_btn">Salvar</string>
+    <string name="confirm_btn">Confirmar</string>
+    <string name="delete_btn">Excluir</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">Seção Transversal do Cordão</string>
+    <string name="tuner_subtitle">Ajuste o acabamento de tensão e a velocidade de avanço para inspecionar coroa, penetração e mordeduras.</string>
+    <string name="slider_voltage_trim">Ajuste de Tensão / Comprimento de Arco</string>
+    <string name="slider_wire_trim">Ajuste de Velocidade de Arame</string>
+    <string name="slider_travel_speed">Velocidade de Avanço</string>
+    <string name="reset_trim_btn">Restaurar Nominal</string>
+    <string name="travel_slow">Lento</string>
+    <string name="travel_nominal">Nominal</string>
+    <string name="travel_fast">Rápido</string>
+    <string name="bead_status_nominal">PERFIL ÓTIMO — Boa fusão nas margens e raiz</string>
+    <string name="bead_status_cold_lap">RISCO DE COLAGEM — Cordão convexo, aumente volts ou reduza avanço</string>
+    <string name="bead_status_undercut">RISCO DE MORDEDURA — Arco muito quente/longo, reduza volts</string>
+    <string name="bead_status_burn_through">RISCO DE PERFURAÇÃO — Exceso de calor, reduza amperes ou acelere</string>
+    <string name="bead_status_spatter">ZONA DE ALTA RESPISCA — Curto-circuito instável, ajuste volts +1.0V</string>
+    <string name="legend_crown">Altura da Coroa</string>
+    <string name="legend_penetration">Profundidade da Raiz</string>
+    <string name="legend_haz">Largura da ZTA</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">Crítico de Defeitos de Solda</string>
+    <string name="critic_ai_card_title">Crítico por IA com Gemini 2.5 Flash</string>
+    <string name="critic_ai_card_desc">Fotografe seu cordão para diagnóstico por IA e ajustes exatos de discagem.</string>
+    <string name="critic_take_photo">Tirar Foto do Cordão</string>
+    <string name="critic_pick_photo">Escolher da Galeria</string>
+    <string name="critic_run_sample">Executar Auditoria de Amostra</string>
+    <string name="critic_analyzing">Inspecionando margens, ondulação e ZTA...</string>
+    <string name="critic_apply_fix">Aplicar Ajuste à Matriz</string>
+    <string name="critic_fix_applied">Ajustes aplicados à configuração ativa</string>
+    <string name="critic_pro_locked">Recurso Pro — Desbloqueie Crítico com Gemini 2.5 Flash</string>
+    <string name="critic_offline_fallback">Diagnóstico Offline Preliminar (conecte Firebase para IA ao vivo)</string>
+    <string name="defect_guide_title">Guia Offline de Causas de Defeitos</string>
+    <string name="defect_causes_label">Causas Raiz</string>
+    <string name="defect_fixes_label">Ajustes de Dial e Técnica</string>
+
+    <string name="defect_porosity_name">Porosidade / Furos de Vento</string>
+    <string name="defect_porosity_summary">Pequenos furos ou bolsas de gás presas no metal de solda.</string>
+    <string name="defect_undercut_name">Mordedura nas Margens</string>
+    <string name="defect_undercut_summary">Sulco fundido no metal base ao longo da margem sem enchimento.</string>
+    <string name="defect_cold_lap_name">Falta de Fusión / Colagem Fria</string>
+    <string name="defect_cold_lap_summary">Metal depositado sobre a chapa com ângulo acentuado e raiz superficial.</string>
+    <string name="defect_burn_through_name">Perfuração / Queima</string>
+    <string name="defect_burn_through_summary">Calor excessivo funde completamente a raiz ou chapa fina.</string>
+    <string name="defect_tungsten_name">Inclusão de Tungstênio (TIG)</string>
+    <string name="defect_tungsten_summary">Fragmentos frágeis de tungstênio embutidos na poça por toque.</string>
+    <string name="defect_spatter_name">Excesso de Respingos e Escória</string>
+    <string name="defect_spatter_summary">Gota espalhadas ao redor do cordão com arco instável.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">Frota de Máquinas &amp; Receitas</string>
+    <string name="fleet_machines_header">Máquinas de Solda da Oficina</string>
+    <string name="fleet_add_machine">Adicionar Máquina</string>
+    <string name="fleet_free_limit_note">A versão grátis inclui 1 perfil. O Pro desbloqueia frotas ilimitadas.</string>
+    <string name="fleet_recipes_header">Receitas de Solda Salvas</string>
+    <string name="fleet_empty_recipes">Nenhuma receita salva. Configure na Matriz e toque em Salvar.</string>
+    <string name="fleet_load_recipe">Carregar</string>
+    <string name="fleet_export_json">Exportar Backup JSON</string>
+    <string name="fleet_import_json">Importar JSON</string>
+    <string name="fleet_audits_header">Histórico de Auditorias</string>
+    <string name="fleet_empty_audits">Nenhuma auditoria registrada. Use o Crítico para avaliar cordões.</string>
+    <string name="audit_mark_pass">Marcar Aprovado</string>
+    <string name="audit_mark_fail">Requer Reparo</string>
+    <string name="machine_dialog_title">Adicionar Perfil de Soldadora</string>
+    <string name="machine_name_hint">Nome (ex. Miller 211 Baía 2)</string>
+    <string name="machine_brand_label">Escala de Marca</string>
+    <string name="machine_volts_max">Amperagem Máxima</string>
+    <string name="wps_generated_toast">Cartão WPS PDF pronto para compartilhar ou imprimir</string>
+    <string name="csv_exported_toast">CSV de configuração pronto para compartilhar</string>
+    <string name="json_imported_toast">%d receita(s) importada(s)</string>
+    <string name="import_error_toast">Falha na importação: arquivo inválido ou maior que 1 MB</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">Preferências &amp; Pro</string>
+    <string name="settings_appearance">Aparência &amp; Exibição</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Claro</string>
+    <string name="settings_theme_dark">Escuro</string>
+    <string name="settings_dynamic_color">Cor Dinâmica Material You</string>
+    <string name="settings_units">Unidades de Medida</string>
+    <string name="settings_language">Idioma do App</string>
+    <string name="settings_language_system">Padrão do Sistema</string>
+
+    <string name="settings_sync_title">Sincronização em Nuvem (Opcional)</string>
+    <string name="settings_sync_desc" formatted="false">A calculadora opera 100% offline. Faça login com o Google para fazer backup de frotas e auditorias no Cloud Firestore.</string>
+    <string name="settings_sign_in_google">Entrar com o Google</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_sync_now">Sincronizar Frota Agora</string>
+    <string name="settings_signed_in_as">Conectado: %1$s</string>
+    <string name="settings_sync_offline_note">Modo de pré-visualização offline ativo</string>
+
+    <string name="settings_billing_title">Assinatura BeadCheck Pro</string>
+    <string name="settings_pro_active">BeadCheck Pro Ativo</string>
+    <string name="settings_free_active">Nível Gratuito Ativo</string>
+    <string name="settings_restore_purchases">Restaurar Compras</string>
+    <string name="settings_preview_pro_toggle">Modo de Teste Pro (QA)</string>
+    <string name="settings_preview_pro_desc">Pré-visualize recursos Pro sem faturamento da Play Store</string>
+    <string name="settings_privacy_policy">Política de Privacidade</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Desbloquear BeadCheck Pro</string>
+    <string name="paywall_subtitle">Projetado para oficinas de fabricação, unidades móveis e inspeção.</string>
+    <string name="paywall_feat_ai">Crítico de Fotos Gemini 2.5 Flash com ajustes de dial</string>
+    <string name="paywall_feat_pdf">Cartões WPS PDF imprimíveis para oficina</string>
+    <string name="paywall_feat_fleet">Perfis de frota ilimitados e histórico de auditoria</string>
+    <string name="paywall_feat_sync">Sincronização em nuvem entre tablets e telefones</string>
+    <string name="paywall_plan_monthly">Mensal · $4.99/mês</string>
+    <string name="paywall_plan_yearly">Anual · $29.99/ano</string>
+    <string name="paywall_best_value" formatted="false">MELHOR VALOR · ECONOMIZE 50%</string>
+    <string name="paywall_plan_lifetime">Acesso Vitalício · $59.99</string>
+    <string name="paywall_pending_notice">Compra pendente de confirmação no Google Play.</string>
+    <string name="paywall_billing_unavailable">Google Play Billing indisponível offline. Use Restaurar Compras ou ative a pré-visualização Pro em Ajustes.</string>
+    <string name="close_btn">Fechar</string>
+    <string name="retry_btn">Tentar Novamente</string>
+</resources>

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">용접 조건 &amp; 비드 진단</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck 퀵 용접 다이얼</string>
+    <string name="widget_description">홈 화면에서 MIG/TIG/아크 전류, 전압, 와이어 속도, 가스 유량을 실시간으로 확인하세요.</string>
+    <string name="widget_tap_to_tune">탭하여 설정 매트릭스 열기</string>
+    <string name="shortcut_mig_short">MIG 설정</string>
+    <string name="shortcut_mig_long">MIG 와이어 송급 매트릭스 열기</string>
+    <string name="shortcut_tig_short">TIG 설정</string>
+    <string name="shortcut_tig_long">TIG 전류 매트릭스 열기</string>
+    <string name="shortcut_critic_short">비드 크리틱</string>
+    <string name="shortcut_critic_long">용접 비드 결함 진단</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">매트릭스</string>
+    <string name="nav_tuner">비드 튜너</string>
+    <string name="nav_critic">크리틱</string>
+    <string name="nav_fleet">장비함 &amp; WPS</string>
+    <string name="nav_settings">작업실</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">장갑 모드</string>
+    <string name="glove_mode_on">장갑 모드: 켜짐</string>
+    <string name="glove_mode_off">장갑 모드: 꺼짐</string>
+    <string name="unit_imperial_short">인치 (in/IPM)</string>
+    <string name="unit_metric_short">미터 (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">무료</string>
+    <string name="upgrade_cta">Pro 업그레이드</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. 용접 프로세스</string>
+    <string name="axis_material_title">2. 재질 &amp; 두께</string>
+    <string name="axis_joint_title">3. 이음새, 자세 &amp; 용가재</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">단락 / 스프레이</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">AC / DC 정밀 용접</string>
+    <string name="process_smaw_short">피복 아크 (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">플럭스 코어 (FCAW)</string>
+    <string name="process_fcaw_desc">셀프 / 듀얼 쉴드</string>
+
+    <string name="material_mild_steel">연강 (탄소강)</string>
+    <string name="material_stainless">스테인리스 304/316</string>
+    <string name="material_aluminum">알루미늄 6061/5052</string>
+
+    <string name="joint_butt">맞대기 이음</string>
+    <string name="joint_fillet">모서리 / T형 이음</string>
+    <string name="joint_lap">치켜올리기 / 겹치기 이음</string>
+    <string name="joint_corner">바깥 모서리</string>
+
+    <string name="pos_flat">1F/1G 아래보기</string>
+    <string name="pos_horizontal">2F/2G 수평</string>
+    <string name="pos_vertical">3F/3G 수직</string>
+    <string name="pos_overhead">4F/4G 위보기</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">머신 텔레메트리 판독</string>
+    <string name="metric_amps">전류 (AMPS)</string>
+    <string name="metric_volts">전압 (VOLTS)</string>
+    <string name="metric_wfs_ipm">와이어 IPM</string>
+    <string name="metric_wfs_mpm">와이어 m/min</string>
+    <string name="metric_gas_cfh">가스 CFH</string>
+    <string name="metric_gas_lpm">가스 L/min</string>
+    <string name="metric_polarity">극성</string>
+    <string name="metric_filler">용가재 / 팁</string>
+    <string name="metric_gas_mix">실드 가스</string>
+    <string name="metric_transfer">이전 모드</string>
+    <string name="metric_passes">패스 수</string>
+    <string name="metric_machine_dial">머신 다이얼</string>
+    <string name="save_recipe_btn">용접 레시피 저장</string>
+    <string name="export_csv_btn">CSV 내보내기</string>
+    <string name="export_wps_pdf_btn">WPS PDF 카드</string>
+    <string name="recipe_saved_toast">작업실 장비함에 레시피가 저장되었습니다</string>
+    <string name="recipe_name_hint">레시피 제목 (예: 1/8 필렛 범퍼)</string>
+    <string name="save_dialog_title">머신 설정 레시피 저장</string>
+    <string name="cancel_btn">취소</string>
+    <string name="save_btn">저장</string>
+    <string name="confirm_btn">확인</string>
+    <string name="delete_btn">삭제</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">라이브 비드 단면 프로파일</string>
+    <string name="tuner_subtitle">아크 전압 트림과 용접 속도를 조절하여 비드 높이, 용입, 언더컷 및 스패터 위험을 확인하세요.</string>
+    <string name="slider_voltage_trim">전압 / 아크 길이 트림</string>
+    <string name="slider_wire_trim">와이어 속도 / 전류 트림</string>
+    <string name="slider_travel_speed">용접 속도</string>
+    <string name="reset_trim_btn">기본값으로 재설정</string>
+    <string name="travel_slow">느림</string>
+    <string name="travel_nominal">표준</string>
+    <string name="travel_fast">빠름</string>
+    <string name="bead_status_nominal">최적 프로파일 — 균형 잡힌 토우 젖음 &amp; 루트 융합</string>
+    <string name="bead_status_cold_lap">콜드 랩(융합 불량) 위험 — 볼록한 비드, 전압을 높이거나 속도를 낮추세요</string>
+    <string name="bead_status_undercut">언더컷 위험 — 전류/전압이 너무 높음, 전압을 낮추세요</string>
+    <string name="bead_status_burn_through">번스루(용락) 위험 — 과도한 열 입력, 전류/속도를 조정하세요</string>
+    <string name="bead_status_spatter">고스패터 구역 — 아크 불안정, 전압 +1.0V 조절</string>
+    <string name="legend_crown">비드 높이</string>
+    <string name="legend_penetration">루트 깊이</string>
+    <string name="legend_haz">열영향부 (HAZ)</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">용접 비드 결함 크리틱</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash 비드 사진 크리틱</string>
+    <string name="critic_ai_card_desc">용접 비드 사진을 촬영하거나 선택하여 AI 근본 원인 진단과 정확한 다이얼 조절 값을 확인하세요.</string>
+    <string name="critic_take_photo">비드 사진 촬영</string>
+    <string name="critic_pick_photo">갤러리에서 선택</string>
+    <string name="critic_run_sample">샘플 진단 실행</string>
+    <string name="critic_analyzing">비드 토우, 리플 간격 &amp; HAZ 검사 중...</string>
+    <string name="critic_apply_fix">매트릭스에 다이얼 수정 적용</string>
+    <string name="critic_fix_applied">활성 설정에 다이얼 조정이 적용되었습니다</string>
+    <string name="critic_pro_locked">Pro 기능 — Gemini 2.5 Flash 비드 사진 크리틱 잠금 해제</string>
+    <string name="critic_offline_fallback">오프라인 미리보기 진단 (라이브 Gemini 2.5 Flash를 위해 Firebase를 연결하세요)</string>
+    <string name="defect_guide_title">오프라인 결함 원인 가이드</string>
+    <string name="defect_causes_label">근본 원인</string>
+    <string name="defect_fixes_label">다이얼 &amp; 기법 수정</string>
+
+    <string name="defect_porosity_name">기포 / 포로시티</string>
+    <string name="defect_porosity_summary">용접 금속 응고 중에 갇힌 핀홀 또는 가스 주머니.</string>
+    <string name="defect_undercut_name">언더컷 (모재 파임)</string>
+    <string name="defect_undercut_summary">필러 채움 없이 비드 토우를 따라 모재가 파여 들어간 홈.</string>
+    <string name="defect_cold_lap_name">콜드 랩 / 융합 불량</string>
+    <string name="defect_cold_lap_summary">가파른 토우 각도와 얕은 루트로 인해 용접 금속이 모재 위에 얹혀 있는 상태.</string>
+    <string name="defect_burn_through_name">번스루 / 용락</string>
+    <string name="defect_burn_through_summary">과도한 열로 인해 루트나 얇은 모재 가장자리가 완전히 녹아 구멍이 난 상태.</string>
+    <string name="defect_tungsten_name">텅스텐 혼입 (TIG)</string>
+    <string name="defect_tungsten_summary">딥 또는 과부하로 인해 부서진 텅스텐 조각이 용융지에 박힌 상태.</string>
+    <string name="defect_spatter_name">과도한 스패터 &amp; 거친 비드</string>
+    <string name="defect_spatter_summary">불안정한 딱딱거리는 아크와 함께 비드 주변에 튄 자국 발생.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">장비함 &amp; 용접 레시피</string>
+    <string name="fleet_machines_header">작업실 용접기 목록</string>
+    <string name="fleet_add_machine">용접기 추가</string>
+    <string name="fleet_free_limit_note">무료 티어는 1개의 활성 용접기 카드를 포함합니다. Pro는 무제한 장비 프로필을 잠금 해제합니다.</string>
+    <string name="fleet_recipes_header">저장된 용접 레시피</string>
+    <string name="fleet_empty_recipes">저장된 레시피가 없습니다. 매트릭스에서 설정을 조정하고 저장 버튼을 누르세요.</string>
+    <string name="fleet_load_recipe">불러오기</string>
+    <string name="fleet_export_json">JSON 백업 내보내기</string>
+    <string name="fleet_import_json">JSON 가져오기</string>
+    <string name="fleet_audits_header">비드 감사 기록</string>
+    <string name="fleet_empty_audits">기록된 비드 감사가 없습니다. 크리틱에서 진단을 실행하여 합격/불합격을 기록하세요.</string>
+    <string name="audit_mark_pass">합격 표시</string>
+    <string name="audit_mark_fail">재작업 필요</string>
+    <string name="machine_dialog_title">용접기 프로필 추가</string>
+    <string name="machine_name_hint">용접기 이름 (예: Miller 211 2번 베이)</string>
+    <string name="machine_brand_label">브랜드 스케일</string>
+    <string name="machine_volts_max">최대 정격 전류</string>
+    <string name="wps_generated_toast">WPS PDF 카드가 공유 또는 인쇄 준비되었습니다</string>
+    <string name="csv_exported_toast">용접 설정 CSV 공유 준비 완료</string>
+    <string name="json_imported_toast">%d개의 레시피를 가져왔습니다</string>
+    <string name="import_error_toast">가져오기 실패: 유효하지 않은 파일이거나 1MB를 초과합니다</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">작업실 설정 &amp; Pro</string>
+    <string name="settings_appearance">외관 &amp; 작업실 디스플레이</string>
+    <string name="settings_theme_system">시스템</string>
+    <string name="settings_theme_light">라이트</string>
+    <string name="settings_theme_dark">다크</string>
+    <string name="settings_dynamic_color">Material You 다이나믹 컬러</string>
+    <string name="settings_units">측정 단위</string>
+    <string name="settings_language">앱 언어</string>
+    <string name="settings_language_system">시스템 기본값</string>
+
+    <string name="settings_sync_title">멀티 디바이스 작업실 동기화 (선택사항)</string>
+    <string name="settings_sync_desc" formatted="false">핵심 매개변수 계산기와 결함 가이드는 100% 오프라인에서 작동합니다. Google 계정으로 로그인하여 장비함과 비드 감사를 Cloud Firestore에 백업하세요.</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">지금 장비 동기화</string>
+    <string name="settings_signed_in_as">로그인됨: %1$s</string>
+    <string name="settings_sync_offline_note">오프라인 / 미구성 미리보기 모드 활성화됨</string>
+
+    <string name="settings_billing_title">BeadCheck Pro 구독</string>
+    <string name="settings_pro_active">BeadCheck Pro 활성화됨</string>
+    <string name="settings_free_active">무료 오프라인 티어 활성화됨</string>
+    <string name="settings_restore_purchases">구매 복원</string>
+    <string name="settings_preview_pro_toggle">QA / 테스트 Pro 미리보기 모드</string>
+    <string name="settings_preview_pro_desc">Play 스토어 결제 없이 오프라인에서 모든 Pro 기능 미리보기</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">BeadCheck Pro 잠금 해제</string>
+    <string name="paywall_subtitle">제작 작업실, 현장 작업 및 인증된 용접 검사를 위해 제작되었습니다.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 용접 비드 사진 크리틱 (+/- 다이얼 수정 포함)</string>
+    <string name="paywall_feat_pdf">인쇄 가능한 용접 시방서 (WPS) PDF 카드</string>
+    <string name="paywall_feat_fleet">무제한 다중 장비 프로필 &amp; 감사 기록</string>
+    <string name="paywall_feat_sync">작업실 태블릿과 스마트폰 간의 클라우드 장비 동기화</string>
+    <string name="paywall_plan_monthly">월간 · ₩6,500/월</string>
+    <string name="paywall_plan_yearly">연간 · ₩39,000/년</string>
+    <string name="paywall_best_value" formatted="false">최고 가치 · 50% 할인</string>
+    <string name="paywall_plan_lifetime">평생 소유 · ₩79,000</string>
+    <string name="paywall_pending_notice">Google Play에서 구매 확인 대기 중입니다.</string>
+    <string name="paywall_billing_unavailable">오프라인 상태에서는 Play 결제를 이용할 수 없습니다. 온라인 상태일 때 구매 복원을 사용하거나 설정에서 Pro 미리보기를 활성화하세요.</string>
+    <string name="close_btn">닫기</string>
+    <string name="retry_btn">다시 시도</string>
+</resources>

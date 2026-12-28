@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">焊接参数设置 &amp; 焊缝评测</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck 快速焊接拨盘</string>
+    <string name="widget_description">在主屏幕实时显示 MIG/TIG/焊条 电流、电压、送丝速度和保护气体流量。</string>
+    <string name="widget_tap_to_tune">点击打开参数矩阵</string>
+    <string name="shortcut_mig_short">MIG 设置</string>
+    <string name="shortcut_mig_long">打开 MIG 送丝参数矩阵</string>
+    <string name="shortcut_tig_short">TIG 设置</string>
+    <string name="shortcut_tig_long">打开 TIG 电流参数矩阵</string>
+    <string name="shortcut_critic_short">焊缝评测</string>
+    <string name="shortcut_critic_long">诊断焊缝缺陷与成形</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">参数矩阵</string>
+    <string name="nav_tuner">焊道微调</string>
+    <string name="nav_critic">缺陷评测</string>
+    <string name="nav_fleet">设备库 &amp; WPS</string>
+    <string name="nav_settings">车间设置</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">手套模式</string>
+    <string name="glove_mode_on">手套模式: 开启</string>
+    <string name="glove_mode_off">手套模式: 关闭</string>
+    <string name="unit_imperial_short">英制 (in/IPM)</string>
+    <string name="unit_metric_short">公制 (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">免费版</string>
+    <string name="upgrade_cta">升级专业版</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. 焊接工艺</string>
+    <string name="axis_material_title">2. 材质 &amp; 板厚</string>
+    <string name="axis_joint_title">3. 接头、位置 &amp; 填充材料</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">短路过渡 / 喷射过渡</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">交流 / 直流精密焊接</string>
+    <string name="process_smaw_short">焊条电弧焊 (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">药芯焊丝 (FCAW)</string>
+    <string name="process_fcaw_desc">自保护 / 双重保护</string>
+
+    <string name="material_mild_steel">低碳钢 / 普通钢</string>
+    <string name="material_stainless">不锈钢 304/316</string>
+    <string name="material_aluminum">铝合金 6061/5052</string>
+
+    <string name="joint_butt">对接接头</string>
+    <string name="joint_fillet">角接 / T型接头</string>
+    <string name="joint_lap">搭接接头</string>
+    <string name="joint_corner">外角接头</string>
+
+    <string name="pos_flat">1F/1G 平焊</string>
+    <string name="pos_horizontal">2F/2G 横焊</string>
+    <string name="pos_vertical">3F/3G 立焊</string>
+    <string name="pos_overhead">4F/4G 仰焊</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">焊机实时遥测数据</string>
+    <string name="metric_amps">电流 (AMPS)</string>
+    <string name="metric_volts">电压 (VOLTS)</string>
+    <string name="metric_wfs_ipm">送丝 IPM</string>
+    <string name="metric_wfs_mpm">送丝 m/min</string>
+    <string name="metric_gas_cfh">气体 CFH</string>
+    <string name="metric_gas_lpm">气体 L/min</string>
+    <string name="metric_polarity">极性</string>
+    <string name="metric_filler">填充 / 导电嘴</string>
+    <string name="metric_gas_mix">保护气体</string>
+    <string name="metric_transfer">过渡模式</string>
+    <string name="metric_passes">焊道层数</string>
+    <string name="metric_machine_dial">焊机面板刻度</string>
+    <string name="save_recipe_btn">保存焊接工艺参数</string>
+    <string name="export_csv_btn">导出 CSV</string>
+    <string name="export_wps_pdf_btn">WPS 工艺卡 PDF</string>
+    <string name="recipe_saved_toast">参数已保存到车间设备库</string>
+    <string name="recipe_name_hint">工艺标题 (例: 1/8 英寸角焊缝保险杠)</string>
+    <string name="save_dialog_title">保存焊机设置工艺</string>
+    <string name="cancel_btn">取消</string>
+    <string name="save_btn">保存</string>
+    <string name="confirm_btn">确认</string>
+    <string name="delete_btn">删除</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">动态焊道截面轮廓模拟</string>
+    <string name="tuner_subtitle">微调电弧电压与焊接速度，实时检查焊缝高度、熔深、咬边及飞溅风险。</string>
+    <string name="slider_voltage_trim">电压 / 电弧长度微调</string>
+    <string name="slider_wire_trim">送丝速度 / 电流微调</string>
+    <string name="slider_travel_speed">焊接行进速度</string>
+    <string name="reset_trim_btn">恢复额定标准</string>
+    <string name="travel_slow">慢速</string>
+    <string name="travel_nominal">标准</string>
+    <string name="travel_fast">快速</string>
+    <string name="bead_status_nominal">最佳轮廓 — 趾部润湿良好 &amp; 根部熔合充分</string>
+    <string name="bead_status_cold_lap">未熔合冷搭接风险 — 焊道过凸，请提高电压或减慢速度</string>
+    <string name="bead_status_undercut">趾部咬边风险 — 热量过高或弧长过长，请调低电压</string>
+    <string name="bead_status_burn_through">烧穿风险 — 热输入过大，请减小电流/送丝或加快速度</string>
+    <string name="bead_status_spatter">高飞溅区 — 短路过渡不稳定，请将电压 +1.0V</string>
+    <string name="legend_crown">余高</string>
+    <string name="legend_penetration">熔深</string>
+    <string name="legend_haz">热影响区 (HAZ)</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">焊缝缺陷 AI 评测</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash 焊缝照片智能评测</string>
+    <string name="critic_ai_card_desc">拍照或选择焊缝照片，获取 AI 根本原因诊断和精准的面板参数调整建议。</string>
+    <string name="critic_take_photo">拍摄焊缝照片</string>
+    <string name="critic_pick_photo">从相册选择</string>
+    <string name="critic_run_sample">运行示例诊断</string>
+    <string name="critic_analyzing">正在检查焊趾、波纹间距及热影响区...</string>
+    <string name="critic_apply_fix">将修正参数应用到矩阵</string>
+    <string name="critic_fix_applied">参数已成功应用到当前设置</string>
+    <string name="critic_pro_locked">专业版功能 — 解锁 Gemini 2.5 Flash 焊缝照片智能评测</string>
+    <string name="critic_offline_fallback">离线预览诊断 (连接并配置 Firebase 以启用实时 Gemini 2.5 Flash 视觉诊断)</string>
+    <string name="defect_guide_title">离线缺陷原因指南</string>
+    <string name="defect_causes_label">根本原因分析</string>
+    <string name="defect_fixes_label">参数与手法修正</string>
+
+    <string name="defect_porosity_name">气孔 / 针孔</string>
+    <string name="defect_porosity_summary">焊缝金属凝固过程中夹杂的气泡或孔洞。</string>
+    <string name="defect_undercut_name">趾部咬边</string>
+    <string name="defect_undercut_summary">焊道边缘的母材被电弧熔化凹陷且未得到填充金属填平。</string>
+    <string name="defect_cold_lap_name">冷搭接 / 未熔合</string>
+    <string name="defect_cold_lap_summary">焊缝金属盖在母材表面，趾部夹角过陡且根部未熔合。</string>
+    <string name="defect_burn_through_name">烧穿 / 塌陷</string>
+    <string name="defect_burn_through_summary">热输入过大导致焊根或薄板边缘完全熔穿。</string>
+    <string name="defect_tungsten_name">钨极夹渣 (TIG)</string>
+    <string name="defect_tungsten_summary">由于钨针触碰熔池或过载导致碎屑混入焊缝中。</string>
+    <string name="defect_spatter_name">飞溅过多 &amp; 焊道粗糙</string>
+    <string name="defect_spatter_summary">焊道两侧散落大量焊珠，电弧伴随剧烈爆鸣声。</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">车间设备库 &amp; 焊接工艺</string>
+    <string name="fleet_machines_header">车间焊机设备</string>
+    <string name="fleet_add_machine">添加焊机</string>
+    <string name="fleet_free_limit_note">免费版包含 1 个活跃焊机卡片。专业版解锁无限设备档案。</string>
+    <string name="fleet_recipes_header">已保存的焊接工艺</string>
+    <string name="fleet_empty_recipes">暂无保存的工艺。请在参数矩阵中调整设置并点击保存。</string>
+    <string name="fleet_load_recipe">加载</string>
+    <string name="fleet_export_json">导出 JSON 备份</string>
+    <string name="fleet_import_json">导入 JSON</string>
+    <string name="fleet_audits_header">焊缝评测历史</string>
+    <string name="fleet_empty_audits">暂无焊缝评测记录。在评测页面运行诊断以记录合格/返工状态。</string>
+    <string name="audit_mark_pass">标记合格</string>
+    <string name="audit_mark_fail">需要返工</string>
+    <string name="machine_dialog_title">添加焊机设备档案</string>
+    <string name="machine_name_hint">设备名称 (例: Miller 211 2号工位)</string>
+    <string name="machine_brand_label">品牌面板刻度</string>
+    <string name="machine_volts_max">最大额定电流</string>
+    <string name="wps_generated_toast">WPS PDF 工艺卡已准备好分享或打印</string>
+    <string name="csv_exported_toast">焊接设置 CSV 已准备好分享</string>
+    <string name="json_imported_toast">成功导入 %d 条工艺参数</string>
+    <string name="import_error_toast">导入失败: 文件无效或超过 1 MB 限制</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">车间设置 &amp; 专业版</string>
+    <string name="settings_appearance">外观与车间显示</string>
+    <string name="settings_theme_system">跟随系统</string>
+    <string name="settings_theme_light">浅色</string>
+    <string name="settings_theme_dark">深色</string>
+    <string name="settings_dynamic_color">Material You 动态色彩</string>
+    <string name="settings_units">度量衡单位</string>
+    <string name="settings_language">应用语言</string>
+    <string name="settings_language_system">系统默认</string>
+
+    <string name="settings_sync_title">多设备车间云同步 (可选)</string>
+    <string name="settings_sync_desc" formatted="false">核心参数计算器和缺陷指南 100% 离线可用。登录 Google 账号可将焊机设备库与评测历史备份至 Cloud Firestore。</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">退出登录</string>
+    <string name="settings_sync_now">立即同步设备库</string>
+    <string name="settings_signed_in_as">已登录: %1$s</string>
+    <string name="settings_sync_offline_note">离线 / 未配置预览模式已激活</string>
+
+    <string name="settings_billing_title">BeadCheck 专业版订阅</string>
+    <string name="settings_pro_active">BeadCheck 专业版已激活</string>
+    <string name="settings_free_active">免费离线版运行中</string>
+    <string name="settings_restore_purchases">恢复购买</string>
+    <string name="settings_preview_pro_toggle">QA / 测试专业版预览模式</string>
+    <string name="settings_preview_pro_desc">无需 Google Play 计费即可离线预览所有专业版功能</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">解锁 BeadCheck 专业版</string>
+    <string name="paywall_subtitle">专为金属构件制造车间、野外施工队及认证焊缝检验打造。</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash 焊缝照片智能评测与 +/- 盘面参数微调</string>
+    <string name="paywall_feat_pdf">可打印的车间焊接工艺规程 (WPS) PDF 卡片</string>
+    <string name="paywall_feat_fleet">无限多焊机设备档案 &amp; 焊缝评测历史</string>
+    <string name="paywall_feat_sync">跨平板与手机的云端设备库同步</string>
+    <string name="paywall_plan_monthly">包月 · $4.99/月</string>
+    <string name="paywall_plan_yearly">包年 · $29.99/年</string>
+    <string name="paywall_best_value" formatted="false">超值推荐 · 省 50%</string>
+    <string name="paywall_plan_lifetime">永久买断 · $59.99</string>
+    <string name="paywall_pending_notice">购买正在等待 Google Play 确认。</string>
+    <string name="paywall_billing_unavailable">离线状态下无法使用 Google Play 计费。请联网后点击“恢复购买”或在车间设置中启用专业版预览。</string>
+    <string name="close_btn">关闭</string>
+    <string name="retry_btn">重试</string>
+</resources>

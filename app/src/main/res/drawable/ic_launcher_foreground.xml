@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Base metal bevel plates -->
+    <path
+        android:fillColor="#475569"
+        android:pathData="M20,66 L44,66 L52,78 L20,78 Z" />
+    <path
+        android:fillColor="#475569"
+        android:pathData="M64,66 L88,66 L88,78 L56,78 Z" />
+    <!-- Molten weld bead cross-section & root penetration -->
+    <path
+        android:fillColor="#2979FF"
+        android:pathData="M38,66 Q54,50 70,66 L61,81 Q54,87 47,81 Z" />
+    <!-- Electrode / torch tip -->
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M50,24 L58,24 L56,43 L52,43 Z" />
+    <!-- Electric arc flare -->
+    <path
+        android:fillColor="#F57C00"
+        android:pathData="M54,43 L60,54 L56,54 L58,63 L49,52 L53,52 Z" />
+    <!-- Weld spark dots -->
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M36,48 m-2,0 a2,2 0 1,0 4,0 a2,2 0 1,0 -4,0" />
+    <path
+        android:fillColor="#FFB74D"
+        android:pathData="M72,46 m-2.5,0 a2.5,2.5 0 1,0 5,0 a2.5,2.5 0 1,0 -5,0" />
+    <path
+        android:fillColor="#5B9BFF"
+        android:pathData="M66,38 m-1.5,0 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0" />
+</vector>

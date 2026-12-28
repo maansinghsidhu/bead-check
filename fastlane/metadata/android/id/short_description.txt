@@ -1,0 +1,1 @@
+Atur las MIG/TIG/Stick, profil rigi & diagnosis cacat secara offline.

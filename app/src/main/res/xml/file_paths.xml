@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<paths>
+    <cache-path
+        name="bead_photos"
+        path="bead_photos/" />
+    <cache-path
+        name="wps_exports"
+        path="wps_exports/" />
+</paths>

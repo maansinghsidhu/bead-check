@@ -1,0 +1,13 @@
+BeadCheck porta una matrice di saldatura industriale, un visualizzatore interattivo di sezioni trasversali e un risolutore di difetti direttamente nella tua officina — funzionando al 100% offline e senza pubblicità.
+
+FUNZIONI GRATUITE OFFLINE:
+• Matrice Parametri a Doppio Asse: MIG (GMAW), TIG (GTAW AC/DC), Elettrodo (SMAW 6010/6011/6013/7018) e Filo Animato (FCAW) per acciaio al carbonio, inox e alluminio da 24 ga a 1/2".
+• Mappatura Quadrante Macchina: Traduce ampere, volt, IPM del filo, CFH del gas e polarità per Miller, Lincoln, Hobart, ESAB e macchine digitali.
+• Canvas Sezione Trasversale Interattivo: Regola la tensione, la velocità del filo/amperaggio e la velocità di avanzamento per ispezionare altezza corona, penetrazione, ZTA, undercut e spruzzi in tempo reale.
+• Guida Visiva Difetti: Risoluzione dei problemi alla radice e passaggi correttivi per porosità, undercut, mancata fusione, sfondamento, inclusioni di tungsteno e spruzzi.
+• Modalità Guanti &amp; Widget: Pulsanti ingranditi ad alto contrasto, display a spaziatura fissa e widget Glance per la schermata iniziale, con supporto unità Imperiali/Metriche ed esportazione CSV.
+
+FUNZIONI BEADCHECK PRO:
+• Critic Foto Cordone con Gemini 2.5 Flash: Scatta o seleziona una foto di saldatura per la diagnosi IA alla radice e regolazioni +/- volt, IPM e gas con un tocco.
+• Schede WPS PDF Stampabili: Condividi o stampa le procedure di saldatura con geometria dei giunti, specifiche di apporto e note di ispezione.
+• Flotta Illimitata &amp; Sincronizzazione Cloud: Salva profili saldatrice illimitati e sincronizza opzionalmente le ricette tra i dispositivi tramite Google Sign-In.
