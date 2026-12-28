@@ -336,7 +336,11 @@ object WeldParameterEngine {
             else -> "#8 Cup"
         }
         val baseAmps = gtawAmpsMap.getValue(t)
-        val factor = if (isAl) 1.12 else if (isSs) 0.85 else 1.0
+        val factor = when {
+            isAl -> 1.12
+            isSs -> 0.85
+            else -> 1.0
+        }
         val filler = when (material) {
             BaseMaterial.MILD_STEEL -> "ER70S-2 Rod"
             BaseMaterial.STAINLESS_STEEL -> "ER308L Rod"
