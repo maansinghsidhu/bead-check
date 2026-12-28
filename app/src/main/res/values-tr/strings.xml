@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">Kaynak Kurulumu &amp; Dikiş Eleştirmeni</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck Hızlı Kaynak Kadranı</string>
+    <string name="widget_description">Ana ekranınızda canlı MIG/TIG/Stick amper, volt, IPM ve gaz CFH değerleri.</string>
+    <string name="widget_tap_to_tune">Kurulum matrisini açmak için dokunun</string>
+    <string name="shortcut_mig_short">MIG Kurulumu</string>
+    <string name="shortcut_mig_long">MIG Tel Besleme Matrisini Aç</string>
+    <string name="shortcut_tig_short">TIG Kurulumu</string>
+    <string name="shortcut_tig_long">TIG Amperaj Matrisini Aç</string>
+    <string name="shortcut_critic_short">Dikiş Eleştirmeni</string>
+    <string name="shortcut_critic_long">Kaynak Dikişi Hatalarını Teşhis Et</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">Matris</string>
+    <string name="nav_tuner">Dikiş Ayarlayıcı</string>
+    <string name="nav_critic">Eleştirmen</string>
+    <string name="nav_fleet">Filo &amp; WPS</string>
+    <string name="nav_settings">Atölye</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">Eldiven Modu</string>
+    <string name="glove_mode_on">Eldiven Modu: AÇIK</string>
+    <string name="glove_mode_off">Eldiven Modu: KAPALI</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">ÜCRETSİZ</string>
+    <string name="upgrade_cta">Pro\'ya Yükselt</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. Kaynak Prosesi</string>
+    <string name="axis_material_title">2. Alaşım &amp; Plaka Kalınlığı</string>
+    <string name="axis_joint_title">3. Birleşim, Konum &amp; Dolgu</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">Kısa Devre / Sprey</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">AC / DC Hassasiyet</string>
+    <string name="process_smaw_short">Örtülü Elektrod (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Özlü Tel (FCAW)</string>
+    <string name="process_fcaw_desc">Kendi Korumalı / Çift Korumalı</string>
+
+    <string name="material_mild_steel">Yapı Çeliği</string>
+    <string name="material_stainless">Paslanmaz 304/316</string>
+    <string name="material_aluminum">Alüminyum 6061/5052</string>
+
+    <string name="joint_butt">Alın Birleşimi</string>
+    <string name="joint_fillet">Köşe / T Birleşim</string>
+    <string name="joint_lap">Bindirme Birleşimi</string>
+    <string name="joint_corner">Dış Köşe</string>
+
+    <string name="pos_flat">1F/1G Düz</string>
+    <string name="pos_horizontal">2F/2G Yatay</string>
+    <string name="pos_vertical">3F/3G Dikey</string>
+    <string name="pos_overhead">4F/4G Tavan</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">MAKİNE TELEMETRİ OKUMASI</string>
+    <string name="metric_amps">AMPS</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">TEL IPM</string>
+    <string name="metric_wfs_mpm">TEL m/min</string>
+    <string name="metric_gas_cfh">GAZ CFH</string>
+    <string name="metric_gas_lpm">GAZ L/min</string>
+    <string name="metric_polarity">KUTUPSALLIK</string>
+    <string name="metric_filler">DOLGU / LÜLE</string>
+    <string name="metric_gas_mix">KORUYUCU GAZ</string>
+    <string name="metric_transfer">TRANSFER MODU</string>
+    <string name="metric_passes">PAS SAYISI</string>
+    <string name="metric_machine_dial">MAKİNE KADRANI</string>
+    <string name="save_recipe_btn">Kaynak Tarifini Kaydet</string>
+    <string name="export_csv_btn">CSV Dışa Aktar</string>
+    <string name="export_wps_pdf_btn">WPS PDF Kartı</string>
+    <string name="recipe_saved_toast">Tarif Atölye Filosuna kaydedildi</string>
+    <string name="recipe_name_hint">Tarif adı (örn. 1/8 Köşe Tamponu)</string>
+    <string name="save_dialog_title">Makine Kurulum Tarifini Kaydet</string>
+    <string name="cancel_btn">İptal</string>
+    <string name="save_btn">Kaydet</string>
+    <string name="confirm_btn">Onayla</string>
+    <string name="delete_btn">Sil</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">Canlı Dikiş-Profil Kesiti</string>
+    <string name="tuner_subtitle">Taç yüksekliği, nüfuziyet, undercut ve çapak riskini incelemek için ark trimini ve ilerleme hızını kaydırın.</string>
+    <string name="slider_voltage_trim">Voltaj / Ark Boyu Trimi</string>
+    <string name="slider_wire_trim">Tel Hızı / Amperaj Trimi</string>
+    <string name="slider_travel_speed">İlerleme Hızı</string>
+    <string name="reset_trim_btn">Normale Sıfırla</string>
+    <string name="travel_slow">Yavaş</string>
+    <string name="travel_nominal">Normal</string>
+    <string name="travel_fast">Hızlı</string>
+    <string name="bead_status_nominal">İDEAL PROFİL — Dengeli kenar ıslatma &amp; kök füzyonu</string>
+    <string name="bead_status_cold_lap">SOĞUK BİNME RİSKİ — Dışbükey yığın dikişi, voltajı artırın veya hızı yavaşlatın</string>
+    <string name="bead_status_undercut">KENAR OYULMASI RİSKİ — Ark çok sıcak/uzun, voltajı düşürün</string>
+    <string name="bead_status_burn_through">DELİNME RİSKİ — Aşırı ısı girdisi, amper/IPM\'yi azaltın veya hızı artırın</string>
+    <string name="bead_status_spatter">YÜKSEK ÇAPAK BÖLGESİ — Kısa devre sıkışması kararsız, voltajı +1.0V ayarlayın</string>
+    <string name="legend_crown">Taç Yüksekliği</string>
+    <string name="legend_penetration">Kök Derinliği</string>
+    <string name="legend_haz">HAZ Genişliği</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">Kaynak Dikişi Hata Eleştirmeni</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash Dikiş Fotoğrafı Eleştirmeni</string>
+    <string name="critic_ai_card_desc">Yapay zeka kök neden teşhisi ve kesin kadran ayarları için bir kaynak dikişi fotoğraflayın veya seçin.</string>
+    <string name="critic_take_photo">Dikiş Fotoğrafı Çek</string>
+    <string name="critic_pick_photo">Galeriden Seç</string>
+    <string name="critic_run_sample">Örnek Denetim Çalıştır</string>
+    <string name="critic_analyzing">Dikiş kenarları, dalga aralığı &amp; HAZ inceleniyor...</string>
+    <string name="critic_apply_fix">Kadran Düzeltmesini Matrise Uygula</string>
+    <string name="critic_fix_applied">Kadran ayarları aktif kuruma uygulandı</string>
+    <string name="critic_pro_locked">Pro Özellik — Gemini 2.5 Flash Dikiş Fotoğrafı Eleştirmeni\'nin Kilidini Aç</string>
+    <string name="critic_offline_fallback">Çevrimdışı Önizleme Teşhisi (canlı Gemini 2.5 Flash görüşü için bağlanın ve Firebase sağlayın)</string>
+    <string name="defect_guide_title">Çevrimdışı Kök Neden Hata Kılavuzu</string>
+    <string name="defect_causes_label">Kök Nedenler</string>
+    <string name="defect_fixes_label">Kadran &amp; Teknik Düzeltmeleri</string>
+
+    <string name="defect_porosity_name">Porozite / Solucan Delikleri</string>
+    <string name="defect_porosity_summary">Katılaşan kaynak metalinde hapsolmuş iğne delikleri veya gaz cepleri.</string>
+    <string name="defect_undercut_name">Kenar Oyulması (Undercut)</string>
+    <string name="defect_undercut_summary">Dolgu maddesi olmaksızın dikiş kenarı boyunca ana metal içine eriyen oyuk.</string>
+    <string name="defect_cold_lap_name">Soğuk Binme / Füzyon Eksikliği</string>
+    <string name="defect_cold_lap_summary">Kaynak metali, dik kenar açısı ve sığ kök ile plakanın üzerinde kalır.</string>
+    <string name="defect_burn_through_name">Delinme / Aşırı Erime</string>
+    <string name="defect_burn_through_summary">Aşırı ısı, kökü veya ince sac kenarını tamamen eritir.</string>
+    <string name="defect_tungsten_name">Tungsten Kalıntısı (TIG)</string>
+    <string name="defect_tungsten_summary">Daldırma veya aşırı yük nedeniyle kaynak havuzuna gömülü kırılgan tungsten parçacıkları.</string>
+    <string name="defect_spatter_name">Aşırı Çapak &amp; Yığılma</string>
+    <string name="defect_spatter_summary">Düzensiz çatırtılı ark ile dikişin yanına saçılmış boncuklar.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">Makine Filosu &amp; Kaynak Tarifleri</string>
+    <string name="fleet_machines_header">Atölye Kaynak Makineleri</string>
+    <string name="fleet_add_machine">Makine Ekle</string>
+    <string name="fleet_free_limit_note">Ücretsiz katman 1 aktif kaynakçı kartı içerir. Pro, sınırsız filo profillerinin kilidini açar.</string>
+    <string name="fleet_recipes_header">Kaydedilen Kaynak Tarifleri</string>
+    <string name="fleet_empty_recipes">Henüz kaydedilmiş tarif yok. Matriste bir kaynak kurulumu ayarlayın ve Kaynak Tarifini Kaydet\'e dokunun.</string>
+    <string name="fleet_load_recipe">Yükle</string>
+    <string name="fleet_export_json">JSON Yedeğini Dışa Aktar</string>
+    <string name="fleet_import_json">JSON İçe Aktar</string>
+    <string name="fleet_audits_header">Dikiş Denetim Geçmişi</string>
+    <string name="fleet_empty_audits">Henüz dikiş denetimi kaydedilmedi. Geçti/Kaldı denetimlerini kaydetmek için Eleştirmen\'de bir teşhis çalıştırın.</string>
+    <string name="audit_mark_pass">Geçti İşaretle</string>
+    <string name="audit_mark_fail">Yeniden İşleme Gerekli</string>
+    <string name="machine_dialog_title">Kaynakçı Makine Profili Ekle</string>
+    <string name="machine_name_hint">Makine adı (örn. Miller 211 Shop Bay 2)</string>
+    <string name="machine_brand_label">Marka Ölçeği</string>
+    <string name="machine_volts_max">Maksimum Anma Amperi</string>
+    <string name="wps_generated_toast">WPS PDF kartı paylaşılmaya veya yazdırılmaya hazır</string>
+    <string name="csv_exported_toast">Kaynak kurulum CSV\'si paylaşılmaya hazır</string>
+    <string name="json_imported_toast">%d tarif başarıyla içe aktarıldı</string>
+    <string name="import_error_toast">İçe aktarma başarısız: dosya geçersiz veya 1 MB sınırını aşıyor</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">Atölye Tercihleri &amp; Pro</string>
+    <string name="settings_appearance">Görünüm &amp; Atölye Ekranı</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Açık</string>
+    <string name="settings_theme_dark">Koyu</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_units">Ölçü Birimleri</string>
+    <string name="settings_language">Uygulama Dili</string>
+    <string name="settings_language_system">Sistem Varsayılanı</string>
+
+    <string name="settings_sync_title">Çoklu Cihaz Atölye Senkronizasyonu (İsteğe Bağlı)</string>
+    <string name="settings_sync_desc" formatted="false">Temel kurulum hesaplayıcı ve hata kılavuzu internet bağlantısı olmadan %100 çevrimdışı çalışır. Makine filosunu ve dikiş denetimlerini Cloud Firestore\'a yedeklemek için Google ile giriş yapın.</string>
+    <string name="settings_sign_in_google">Google ile Giriş Yap</string>
+    <string name="settings_sign_out">Çıkış Yap</string>
+    <string name="settings_sync_now">Filoyu Şimdi Eşitle</string>
+    <string name="settings_signed_in_as">Giriş yapılan: %1$s</string>
+    <string name="settings_sync_offline_note">Çevrimdışı / Sağlanmamış önizleme modu aktif</string>
+
+    <string name="settings_billing_title">BeadCheck Pro Aboneliği</string>
+    <string name="settings_pro_active">BeadCheck Pro Aktif</string>
+    <string name="settings_free_active">Ücretsiz Çevrimdışı Katman Aktif</string>
+    <string name="settings_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="settings_preview_pro_toggle">QA / Test Pro Önizleme Modu</string>
+    <string name="settings_preview_pro_desc">Play Store faturalandırması olmadan tüm Pro özelliklerini çevrimdışı önizleyin</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">BeadCheck Pro\'nun Kilidini Aç</string>
+    <string name="paywall_subtitle">Atölyeler, şantiye sahaları ve sertifikalı kaynak denetimleri için geliştirilmiştir.</string>
+    <string name="paywall_feat_ai">+/- kadran düzeltmeleri içeren Gemini 2.5 Flash Kaynak Dikişi Fotoğraf Eleştirmeni</string>
+    <string name="paywall_feat_pdf">Yazdırılabilir Atölye Prosedürü (WPS) PDF Kartları</string>
+    <string name="paywall_feat_fleet">Sınırsız Çoklu Makine Filo Profilleri &amp; Denetim Geçmişi</string>
+    <string name="paywall_feat_sync">Atölye tabletleri &amp; telefonları arasında Bulut Filo Senkronizasyonu</string>
+    <string name="paywall_plan_monthly">Aylık · $4.99/mo</string>
+    <string name="paywall_plan_yearly">Yıllık · $29.99/yr</string>
+    <string name="paywall_best_value" formatted="false">EN İYİ DEĞER · %50 TASARRUF EDİN</string>
+    <string name="paywall_plan_lifetime">Ömür Boyu Kilit Açma · $59.99</string>
+    <string name="paywall_pending_notice">Satın alma işlemi Google Play onayını bekliyor.</string>
+    <string name="paywall_billing_unavailable">Play Faturalandırma çevrimdışı kullanılamıyor. Çevrimiçiyken Satın Alımları Geri Yükle\'yi kullanın veya Atölye ayarlarından QA Test Pro Önizlemesini etkinleştirin.</string>
+    <string name="close_btn">Kapat</string>
+    <string name="retry_btn">Tekrar Dene</string>
+</resources>

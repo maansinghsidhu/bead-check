@@ -1,0 +1,5 @@
+Rilis komersial awal BeadCheck v1.0.0:
+- Matriks setup MIG/TIG/Stick/Flux-Core offline
+- Kanvas profil manik interaktif &amp; penala busur
+- Panduan cacat offline &amp; widget beranda
+- Kritikus foto Pro Gemini 2.5 Flash, kartu WPS PDF &amp; sinkronisasi armada cloud

@@ -1,0 +1,8 @@
+BeadCheck, atölyeler ve saha ekipleri için geliştirilmiş çevrimdışı öncelikli profesyonel kaynak parametreleri hesaplayıcı ve yapay zeka hata eleştirmenidir.
+
+Temel Özellikler:
+• Çift Eksenli Kaynak Kurulum Matrisi: Yapı çeliği, paslanmaz ve alüminyum için MIG (GMAW), TIG (GTAW), Stick (SMAW 6010/6011/6013/7018) ve Flux-Core (FCAW).
+• Canlı Dikiş-Profil Kesit Tuvali: Taç yüksekliği, kök nüfuziyeti, HAZ, kenar oyulması ve çapak riskini incelemek için voltaj trimi, tel hızı ve ilerleme hızını ayarlayın.
+• Çevrimdışı Kök Neden Hata Kılavuzu: Porozite, undercut, soğuk binme ve delinme için adım adım düzeltmeler.
+• Eldiven Modu &amp; Ana Ekran Widget\'ı: Büyük dokunmatik alanlar ve ana ekran widget\'ı.
+• BeadCheck Pro: Gemini 2.5 Flash fotoğraf eleştirmeni, yazdırılabilir WPS PDF kartları ve bulut filo senkronizasyonu.

@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">إعداد اللحام &amp; ناقد اللحام</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">قرص اللحام السريع BeadCheck</string>
+    <string name="widget_description">الأمبير، الفولت، سرعة السلك (IPM)، وتدفق الغاز (CFH) لأنظمة MIG/TIG/Stick مباشرة على شاشتك الرئيسية.</string>
+    <string name="widget_tap_to_tune">انقر لفتح مصفوفة الإعداد</string>
+    <string name="shortcut_mig_short">إعداد MIG</string>
+    <string name="shortcut_mig_long">فتح مصفوفة تغذية سلك MIG</string>
+    <string name="shortcut_tig_short">إعداد TIG</string>
+    <string name="shortcut_tig_long">فتح مصفوفة أمبير TIG</string>
+    <string name="shortcut_critic_short">ناقد اللحام</string>
+    <string name="shortcut_critic_long">تشخيص عيوب خط اللحام</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">المصفوفة</string>
+    <string name="nav_tuner">ضبط اللحام</string>
+    <string name="nav_critic">الناقد</string>
+    <string name="nav_fleet">الأسطول &amp; WPS</string>
+    <string name="nav_settings">الورشة</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">وضع القفازات</string>
+    <string name="glove_mode_on">وضع القفازات: تشغيل</string>
+    <string name="glove_mode_off">وضع القفازات: إيقاف</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREE</string>
+    <string name="upgrade_cta">ترقية Pro</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. عملية اللحام</string>
+    <string name="axis_material_title">2. السبائك &amp; سمك الصفيحة</string>
+    <string name="axis_joint_title">3. الوصلة، الوضع &amp; مادة الحشو</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">دائرة قصر / رش</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">دقة AC / DC</string>
+    <string name="process_smaw_short">Stick (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Flux (FCAW)</string>
+    <string name="process_fcaw_desc">ذاتي / حماية مزدوجة</string>
+
+    <string name="material_mild_steel">صلب طري</string>
+    <string name="material_stainless">ستانلس ستيل 304/316</string>
+    <string name="material_aluminum">ألومنيوم 6061/5052</string>
+
+    <string name="joint_butt">وصلة تناكبية</string>
+    <string name="joint_fillet">وصلة زاوية / حرف T</string>
+    <string name="joint_lap">وصلة متراكبة</string>
+    <string name="joint_corner">زاوية خارجية</string>
+
+    <string name="pos_flat">1F/1G مسطح</string>
+    <string name="pos_horizontal">2F/2G أفقي</string>
+    <string name="pos_vertical">3F/3G عمودي</string>
+    <string name="pos_overhead">4F/4G فوق السقف</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">قراءات قياسات الآلة</string>
+    <string name="metric_amps">AMPS</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">سرعة السلك IPM</string>
+    <string name="metric_wfs_mpm">سرعة السلك m/min</string>
+    <string name="metric_gas_cfh">تدفق الغاز CFH</string>
+    <string name="metric_gas_lpm">تدفق الغاز L/min</string>
+    <string name="metric_polarity">القطبية</string>
+    <string name="metric_filler">الحشو / فوهة الغاز</string>
+    <string name="metric_gas_mix">غاز الحماية</string>
+    <string name="metric_transfer">وضع النقل</string>
+    <string name="metric_passes">عدد التمريرات</string>
+    <string name="metric_machine_dial">قرص الآلة</string>
+    <string name="save_recipe_btn">حفظ وصفة اللحام</string>
+    <string name="export_csv_btn">تصدير CSV</string>
+    <string name="export_wps_pdf_btn">بطاقة WPS PDF</string>
+    <string name="recipe_saved_toast">تم حفظ الوصفة في أسطول الورشة</string>
+    <string name="recipe_name_hint">عنوان الوصفة (مثال: صامولة زاوية 1/8)</string>
+    <string name="save_dialog_title">حفظ وصفة إعداد الآلة</string>
+    <string name="cancel_btn">إلغاء</string>
+    <string name="save_btn">حفظ</string>
+    <string name="confirm_btn">تأكيد</string>
+    <string name="delete_btn">حذف</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">قطع مقطعي مباشر لشكل الخرزة</string>
+    <string name="tuner_subtitle">ضبط الفولت وسرعة الحركة لفحص ارتفاع التاج، الاختراق، القطع السفلي، وخطر التناثر.</string>
+    <string name="slider_voltage_trim">ضبط الجهد / طول القوس</string>
+    <string name="slider_wire_trim">ضبط سرعة السلك / الأمبير</string>
+    <string name="slider_travel_speed">سرعة الحركة</string>
+    <string name="reset_trim_btn">إعادة ضبط إلى القيمة القياسية</string>
+    <string name="travel_slow">بطيء</string>
+    <string name="travel_nominal">قياسي</string>
+    <string name="travel_fast">سريع</string>
+    <string name="bead_status_nominal">المظهر الأمثل — ترطيب متوازن للحواف واندماج الجذر</string>
+    <string name="bead_status_cold_lap">خطر الاندماج البارد — خرزة بارزة، ارفع الفولت أو ابطئ الحركة</string>
+    <string name="bead_status_undercut">خطر القطع السفلي للحافة — القوس ساخن/طويل جداً، خفض الفولت</string>
+    <string name="bead_status_burn_through">خطر الاحتراق والانصهار الكامل — حرارة مفرطة، قلل الأمبير أو أسرع</string>
+    <string name="bead_status_spatter">منطقة تناثر عالي — نقطة القصر غير مستقرة، اضبط الفولت +1.0V</string>
+    <string name="legend_crown">ارتفاع التاج</string>
+    <string name="legend_penetration">عمق الجذر</string>
+    <string name="legend_haz">عرض منطقة التأثير الحراري (HAZ)</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">ناقد عيوب خط اللحام</string>
+    <string name="critic_ai_card_title">ناقد صور الخرزة بالذكاء الاصطناعي Gemini 2.5 Flash</string>
+    <string name="critic_ai_card_desc">التقاط أو اختيار صورة لخط اللحام لتشخيص السبب الجذري وضبط القرص بدقة.</string>
+    <string name="critic_take_photo">التقاط صورة للخرزة</string>
+    <string name="critic_pick_photo">اختر من المعرض</string>
+    <string name="critic_run_sample">تشغيل فحص عينة</string>
+    <string name="critic_analyzing">جاري فحص حواف الخرزة، المسافات والمنطقة المتأثرة حرارياً...</string>
+    <string name="critic_apply_fix">تطبيق تعديل القرص على المصفوفة</string>
+    <string name="critic_fix_applied">تم تطبيق تعديلات القرص على الإعداد النشط</string>
+    <string name="critic_pro_locked">ميزة Pro — فتح ناقد صور الخرزة Gemini 2.5 Flash</string>
+    <string name="critic_offline_fallback">تشخيص المعاينة بدون إنترنت (اتصل وقم بتكوين Firebase لرؤية Gemini 2.5 Flash المباشرة)</string>
+    <string name="defect_guide_title">دليل عيوب الأسباب الجذرية دون اتصال</string>
+    <string name="defect_causes_label">الأسباب الجذرية</string>
+    <string name="defect_fixes_label">إصلاحات القرص والتقنية</string>
+
+    <string name="defect_porosity_name">المسامية / الثقوب الدودية</string>
+    <string name="defect_porosity_summary">ثقوب دقيقة أو جيوب غازية محاصرة داخل معدن اللحام المتصلب.</string>
+    <string name="defect_undercut_name">القطع السفلي للحافة (Undercut)</string>
+    <string name="defect_undercut_summary">أخدود منصهر في المعدن الأساسي على طول حافة الخرزة بدون ملء.</string>
+    <string name="defect_cold_lap_name">الاندماج البارد / نقص الاندماج</string>
+    <string name="defect_cold_lap_summary">معدن اللحام يستقر فوق الصفيحة بزاوية حافة حادة وجذر سطحي.</string>
+    <string name="defect_burn_through_name">الاحتراق / الانصهار الكامل</string>
+    <string name="defect_burn_through_summary">الحرارة المفرطة تذيب الجذر أو حافة الصفيحة الرقيقة تماماً.</string>
+    <string name="defect_tungsten_name">شوائب التنجستن (TIG)</string>
+    <string name="defect_tungsten_summary">شظايا تنجستن هشّة مغروسة في بركة اللحام بسبب التلامس أو الحمل الزائد.</string>
+    <string name="defect_spatter_name">التناثر المفرط والتكتل</string>
+    <string name="defect_spatter_summary">حبيبات متناثرة بجانب الخرزة مع قوس كهربائي متقطع ومتصدع.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">أسطول الآلات &amp; وصفات اللحام</string>
+    <string name="fleet_machines_header">آلات اللحام في الورشة</string>
+    <string name="fleet_add_machine">إضافة آلة</string>
+    <string name="fleet_free_limit_note">النسخة المجانية تتضمن بطاقة آلة واحدة نشطة. تفتح النسخة الاحترافية أسطولاً غير محدود.</string>
+    <string name="fleet_recipes_header">وصفات اللحام المحفوظة</string>
+    <string name="fleet_empty_recipes">لا توجد وصفات محفوظة بعد. قم بضبط إعداد اللحام في المصفوفة وانقر فوق حفظ وصفة اللحام.</string>
+    <string name="fleet_load_recipe">تحميل</string>
+    <string name="fleet_export_json">تصدير نسخة احتياطية JSON</string>
+    <string name="fleet_import_json">استيراد JSON</string>
+    <string name="fleet_audits_header">سجل فحص الخرزات</string>
+    <string name="fleet_empty_audits">لم يتم تسجيل فحوصات للخرز بعد. قم بتشغيل تشخيص في الناقد لتسجيل نتائج الفحص.</string>
+    <string name="audit_mark_pass">وضع علامة ناجح</string>
+    <string name="audit_mark_fail">يحتاج إلى إعادة عمل</string>
+    <string name="machine_dialog_title">إضافة ملف تعريف آلة اللحام</string>
+    <string name="machine_name_hint">اسم الآلة (مثال: ميلر 211 - ورشة 2)</string>
+    <string name="machine_brand_label">مقياس العلامة التجارية</string>
+    <string name="machine_volts_max">الحد الأقصى للأمبير المقدر</string>
+    <string name="wps_generated_toast">بطاقة WPS PDF جاهزة للمشاركة أو الطباعة</string>
+    <string name="csv_exported_toast">ملف CSV لإعدادات اللحام جاهز للمشاركة</string>
+    <string name="json_imported_toast">تم استيراد %d وصفة بنجاح</string>
+    <string name="import_error_toast">فشل الاستيراد: الملف غير صالح أو يتجاوز حجم 1 ميجابايت</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">تفضيلات الورشة &amp; Pro</string>
+    <string name="settings_appearance">المظهر &amp; عرض الورشة</string>
+    <string name="settings_theme_system">النظام</string>
+    <string name="settings_theme_light">فاتح</string>
+    <string name="settings_theme_dark">داكن</string>
+    <string name="settings_dynamic_color">لون Material You الديناميكي</string>
+    <string name="settings_units">وحدات القياس</string>
+    <string name="settings_language">لغة التطبيق</string>
+    <string name="settings_language_system">لغة النظام الافتراضية</string>
+
+    <string name="settings_sync_title">مزامنة الورشة عبر الأجهزة (اختياري)</string>
+    <string name="settings_sync_desc" formatted="false">حاسبة الإعداد الأساسية ودليل العيوب يعملان بدون إنترنت بنسبة 100%. سجل الدخول باستخدام Google لنسخ أسطول الآلات وسجل الفحوصات احتياطياً إلى Cloud Firestore.</string>
+    <string name="settings_sign_in_google">تسجيل الدخول بواسطة Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة الأسطول الآن</string>
+    <string name="settings_signed_in_as">مسجل الدخول باسم: %1$s</string>
+    <string name="settings_sync_offline_note">وضع المعاينة بدون إنترنت نشط</string>
+
+    <string name="settings_billing_title">اشتراك BeadCheck Pro</string>
+    <string name="settings_pro_active">BeadCheck Pro مفعل</string>
+    <string name="settings_free_active">النسخة المجانية بدون إنترنت نشطة</string>
+    <string name="settings_restore_purchases">استعادة المشتريات</string>
+    <string name="settings_preview_pro_toggle">وضع معاينة Pro (اختبار QA)</string>
+    <string name="settings_preview_pro_desc">معاينة جميع ميزات Pro بدون إنترنت ودون الحاجة لفواتير متجر جوجل</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">فتح ميزات BeadCheck Pro</string>
+    <string name="paywall_subtitle">مصمم خصيصاً لورش التصنيع، مواقع العمل، وفحوصات اللحام المعتمدة.</string>
+    <string name="paywall_feat_ai">ناقد صور الخرزة بالذكاء الاصطناعي Gemini 2.5 Flash مع تعديلات دقيقة للقرص</string>
+    <string name="paywall_feat_pdf">بطاقات إجراءات الورشة (WPS) القابلة للطباعة PDF</string>
+    <string name="paywall_feat_fleet">ملفات تعريف غير محدودة للأسطول وسجل الفحوصات</string>
+    <string name="paywall_feat_sync">مزامنة الأسطول السحابية بين أجهزة الورشة والهواتف</string>
+    <string name="paywall_plan_monthly">شهري · $4.99/mo</string>
+    <string name="paywall_plan_yearly">سنوي · $29.99/yr</string>
+    <string name="paywall_best_value" formatted="false">أفضل قيمة · توفير 50%</string>
+    <string name="paywall_plan_lifetime">فتح مدى الحياة · $59.99</string>
+    <string name="paywall_pending_notice">عملية الشراء في انتظار التأكيد من متجر Google Play.</string>
+    <string name="paywall_billing_unavailable">خدمة الفواتير غير متوفرة بدون إنترنت. استخدم استعادة المشتريات عند الاتصال أو قم بتفعيل معاينة Pro في إعدادات الورشة.</string>
+    <string name="close_btn">إغلاق</string>
+    <string name="retry_btn">إعادة المحاولة</string>
+</resources>

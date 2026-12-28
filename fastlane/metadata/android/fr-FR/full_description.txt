@@ -1,0 +1,12 @@
+BeadCheck met une matrice industrielle de paramètres de soudage, une coupe interactive du cordon en direct et un guide défauts directement dans votre atelier — 100 % hors ligne et sans publicité.
+
+FONCTIONS GRATUITES HORS LIGNE :
+• Matrice bi-axe : MIG (GMAW), TIG (GTAW AC/DC), Électrode enrobée (SMAW 6010/6011/6013/7018) et Fil fourré (FCAW) sur acier doux, inox et aluminium de 0,6 mm à 12,7 mm.
+• Échelles postes : convertit ampères, volts, vitesse fil IPM et gaz CFH pour Miller, Lincoln, Hobart et ESAB.
+• Coupe transversale interactive : ajustez tension, vitesse fil et avance pour visualiser bombé, pénétration, ZAT, caniveau et projections en temps réel.
+• Guide défauts soudure : causes racines et correctifs pour porosités, caniveaux, collage, effondrement et inclusions de tungstène.
+• Mode Gants & Widget d'accueil : boutons élargis haute visibilité, unités métriques/impériales et export CSV.
+
+BEADCHECK PRO :
+• Critique photo Gemini 2.5 Flash : photographiez un cordon pour obtenir un diagnostic et les réglages +/- Volts, IPM et gaz.
+• Fiches DMOS PDF imprimables et parc de postes illimité avec sauvegarde cloud optionnelle.

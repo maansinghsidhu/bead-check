@@ -1,0 +1,5 @@
+Erste kommerzielle Version von BeadCheck v1.0.0:
+- Offline MIG/WIG/E-Hand/Fülldraht-Matrix (24 ga bis 1/2")
+- Interaktiver Querschnitts- und Nahttuner
+- Offline-Fehlerleitfaden & Startbildschirm-Widget
+- Pro Gemini 2.5 Flash Foto-Nahtkritiker, WPS PDF-Karten & Cloud-Sync

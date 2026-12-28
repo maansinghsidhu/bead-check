@@ -1,0 +1,5 @@
+Sortie commerciale initiale de BeadCheck v1.0.0 :
+- Matrice MIG/TIG/Électrode/Fil fourré hors ligne (0,6 mm à 12,7 mm)
+- Coupe transversale interactive et curseurs d'arc en direct
+- Guide défauts hors ligne et widget Glance écran d'accueil
+- Critique photo IA Gemini 2.5 Flash, fiches DMOS PDF et sync cloud (Pro)

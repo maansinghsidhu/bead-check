@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">Configurazione Saldatura &amp; Critic</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">Quadrante Saldatura Rapida BeadCheck</string>
+    <string name="widget_description">Amp, volt, IPM e CFH di gas MIG/TIG/Stick in tempo reale sulla schermata iniziale.</string>
+    <string name="widget_tap_to_tune">Tocca per aprire la matrice di configurazione</string>
+    <string name="shortcut_mig_short">Configurazione MIG</string>
+    <string name="shortcut_mig_long">Apri Matrice Filo MIG</string>
+    <string name="shortcut_tig_short">Configurazione TIG</string>
+    <string name="shortcut_tig_long">Apri Matrice Amperaggio TIG</string>
+    <string name="shortcut_critic_short">Critic Cordone</string>
+    <string name="shortcut_critic_long">Diagnostica Difetti Cordone di Saldatura</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">Matrice</string>
+    <string name="nav_tuner">Sintonizzatore Cordone</string>
+    <string name="nav_critic">Critic</string>
+    <string name="nav_fleet">Flotta &amp; WPS</string>
+    <string name="nav_settings">Officina</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">Modalità Guanti</string>
+    <string name="glove_mode_on">Modalità Guanti: ATTIVA</string>
+    <string name="glove_mode_off">Modalità Guanti: DISATTIVA</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRATIS</string>
+    <string name="upgrade_cta">Aggiorna a Pro</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. Processo di Saldatura</string>
+    <string name="axis_material_title">2. Lega &amp; Spessore Piastra</string>
+    <string name="axis_joint_title">3. Giunto, Posizione &amp; Materiale d\'apporto</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">Corto circuito / Spray</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">Precisione AC / DC</string>
+    <string name="process_smaw_short">Elettrodo (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Anima di Flusso (FCAW)</string>
+    <string name="process_fcaw_desc">Auto / Doppia schermatura</string>
+
+    <string name="material_mild_steel">Acciaio al Carbonio</string>
+    <string name="material_stainless">Inox 304/316</string>
+    <string name="material_aluminum">Alluminio 6061/5052</string>
+
+    <string name="joint_butt">Giunto di Testa</string>
+    <string name="joint_fillet">Angolo / A T</string>
+    <string name="joint_lap">Giunto a Sovrapposizione</string>
+    <string name="joint_corner">Angolo Esterno</string>
+
+    <string name="pos_flat">1F/1G Piatta</string>
+    <string name="pos_horizontal">2F/2G Orizzontale</string>
+    <string name="pos_vertical">3F/3G Verticale</string>
+    <string name="pos_overhead">4F/4G Sopra testa</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">LETTURA TELEMETRIA MACCHINA</string>
+    <string name="metric_amps">AMPERE</string>
+    <string name="metric_volts">VOLT</string>
+    <string name="metric_wfs_ipm">FILO IPM</string>
+    <string name="metric_wfs_mpm">FILO m/min</string>
+    <string name="metric_gas_cfh">GAS CFH</string>
+    <string name="metric_gas_lpm">GAS L/min</string>
+    <string name="metric_polarity">POLARITÀ</string>
+    <string name="metric_filler">APPORTO / UGELLO</string>
+    <string name="metric_gas_mix">GAS DI PROTEZIONE</string>
+    <string name="metric_transfer">MODO DI TRASFERIMENTO</string>
+    <string name="metric_passes">PASSATE</string>
+    <string name="metric_machine_dial">MANOPOLA MACCHINA</string>
+    <string name="save_recipe_btn">Salva Ricetta Saldatura</string>
+    <string name="export_csv_btn">Esporta CSV</string>
+    <string name="export_wps_pdf_btn">Scheda WPS PDF</string>
+    <string name="recipe_saved_toast">Ricetta salvata nella flotta officina</string>
+    <string name="recipe_name_hint">Titolo ricetta (es. Angolo 1/8 paraurti)</string>
+    <string name="save_dialog_title">Salva Ricetta Configurazione Macchina</string>
+    <string name="cancel_btn">Annulla</string>
+    <string name="save_btn">Salva</string>
+    <string name="confirm_btn">Conferma</string>
+    <string name="delete_btn">Elimina</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">Sezione Trasversale Profilo Cordone</string>
+    <string name="tuner_subtitle">Regola la tensione e la velocità di avanzamento per ispezionare corona, penetrazione, svuotamento e rischio spruzzi.</string>
+    <string name="slider_voltage_trim">Regolazione Tensione / Lunghezza Arco</string>
+    <string name="slider_wire_trim">Regolazione Velocità Filo / Amp</string>
+    <string name="slider_travel_speed">Velocità di Avanzamento</string>
+    <string name="reset_trim_btn">Ripristina Valori Nominali</string>
+    <string name="travel_slow">Lento</string>
+    <string name="travel_nominal">Nominale</string>
+    <string name="travel_fast">Veloce</string>
+    <string name="bead_status_nominal">PROFILO OTTIMALE — Bagnatura bordi bilanciata &amp; fusione al radice</string>
+    <string name="bead_status_cold_lap">RISCHIO MANCATA FUSIONE — Cordone convesso, aumentare volt o rallentare</string>
+    <string name="bead_status_undercut">RISCHIO SVUTAMENTO BORDI — Arco troppo caldo/lungo, ridurre i volt</string>
+    <string name="bead_status_burn_through">RISCHIO SFONDAMENTO — Eccessivo apporto termico, ridurre ampere o velocizzare</string>
+    <string name="bead_status_spatter">ZONA ALTI SPRUZZI — Arco instabile, regolare i volt +1,0V</string>
+    <string name="legend_crown">Altezza Corona</string>
+    <string name="legend_penetration">Profondità Radice</string>
+    <string name="legend_haz">Larghezza ZTA</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">Critic Difetti Cordone di Saldatura</string>
+    <string name="critic_ai_card_title">Critica Foto Cordone con Gemini 2.5 Flash</string>
+    <string name="critic_ai_card_desc">Scatta o seleziona la foto di un cordone per la diagnosi IA e le regolazioni esatte dei parametri.</string>
+    <string name="critic_take_photo">Scatta Foto Cordone</string>
+    <string name="critic_pick_photo">Scegli dalla Galleria</string>
+    <string name="critic_run_sample">Esegui Analisi di Esempio</string>
+    <string name="critic_analyzing">Ispezione bordi, spaziatura ripple &amp; ZTA in corso...</string>
+    <string name="critic_apply_fix">Applica Correzione alla Matrice</string>
+    <string name="critic_fix_applied">Regolazioni applicate alla configurazione attiva</string>
+    <string name="critic_pro_locked">Funzione Pro — Sblocca Critica Foto con Gemini 2.5 Flash</string>
+    <string name="critic_offline_fallback">Diagnosi Anteprima Offline (connetti e configura Firebase per visione Gemini 2.5 Flash live)</string>
+    <string name="defect_guide_title">Guida Offline Cause dei Difetti</string>
+    <string name="defect_causes_label">Cause Principali</string>
+    <string name="defect_fixes_label">Correzioni Parametri &amp; Tecnica</string>
+
+    <string name="defect_porosity_name">Porosità / Soffiature</string>
+    <string name="defect_porosity_summary">Fori o tasche di gas intrappolate nel metallo di saldatura solidificato.</string>
+    <string name="defect_undercut_name">Svuotamento dei Bordi (Undercut)</string>
+    <string name="defect_undercut_summary">Scanalatura fusa nel metallo base lungo il bordo del cordone senza riempimento.</string>
+    <string name="defect_cold_lap_name">Mancata Fusione / Incollatura</string>
+    <string name="defect_cold_lap_summary">Il metallo poggia sulla piastra con angolo ripido e radice superficiale.</string>
+    <string name="defect_burn_through_name">Sfondamento (Burn-Through)</string>
+    <string name="defect_burn_through_summary">Eccessivo calore fonde completamente la radice o il bordo sottile.</string>
+    <string name="defect_tungsten_name">Inclusione di Tungsteno (TIG)</string>
+    <string name="defect_tungsten_summary">Frammenti di tungsteno fragile incorporati nel bagno di fusione.</string>
+    <string name="defect_spatter_name">Eccessivi Spruzzi &amp; Cordone Ruvido</string>
+    <string name="defect_spatter_summary">Gocce sparse accanto al cordone con arco scoppiettante ed erratico.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">Flotta Macchine &amp; Ricette</string>
+    <string name="fleet_machines_header">Saldatrici in Officina</string>
+    <string name="fleet_add_machine">Aggiungi Macchina</string>
+    <string name="fleet_free_limit_note">Il piano gratuito include 1 scheda saldatrice attiva. Pro sblocca profili illimitati.</string>
+    <string name="fleet_recipes_header">Ricette di Saldatura Salvate</string>
+    <string name="fleet_empty_recipes">Nessuna ricetta salvata. Configura una saldatura nella Matrice e tocca Salva Ricetta.</string>
+    <string name="fleet_load_recipe">Carica</string>
+    <string name="fleet_export_json">Esporta Backup JSON</string>
+    <string name="fleet_import_json">Importa JSON</string>
+    <string name="fleet_audits_header">Cronologia Audit Cordone</string>
+    <string name="fleet_empty_audits">Nessun audit registrato. Esegui una diagnostica nel Critic per registrare esiti.</string>
+    <string name="audit_mark_pass">Segna Conforme</string>
+    <string name="audit_mark_fail">Da Rilavorare</string>
+    <string name="machine_dialog_title">Aggiungi Profilo Saldatrice</string>
+    <string name="machine_name_hint">Nome macchina (es. Miller 211 Baia 2)</string>
+    <string name="machine_brand_label">Scala Marchio</string>
+    <string name="machine_volts_max">Ampere Massimi Nominali</string>
+    <string name="wps_generated_toast">Scheda WPS PDF pronta per la condivisione o la stampa</string>
+    <string name="csv_exported_toast">CSV configurazione saldatura pronto per la condivisione</string>
+    <string name="json_imported_toast">Importate %d ricette</string>
+    <string name="import_error_toast">Importazione fallita: file non valido o superiore a 1 MB</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">Preferenze Officina &amp; Pro</string>
+    <string name="settings_appearance">Aspetto &amp; Display Officina</string>
+    <string name="settings_theme_system">Sistema</string>
+    <string name="settings_theme_light">Chiaro</string>
+    <string name="settings_theme_dark">Scuro</string>
+    <string name="settings_dynamic_color">Colore Dinamico Material You</string>
+    <string name="settings_units">Unità di Misura</string>
+    <string name="settings_language">Lingua App</string>
+    <string name="settings_language_system">Predefinita di Sistema</string>
+
+    <string name="settings_sync_title">Sincronizzazione Cloud Officina (Opzionale)</string>
+    <string name="settings_sync_desc" formatted="false">Il calcolatore di configurazione e la guida ai difetti funzionano al 100% offline. Accedi con Google per eseguire il backup di flotta e audit su Cloud Firestore.</string>
+    <string name="settings_sign_in_google">Accedi con Google</string>
+    <string name="settings_sign_out">Disconnetti</string>
+    <string name="settings_sync_now">Sincronizza Flotta Ora</string>
+    <string name="settings_signed_in_as">Accesso effettuato: %1$s</string>
+    <string name="settings_sync_offline_note">Modalità anteprima offline / non configurata attiva</string>
+
+    <string name="settings_billing_title">Abbonamento BeadCheck Pro</string>
+    <string name="settings_pro_active">BeadCheck Pro Attivo</string>
+    <string name="settings_free_active">Piano Gratuito Offline Attivo</string>
+    <string name="settings_restore_purchases">Ripristina Acquisti</string>
+    <string name="settings_preview_pro_toggle">Attiva Anteprima Test Pro</string>
+    <string name="settings_preview_pro_desc">Visualizza tutte le funzioni Pro offline senza fatturazione Play Store</string>
+    <string name="settings_privacy_policy">Informativa sulla Privacy</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Sblocca BeadCheck Pro</string>
+    <string name="paywall_subtitle">Progettato per officine di carpenteria, cantieri mobili e ispezioni di saldatura certificate.</string>
+    <string name="paywall_feat_ai">Critica foto cordone con Gemini 2.5 Flash e regolazioni +/- parametri</string>
+    <string name="paywall_feat_pdf">Schede Procedura di Saldatura (WPS) PDF stampabili</string>
+    <string name="paywall_feat_fleet">Profili flotta macchine illimitati &amp; cronologia audit</string>
+    <string name="paywall_feat_sync">Sincronizzazione cloud della flotta tra tablet e smartphone</string>
+    <string name="paywall_plan_monthly">Mensile · 4,99 €/mese</string>
+    <string name="paywall_plan_yearly">Annuale · 29,99 €/anno</string>
+    <string name="paywall_best_value" formatted="false">MIGLIOR VALORE · RISPARMIA 50%</string>
+    <string name="paywall_plan_lifetime">Sblocco a Vita · 59,99 €</string>
+    <string name="paywall_pending_notice">Acquisto in attesa di conferma su Google Play.</string>
+    <string name="paywall_billing_unavailable">Fatturazione Play non disponibile offline. Usa Ripristina Acquisti online o abilita l\'anteprima Pro nelle impostazioni.</string>
+    <string name="close_btn">Chiudi</string>
+    <string name="retry_btn">Riprova</string>
+</resources>

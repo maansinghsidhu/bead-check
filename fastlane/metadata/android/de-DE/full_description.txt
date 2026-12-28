@@ -1,0 +1,13 @@
+BeadCheck bringt eine industrielle Schweißparameter-Matrix, einen interaktiven Querschnitts-Visualisierer und Fehlerlöser direkt in Ihre Werkstatt — 100% offline und werbefrei.
+
+KOSTENLOSE OFFLINE-FUNKTIONEN:
+• Zwei-Achsen-Matrix: MIG/MAG (GMAW), WIG (GTAW), E-Hand (SMAW) und Fülldraht (FCAW) für Baustahl, Edelstahl und Aluminium von 24 ga bis 1/2".
+• Maschinen-Mapping: Übersetzt Ampere, Volt, Drahtvorschub und Gas für Top-Marken wie Miller, Lincoln und Lorch.
+• Nahtprofil-Canvas: Spannung und Vorschub anpassen, um Überhöhung, Einbrand, Wärmeeinflusszone und Einbrandkerben zu prüfen.
+• Fehlerleitfaden: Ursachen und Korrekturschritte für Porosität, Bindefehler, Durchbrenner und Spritzer.
+• Handschuh-Modus & Widget: Große Bedienelemente und Startbildschirm-Widget mit CSV-Export.
+
+BEADCHECK PRO-FUNKTIONEN:
+• Gemini 2.5 Flash Foto-Nahtkritiker: Naht fotografieren für KI-Diagnose und sofortige Parameterkorrektur.
+• WPS PDF-Karten: Schweißanweisungen teilen und drucken.
+• Unbegrenzter Fuhrpark & Cloud-Sync: Rezepte geräteübergreifend mit Google-Konto sichern.

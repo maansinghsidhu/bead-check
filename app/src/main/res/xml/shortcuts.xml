@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="shortcut_mig"
+        android:shortcutLongLabel="@string/shortcut_mig_long"
+        android:shortcutShortLabel="@string/shortcut_mig_short">
+        <intent
+            android:action="com.northfield.beadcheck.ACTION_OPEN_MATRIX_MIG"
+            android:targetClass="com.northfield.beadcheck.MainActivity"
+            android:targetPackage="com.northfield.beadcheck" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="shortcut_tig"
+        android:shortcutLongLabel="@string/shortcut_tig_long"
+        android:shortcutShortLabel="@string/shortcut_tig_short">
+        <intent
+            android:action="com.northfield.beadcheck.ACTION_OPEN_MATRIX_TIG"
+            android:targetClass="com.northfield.beadcheck.MainActivity"
+            android:targetPackage="com.northfield.beadcheck" />
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@mipmap/ic_launcher"
+        android:shortcutId="shortcut_critic"
+        android:shortcutLongLabel="@string/shortcut_critic_long"
+        android:shortcutShortLabel="@string/shortcut_critic_short">
+        <intent
+            android:action="com.northfield.beadcheck.ACTION_OPEN_CRITIC"
+            android:targetClass="com.northfield.beadcheck.MainActivity"
+            android:targetPackage="com.northfield.beadcheck" />
+    </shortcut>
+</shortcuts>

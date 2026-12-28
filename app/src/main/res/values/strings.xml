@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">Weld Setup &amp; Bead Critic</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck Quick Weld Dial</string>
+    <string name="widget_description">Live MIG/TIG/Stick amps, volts, IPM, and gas CFH on your home screen.</string>
+    <string name="widget_tap_to_tune">Tap to open setup matrix</string>
+    <string name="shortcut_mig_short">MIG Setup</string>
+    <string name="shortcut_mig_long">Open MIG Wire-Feed Matrix</string>
+    <string name="shortcut_tig_short">TIG Setup</string>
+    <string name="shortcut_tig_long">Open TIG Amperage Matrix</string>
+    <string name="shortcut_critic_short">Bead Critic</string>
+    <string name="shortcut_critic_long">Diagnose Weld Bead Defects</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">Matrix</string>
+    <string name="nav_tuner">Bead Tuner</string>
+    <string name="nav_critic">Critic</string>
+    <string name="nav_fleet">Fleet &amp; WPS</string>
+    <string name="nav_settings">Shop</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">Glove Mode</string>
+    <string name="glove_mode_on">Glove Mode: ON</string>
+    <string name="glove_mode_off">Glove Mode: OFF</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">FREE</string>
+    <string name="upgrade_cta">Upgrade Pro</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. Welding Process</string>
+    <string name="axis_material_title">2. Alloy &amp; Plate Thickness</string>
+    <string name="axis_joint_title">3. Joint, Position &amp; Filler</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">Short-Circuit / Spray</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">AC / DC Precision</string>
+    <string name="process_smaw_short">Stick (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Flux (FCAW)</string>
+    <string name="process_fcaw_desc">Self / Dual Shield</string>
+
+    <string name="material_mild_steel">Mild Steel</string>
+    <string name="material_stainless">Stainless 304/316</string>
+    <string name="material_aluminum">Aluminum 6061/5052</string>
+
+    <string name="joint_butt">Butt Joint</string>
+    <string name="joint_fillet">Fillet / Tee</string>
+    <string name="joint_lap">Lap Joint</string>
+    <string name="joint_corner">Outside Corner</string>
+
+    <string name="pos_flat">1F/1G Flat</string>
+    <string name="pos_horizontal">2F/2G Horizontal</string>
+    <string name="pos_vertical">3F/3G Vertical</string>
+    <string name="pos_overhead">4F/4G Overhead</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">MACHINE TELEMETRY READOUT</string>
+    <string name="metric_amps">AMPS</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">WIRE IPM</string>
+    <string name="metric_wfs_mpm">WIRE m/min</string>
+    <string name="metric_gas_cfh">GAS CFH</string>
+    <string name="metric_gas_lpm">GAS L/min</string>
+    <string name="metric_polarity">POLARITY</string>
+    <string name="metric_filler">FILLER / CUP</string>
+    <string name="metric_gas_mix">SHIELDING GAS</string>
+    <string name="metric_transfer">TRANSFER MODE</string>
+    <string name="metric_passes">PASSES</string>
+    <string name="metric_machine_dial">MACHINE DIAL</string>
+    <string name="save_recipe_btn">Save Weld Recipe</string>
+    <string name="export_csv_btn">Export CSV</string>
+    <string name="export_wps_pdf_btn">WPS PDF Card</string>
+    <string name="recipe_saved_toast">Recipe saved to Shop Fleet</string>
+    <string name="recipe_name_hint">Recipe title (e.g. 1/8 Fillet Bumper)</string>
+    <string name="save_dialog_title">Save Machine Setup Recipe</string>
+    <string name="cancel_btn">Cancel</string>
+    <string name="save_btn">Save</string>
+    <string name="confirm_btn">Confirm</string>
+    <string name="delete_btn">Delete</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">Live Bead-Profile Cross-Section</string>
+    <string name="tuner_subtitle">Scrub arc trim and travel speed to inspect crown, penetration, undercut, and spatter risk.</string>
+    <string name="slider_voltage_trim">Voltage / Arc Length Trim</string>
+    <string name="slider_wire_trim">Wire Speed / Amperage Trim</string>
+    <string name="slider_travel_speed">Travel Speed</string>
+    <string name="reset_trim_btn">Reset to Nominal</string>
+    <string name="travel_slow">Slow</string>
+    <string name="travel_nominal">Nominal</string>
+    <string name="travel_fast">Fast</string>
+    <string name="bead_status_nominal">OPTIMAL PROFILE — Balanced toe wetting &amp; root fusion</string>
+    <string name="bead_status_cold_lap">COLD LAP RISK — Convex rope bead, raise Volts or slow travel</string>
+    <string name="bead_status_undercut">TOE UNDERCUT RISK — Arc too hot/long, trim Volts down</string>
+    <string name="bead_status_burn_through">BURN-THROUGH RISK — Excess heat input, cut Amps/IPM or speed up</string>
+    <string name="bead_status_spatter">HIGH SPATTER ZONE — Short-circuit pinch unstable, tune Volts +1.0V</string>
+    <string name="legend_crown">Crown Height</string>
+    <string name="legend_penetration">Root Depth</string>
+    <string name="legend_haz">HAZ Width</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">Weld-Bead Defect Critic</string>
+    <string name="critic_ai_card_title">Gemini 2.5 Flash Bead Photo Critic</string>
+    <string name="critic_ai_card_desc">Snap or pick a weld bead photo for AI root-cause diagnosis and exact dial adjustments.</string>
+    <string name="critic_take_photo">Snap Bead Photo</string>
+    <string name="critic_pick_photo">Choose from Gallery</string>
+    <string name="critic_run_sample">Run Sample Audit</string>
+    <string name="critic_analyzing">Inspecting bead toes, ripple spacing &amp; HAZ...</string>
+    <string name="critic_apply_fix">Apply Dial Fix to Matrix</string>
+    <string name="critic_fix_applied">Dial adjustments applied to active setup</string>
+    <string name="critic_pro_locked">Pro Feature — Unlock Gemini 2.5 Flash Bead Photo Critic</string>
+    <string name="critic_offline_fallback">Offline Preview Diagnosis (connect &amp; provision Firebase for live Gemini 2.5 Flash vision)</string>
+    <string name="defect_guide_title">Offline Root-Cause Defect Guide</string>
+    <string name="defect_causes_label">Root Causes</string>
+    <string name="defect_fixes_label">Dial &amp; Technique Fixes</string>
+
+    <string name="defect_porosity_name">Porosity / Wormholes</string>
+    <string name="defect_porosity_summary">Pinholes or gas pockets trapped in solidifying weld metal.</string>
+    <string name="defect_undercut_name">Toe Undercut</string>
+    <string name="defect_undercut_summary">Groove melted into base metal along the bead toe without filler fill.</string>
+    <string name="defect_cold_lap_name">Cold Lap / Lack of Fusion</string>
+    <string name="defect_cold_lap_summary">Weld metal sits on top of plate with steep toe angle and shallow root.</string>
+    <string name="defect_burn_through_name">Burn-Through / Melt-Through</string>
+    <string name="defect_burn_through_summary">Excessive heat melts completely through root or thin sheet edge.</string>
+    <string name="defect_tungsten_name">Tungsten Inclusion (TIG)</string>
+    <string name="defect_tungsten_summary">Brittle tungsten fragments embedded in weld pool from dip or overload.</string>
+    <string name="defect_spatter_name">Excessive Spatter &amp; Roping</string>
+    <string name="defect_spatter_summary">BBs scattered beside bead with erratic crackling arc.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">Machine Fleet &amp; Weld Recipes</string>
+    <string name="fleet_machines_header">Shop Welder Machines</string>
+    <string name="fleet_add_machine">Add Machine</string>
+    <string name="fleet_free_limit_note">Free tier includes 1 active welder card. Pro unlocks unlimited fleet profiles.</string>
+    <string name="fleet_recipes_header">Saved Weld Recipes</string>
+    <string name="fleet_empty_recipes">No saved recipes yet. Tune a weld setup in Matrix and tap Save Weld Recipe.</string>
+    <string name="fleet_load_recipe">Load</string>
+    <string name="fleet_export_json">Export JSON Backup</string>
+    <string name="fleet_import_json">Import JSON</string>
+    <string name="fleet_audits_header">Bead Audit History</string>
+    <string name="fleet_empty_audits">No bead audits logged yet. Run a diagnostic in Critic to record pass/fail audits.</string>
+    <string name="audit_mark_pass">Mark Pass</string>
+    <string name="audit_mark_fail">Needs Rework</string>
+    <string name="machine_dialog_title">Add Welder Machine Profile</string>
+    <string name="machine_name_hint">Machine name (e.g. Miller 211 Shop Bay 2)</string>
+    <string name="machine_brand_label">Brand Scale</string>
+    <string name="machine_volts_max">Max Rated Amps</string>
+    <string name="wps_generated_toast">WPS PDF card ready to share or print</string>
+    <string name="csv_exported_toast">Weld setup CSV ready to share</string>
+    <string name="json_imported_toast">Imported %d recipe(s)</string>
+    <string name="import_error_toast">Import failed: file invalid or exceeds 1 MB limit</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">Shop Preferences &amp; Pro</string>
+    <string name="settings_appearance">Appearance &amp; Shop Display</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_units">Measurement Units</string>
+    <string name="settings_language">App Language</string>
+    <string name="settings_language_system">System Default</string>
+
+    <string name="settings_sync_title">Multi-Device Shop Sync (Optional)</string>
+    <string name="settings_sync_desc" formatted="false">Core setup calculator and defect guide work 100% offline. Sign in with Google to back up machine fleet &amp; bead audits to Cloud Firestore.</string>
+    <string name="settings_sign_in_google">Sign in with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Fleet Now</string>
+    <string name="settings_signed_in_as">Signed in: %1$s</string>
+    <string name="settings_sync_offline_note">Offline / Unprovisioned preview mode active</string>
+
+    <string name="settings_billing_title">BeadCheck Pro Subscription</string>
+    <string name="settings_pro_active">BeadCheck Pro Active</string>
+    <string name="settings_free_active">Free Offline Tier Active</string>
+    <string name="settings_restore_purchases">Restore Purchases</string>
+    <string name="settings_preview_pro_toggle">QA / Test Pro Preview Mode</string>
+    <string name="settings_preview_pro_desc">Preview all Pro features offline without Play Store billing</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Unlock BeadCheck Pro</string>
+    <string name="paywall_subtitle">Built for fabrication bays, field rigs, and certified weld inspections.</string>
+    <string name="paywall_feat_ai">Gemini 2.5 Flash Weld-Bead Photo Critic with +/- dial fixes</string>
+    <string name="paywall_feat_pdf">Printable Shop Procedure (WPS) PDF Cards</string>
+    <string name="paywall_feat_fleet">Unlimited Multi-Machine Fleet Profiles &amp; Audit History</string>
+    <string name="paywall_feat_sync">Cloud Fleet Sync across shop tablets &amp; phones</string>
+    <string name="paywall_plan_monthly">Monthly · $4.99/mo</string>
+    <string name="paywall_plan_yearly">Annual · $29.99/yr</string>
+    <string name="paywall_best_value" formatted="false">BEST VALUE · SAVE 50%</string>
+    <string name="paywall_plan_lifetime">Lifetime Unlock · $59.99</string>
+    <string name="paywall_pending_notice">Purchase pending confirmation in Google Play.</string>
+    <string name="paywall_billing_unavailable">Play Billing unavailable offline. Use Restore Purchases when online or enable QA Test Pro Preview in Shop settings.</string>
+    <string name="close_btn">Close</string>
+    <string name="retry_btn">Retry</string>
+</resources>

@@ -1,0 +1,5 @@
+Rilascio iniziale di BeadCheck v1.0.0:
+- Matrice configurazione offline MIG/TIG/Elettrodo/Filo Animato
+- Sezione trasversale interattiva del cordone e sintonizzatore d'arco
+- Guida offline cause dei difetti e Widget Glance per schermata iniziale
+- Critica foto cordone Pro con Gemini 2.5 Flash, schede WPS e sync cloud

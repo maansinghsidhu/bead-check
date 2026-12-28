@@ -1,0 +1,8 @@
+BeadCheck adalah kalkulator parameter pengelasan offline-pertama dan kritikus cacat AI terbaik untuk ruang fabrikasi dan rig lapangan.
+
+Fitur Utama:
+• Matriks Penyetelan Pengelasan Sumbu Ganda: MIG (GMAW), TIG (GTAW), Stick (SMAW 6010/6011/6013/7018), dan Flux-Core (FCAW) untuk baja lunak, tahan karat, dan aluminium.
+• Kanvas Penampang Profil Manik Langsung: Sesuaikan trim tegangan, kecepatan kawat, dan kecepatan perjalanan untuk memeriksa tinggi mahkota, penetrasi, HAZ, dan risiko percikan.
+• Panduan Akar Masalah Cacat Offline: Perbaikan langkah demi langkah untuk porositas, undercut, cold lap, dan tembus.
+• Mode Sarung Tangan &amp; Widget Beranda: Target sentuh besar dan widget layar beranda.
+• BeadCheck Pro: Kritikus foto Gemini 2.5 Flash, kartu WPS PDF, dan sinkronisasi armada cloud.

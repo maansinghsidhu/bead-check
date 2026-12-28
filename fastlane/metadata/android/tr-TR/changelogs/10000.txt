@@ -1,0 +1,5 @@
+BeadCheck v1.0.0 ilk ticari sürümü:
+- Çevrimdışı MIG/TIG/Stick/Flux-Core kurulum matrisi
+- İnteraktif dikiş profili kesiti &amp; ark ayar tuvali
+- Çevrimdışı hata kılavuzu &amp; ana ekran widget\'ı
+- Pro Gemini 2.5 Flash dikiş fotoğrafı eleştirmeni, WPS PDF kartları &amp; bulut filo senkronizasyonu

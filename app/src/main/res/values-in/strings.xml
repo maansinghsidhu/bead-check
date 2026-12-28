@@ -1,0 +1,200 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BeadCheck</string>
+    <string name="app_subtitle">Penyetelan Las &amp; Kritik Manik</string>
+
+    <!-- Widget & Shortcuts -->
+    <string name="widget_name">BeadCheck Dial Las Cepat</string>
+    <string name="widget_description">Amp, volt, IPM, dan gas CFH MIG/TIG/Stick langsung di layar beranda Anda.</string>
+    <string name="widget_tap_to_tune">Ketuk untuk membuka matriks penyetelan</string>
+    <string name="shortcut_mig_short">Penyetelan MIG</string>
+    <string name="shortcut_mig_long">Buka Matriks Umpan Kawat MIG</string>
+    <string name="shortcut_tig_short">Penyetelan TIG</string>
+    <string name="shortcut_tig_long">Buka Matriks Amperase TIG</string>
+    <string name="shortcut_critic_short">Kritikus Manik</string>
+    <string name="shortcut_critic_long">Diagnosis Cacat Manik Las</string>
+
+    <!-- Navigation Tabs -->
+    <string name="nav_matrix">Matriks</string>
+    <string name="nav_tuner">Penyetel Manik</string>
+    <string name="nav_critic">Kritikus</string>
+    <string name="nav_fleet">Armada &amp; WPS</string>
+    <string name="nav_settings">Bengkel</string>
+
+    <!-- Workspace Top Bar & Modes -->
+    <string name="glove_mode_label">Mode Sarung Tangan</string>
+    <string name="glove_mode_on">Mode Sarung Tangan: AKTIF</string>
+    <string name="glove_mode_off">Mode Sarung Tangan: NONAKTIF</string>
+    <string name="unit_imperial_short">IMP (in/IPM)</string>
+    <string name="unit_metric_short">MET (mm/m)</string>
+    <string name="pro_badge">PRO</string>
+    <string name="free_badge">GRATIS</string>
+    <string name="upgrade_cta">Tingkatkan Pro</string>
+
+    <!-- Process & Material Matrix -->
+    <string name="axis_process_title">1. Proses Pengelasan</string>
+    <string name="axis_material_title">2. Paduan &amp; Ketebalan Pelat</string>
+    <string name="axis_joint_title">3. Sambungan, Posisi &amp; Pengisi</string>
+    <string name="process_gmaw_short">MIG (GMAW)</string>
+    <string name="process_gmaw_desc">Sirkuit Pendek / Semprot</string>
+    <string name="process_gtaw_short">TIG (GTAW)</string>
+    <string name="process_gtaw_desc">Presisi AC / DC</string>
+    <string name="process_smaw_short">Stick (SMAW)</string>
+    <string name="process_smaw_desc">6010 / 6011 / 6013 / 7018</string>
+    <string name="process_fcaw_short">Fluks (FCAW)</string>
+    <string name="process_fcaw_desc">Perisai Mandiri / Ganda</string>
+
+    <string name="material_mild_steel">Baja Lunak</string>
+    <string name="material_stainless">Tahan Karat 304/316</string>
+    <string name="material_aluminum">Aluminium 6061/5052</string>
+
+    <string name="joint_butt">Sambungan Tumpul</string>
+    <string name="joint_fillet">Fillet / Tee</string>
+    <string name="joint_lap">Sambungan Tumpang Tindih</string>
+    <string name="joint_corner">Sudut Luar</string>
+
+    <string name="pos_flat">1F/1G Datar</string>
+    <string name="pos_horizontal">2F/2G Horizontal</string>
+    <string name="pos_vertical">3F/3G Vertikal</string>
+    <string name="pos_overhead">4F/4G Di Atas Kepala</string>
+
+    <!-- Telemetry Readout -->
+    <string name="telemetry_header">PEMBACAAN TELEMETRI MESIN</string>
+    <string name="metric_amps">AMPS</string>
+    <string name="metric_volts">VOLTS</string>
+    <string name="metric_wfs_ipm">IPM KAWAT</string>
+    <string name="metric_wfs_mpm">m/min KAWAT</string>
+    <string name="metric_gas_cfh">CFH GAS</string>
+    <string name="metric_gas_lpm">L/min GAS</string>
+    <string name="metric_polarity">POLARITAS</string>
+    <string name="metric_filler">PENGISI / MANGKUK</string>
+    <string name="metric_gas_mix">GAS PELINDUNG</string>
+    <string name="metric_transfer">MODE TRANSFER</string>
+    <string name="metric_passes">OPERAN</string>
+    <string name="metric_machine_dial">DIAL MESIN</string>
+    <string name="save_recipe_btn">Simpan Resep Las</string>
+    <string name="export_csv_btn">Ekspor CSV</string>
+    <string name="export_wps_pdf_btn">Kartu PDF WPS</string>
+    <string name="recipe_saved_toast">Resep disimpan ke Armada Bengkel</string>
+    <string name="recipe_name_hint">Judul resep (cth. 1/8 Bumper Fillet)</string>
+    <string name="save_dialog_title">Simpan Resep Penyetelan Mesin</string>
+    <string name="cancel_btn">Batal</string>
+    <string name="save_btn">Simpan</string>
+    <string name="confirm_btn">Konfirmasi</string>
+    <string name="delete_btn">Hapus</string>
+
+    <!-- Interactive Bead-Profile Tuner -->
+    <string name="tuner_title">Penampang Melintang Profil Manik Langsung</string>
+    <string name="tuner_subtitle">Gosok trim tegangan dan kecepatan perjalanan untuk memeriksa tinggi mahkota, penetrasi, undercut, dan risiko percikan.</string>
+    <string name="slider_voltage_trim">Trim Tegangan / Panjang Busur</string>
+    <string name="slider_wire_trim">Trim Kecepatan Kawat / Amperase</string>
+    <string name="slider_travel_speed">Kecepatan Perjalanan</string>
+    <string name="reset_trim_btn">Setel Ulang ke Nominal</string>
+    <string name="travel_slow">Lambat</string>
+    <string name="travel_nominal">Nominal</string>
+    <string name="travel_fast">Cepat</string>
+    <string name="bead_status_nominal">PROFIL OPTIMAL — PembasAHan kaki seimbang &amp; fusi akar</string>
+    <string name="bead_status_cold_lap">RISIKO COLD LAP — Manik tali cembung, tingkatkan Volt atau perlambat perjalanan</string>
+    <string name="bead_status_undercut">RISIKO UNDERCUT KAKI — Busur terlalu panas/panjang, turunkan Volt</string>
+    <string name="bead_status_burn_through">RISIKO TEMBUS — Masukan panas berlebih, kurangi Amps/IPM atau percepat</string>
+    <string name="bead_status_spatter">ZONA PERCIKAN TINGGI — Jepitan hubung singkat tidak stabil, sesuaikan Volt +1.0V</string>
+    <string name="legend_crown">Tinggi Mahkota</string>
+    <string name="legend_penetration">Kedalaman Akar</string>
+    <string name="legend_haz">Lebar HAZ</string>
+
+    <!-- Bead Critic & Defects -->
+    <string name="critic_title">Kritikus Cacat Manik Las</string>
+    <string name="critic_ai_card_title">Kritikus Foto Manik Gemini 2.5 Flash</string>
+    <string name="critic_ai_card_desc">Ambil atau pilih foto manik las untuk diagnosis akar masalah AI dan penyesuaian dial yang tepat.</string>
+    <string name="critic_take_photo">Ambil Foto Manik</string>
+    <string name="critic_pick_photo">Pilih dari Galeri</string>
+    <string name="critic_run_sample">Jalankan Audit Sampel</string>
+    <string name="critic_analyzing">Memeriksa kaki manik, jarak riak &amp; HAZ...</string>
+    <string name="critic_apply_fix">Terapkan Perbaikan Dial ke Matriks</string>
+    <string name="critic_fix_applied">Penyesuaian dial diterapkan ke penyetelan aktif</string>
+    <string name="critic_pro_locked">Fitur Pro — Buka Kunci Kritikus Foto Manik Gemini 2.5 Flash</string>
+    <string name="critic_offline_fallback">Diagnosis Pratinjau Offline (sambungkan &amp; sediakan Firebase untuk visi langsung Gemini 2.5 Flash)</string>
+    <string name="defect_guide_title">Panduan Cacat Akar Masalah Offline</string>
+    <string name="defect_causes_label">Akar Masalah</string>
+    <string name="defect_fixes_label">Perbaikan Dial &amp; Teknik</string>
+
+    <string name="defect_porosity_name">Porositas / Lubang Cacing</string>
+    <string name="defect_porosity_summary">Lubang jarum atau kantong gas terjebak dalam logam las yang memadat.</string>
+    <string name="defect_undercut_name">Undercut Kaki</string>
+    <string name="defect_undercut_summary">Alur meleleh ke dalam logam dasar di sepanjang kaki manik tanpa pengisian bahan pengisi.</string>
+    <string name="defect_cold_lap_name">Cold Lap / Kurangnya Fusi</string>
+    <string name="defect_cold_lap_summary">Logam las berada di atas pelat dengan sudut kaki curam dan akar dangkal.</string>
+    <string name="defect_burn_through_name">Tembus / Tembus Lebur</string>
+    <string name="defect_burn_through_summary">Panas berlebih melelehkan akar atau tepi lembaran tipis sepenuhnya.</string>
+    <string name="defect_tungsten_name">Inklusi Tungsten (TIG)</string>
+    <string name="defect_tungsten_summary">Fragmen tungsten rapuh tertanam di kolam las dari celupan atau kelebihan beban.</string>
+    <string name="defect_spatter_name">Percikan Berlebih &amp; Roping</string>
+    <string name="defect_spatter_summary">BB tersebar di samping manik dengan busur retak yang tidak menentu.</string>
+
+    <!-- Fleet & WPS -->
+    <string name="fleet_title">Armada Mesin &amp; Resep Las</string>
+    <string name="fleet_machines_header">Mesin Las Bengkel</string>
+    <string name="fleet_add_machine">Tambah Mesin</string>
+    <string name="fleet_free_limit_note">Tingkat gratis mencakup 1 kartu welder aktif. Pro membuka profil armada tak terbatas.</string>
+    <string name="fleet_recipes_header">Resep Las Tersimpan</string>
+    <string name="fleet_empty_recipes">Belum ada resep tersimpan. Setel penyetelan las di Matriks dan ketuk Simpan Resep Las.</string>
+    <string name="fleet_load_recipe">Muat</string>
+    <string name="fleet_export_json">Ekspor Cadangan JSON</string>
+    <string name="fleet_import_json">Impor JSON</string>
+    <string name="fleet_audits_header">Riwayat Audit Manik</string>
+    <string name="fleet_empty_audits">Belum ada audit manik yang dicatat. Jalankan diagnostik di Kritikus untuk merekam audit lulus/gagal.</string>
+    <string name="audit_mark_pass">Tandai Lulus</string>
+    <string name="audit_mark_fail">Perlu Pengerjaan Ulang</string>
+    <string name="machine_dialog_title">Tambah Profil Mesin Las</string>
+    <string name="machine_name_hint">Nama mesin (cth. Miller 211 Shop Bay 2)</string>
+    <string name="machine_brand_label">Skala Merek</string>
+    <string name="machine_volts_max">Amps Terukur Maks</string>
+    <string name="wps_generated_toast">Kartu PDF WPS siap dibagikan atau dicetak</string>
+    <string name="csv_exported_toast">CSV penyetelan las siap dibagikan</string>
+    <string name="json_imported_toast">Berhasil mengimpor %d resep</string>
+    <string name="import_error_toast">Impor gagal: file tidak valid atau melebihi batas 1 MB</string>
+
+    <!-- Settings & Cloud Sync & Billing -->
+    <string name="settings_title">Preferensi Bengkel &amp; Pro</string>
+    <string name="settings_appearance">Tampilan &amp; Layar Bengkel</string>
+    <string name="settings_theme_system">Sistem</string>
+    <string name="settings_theme_light">Terang</string>
+    <string name="settings_theme_dark">Gelap</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_units">Satuan Pengukuran</string>
+    <string name="settings_language">Bahasa Aplikasi</string>
+    <string name="settings_language_system">Default Sistem</string>
+
+    <string name="settings_sync_title">Sinkronisasi Bengkel Multi-Perangkat (Opsional)</string>
+    <string name="settings_sync_desc" formatted="false">Kalkulator penyetelan inti dan panduan cacat bekerja 100% offline. Masuk dengan Google untuk mencadangkan armada mesin &amp; audit manik ke Cloud Firestore.</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Armada Sekarang</string>
+    <string name="settings_signed_in_as">Masuk sebagai: %1$s</string>
+    <string name="settings_sync_offline_note">Mode pratinjau offline / tidak disediakan aktif</string>
+
+    <string name="settings_billing_title">Langganan BeadCheck Pro</string>
+    <string name="settings_pro_active">BeadCheck Pro Aktif</string>
+    <string name="settings_free_active">Tingkat Offline Gratis Aktif</string>
+    <string name="settings_restore_purchases">Pulihkan Pembelian</string>
+    <string name="settings_preview_pro_toggle">QA / Uji Mode Pratinjau Pro</string>
+    <string name="settings_preview_pro_desc">Pratinjau semua fitur Pro secara offline tanpa penagihan Play Store</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_about">BeadCheck v%1$s · Northfield Software LTD</string>
+
+    <!-- Paywall -->
+    <string name="paywall_title">Buka Kunci BeadCheck Pro</string>
+    <string name="paywall_subtitle">Dibangun untuk ruang fabrikasi, rig lapangan, dan inspeksi las bersertifikat.</string>
+    <string name="paywall_feat_ai">Kritikus Foto Manik Las Gemini 2.5 Flash dengan perbaikan dial +/-</string>
+    <string name="paywall_feat_pdf">Kartu PDF Prosedur Toko (WPS) yang Dapat Dicetak</string>
+    <string name="paywall_feat_fleet">Profil Armada Multi-Mesin Tak Terbatas &amp; Riwayat Audit</string>
+    <string name="paywall_feat_sync">Sinkronisasi Armada Cloud di tablet &amp; ponsel bengkel</string>
+    <string name="paywall_plan_monthly">Bulanan · $4.99/mo</string>
+    <string name="paywall_plan_yearly">Tahunan · $29.99/yr</string>
+    <string name="paywall_best_value" formatted="false">NILAI TERBAIK · HEMAT 50%</string>
+    <string name="paywall_plan_lifetime">Buka Kunci Seumur Hidup · $59.99</string>
+    <string name="paywall_pending_notice">Pembelian tertunda konfirmasi di Google Play.</string>
+    <string name="paywall_billing_unavailable">Penagihan Play tidak tersedia offline. Gunakan Pulihkan Pembelian saat online atau aktifkan Pratinjau Pro Uji QA di pengaturan Bengkel.</string>
+    <string name="close_btn">Tutup</string>
+    <string name="retry_btn">Coba Lagi</string>
+</resources>

@@ -1,0 +1,5 @@
+Initial commercial release of BeadCheck v1.0.0:
+- Offline MIG/TIG/Stick/Flux-Core setup matrix (24 ga to 1/2" plate)
+- Interactive Bead-Profile cross-section & arc-tuning canvas
+- Offline defect root-cause guide & Home Screen Glance Widget
+- Pro Gemini 2.5 Flash bead photo critic, WPS PDF cards & cloud fleet sync
